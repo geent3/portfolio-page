@@ -1,37 +1,81 @@
 <!doctype html>
 <html lang="de">
 <link rel="stylesheet" href="laufbahn.css">
+<link rel="stylesheet" href="style.css">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mein Portfolio | Wirtschaftsinformatik</title>
 </head>
 <body>
+
+<header class="seitenkopf">
+  <div class="seitenkopf-inhalt">
+    <span class="portfolio-name">Argjent Elmazi</span>
+    <nav class="portfolio-navigation" aria-label="Hauptnavigation">
+      <a href="#projekte">Projekte</a>
+      <a href="#laufbahn">Laufbahn</a>
+      <a class="kontakt-link" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
   <main>
     <h1>Hallo, ich bin Argjent Elmazi.</h1>
     <p>Ich studiere Wirtschaftsinformatik an der Berner Fachhochschule.</p>
     <p>Hier stelle ich Projekte aus meinem Studium vor und zeige,
        welche Technologien ich dabei eingesetzt habe.</p>
   
-<section>
-  <h2>Meine Projekte</h2>
-  <h3>Verspätete Ersatzteillieferungen nachverfolgen</h3>
+<section id="projekte" class="portfolio-projekte" aria-labelledby="projekte-titel">
+  <h2 id="projekte-titel">Meine Projekte</h2>
 
-  <p>
-    In meiner Arbeit bei der SBB habe ich mich mit der Nachverfolgung
-    von Ersatzteilbestellungen beschäftigt. Mein Ziel war es, bei einer
-    Verzögerung zwei Fragen schnell beantworten zu können: Wann trifft
-    das Ersatzteil voraussichtlich ein und wer klärt den Liefertermin ab?
-  </p>
+  <div class="projektliste">
+    <article class="projektkarte projektkarte-breit">
+      <header>
+        <p class="projektart">HF-Diplomarbeit · SBB Infrastruktur</p>
+        <h3>Entwicklung eines Priorisierungsmodells für das Teilportfolio Supply Chain</h3>
+      </header>
+      <p class="projekttext">
+        Welches Vorhaben soll nachrücken, wenn Budget frei wird? Für das Teilportfolio
+        Supply Chain habe ich ein Modell entwickelt, das Vorhaben anhand von fünf
+        Kriterien bewertet. Die Kriterien habe ich durch paarweise Vergleiche gewichtet.
+        Bei der Erprobung mit realen Vorhaben aus drei Bereichen entstand eine Rangfolge
+        von 3,00 bis 4,41 Punkten. So lässt sich begründen, welches Vorhaben bei der
+        nächsten Mittelverteilung Vorrang haben könnte.
+      </p>
+    </article>
 
-  <p>
-    Dafür habe ich eine Bestellübersicht erstellt. Für jede offene
-    Bestellung habe ich den ursprünglich vereinbarten Termin, den
-    aktuellen Liefertermin und die zuständige Person festgehalten.
-    So konnte ich erkennen, welche Lieferungen sich verschoben hatten
-    und bei wem ich nachfragen konnte.
-  </p>
+    <article class="projektkarte">
+      <header>
+        <p class="projektart">Berufspraxis · SBB, Teilportfolio Supply Chain</p>
+        <h3>Power-BI-Dashboard für das Portfoliomanagement</h3>
+      </header>
+      <p class="projekttext">
+        Für unser Portfoliomanagement habe ich ein Dashboard in Power BI gebaut,
+        das alle Projekte des Teilportfolios Supply Chain in einer Übersicht bündelt.
+        Wir sehen die wichtigsten Projektinformationen, die Auslastung und die
+        geplanten Kosten pro Jahr. Für das laufende Jahr zeigt der Bericht sowohl
+        die Werte vom Jahresbeginn bis zum Stichtag (YTD) als auch die Werte für
+        den verbleibenden Teil des Jahres (YTG).
+      </p>
+    </article>
+
+    <article class="projektkarte">
+      <header>
+        <p class="projektart">Interaktive Arbeitsprobe · JavaScript und D3.js</p>
+        <h3>Fahrplan-Radar</h3>
+      </header>
+      <p class="projekttext">
+        Welche Züge verlassen Bern als Nächstes? Im Fahrplan-Radar kannst du einen
+        von vier Schweizer Bahnhöfen auswählen und die Abfahrten nach Zugart filtern.
+        Die Abfahrtstafel zeigt die einzelnen Verbindungen, das Diagramm zählt die
+        Abfahrten je Kategorie. Dazu siehst du das Wetter am gewählten Bahnhof.
+        Mit Beispieldaten kannst du die Anwendung auch offline ausprobieren.
+      </p>
+    </article>
+  </div>
 </section>
+
 
 <section class="laufbahn" id="laufbahn" aria-labelledby="laufbahn-titel">
   <h2 id="laufbahn-titel">Meine Laufbahn</h2>
@@ -110,8 +154,6 @@
     </ol>
   </div>
 </section>
-
-
 <section id="kontakt">
   <h2>Kontakt</h2>
   <p>

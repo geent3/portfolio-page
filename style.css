@@ -1,0 +1,192 @@
+:root {
+  --portfolio-rot: #eb0000;
+  --portfolio-dunkelrot: #a20013;
+  --portfolio-text: #212121;
+  --portfolio-zweittext: #444;
+  --portfolio-hellgrau: #f6f6f6;
+  --portfolio-linie: #dcdcdc;
+  --portfolio-weiss: #fff;
+  --portfolio-rand: clamp(1rem, 5vw, 3rem);
+}
+
+body {
+  margin: 0;
+  background: var(--portfolio-weiss);
+  color: var(--portfolio-text);
+  font: 400 1rem/1.6 Inter, Roboto, system-ui, sans-serif;
+}
+
+.seitenkopf-inhalt,
+body > main {
+  width: min(64rem, calc(100% - var(--portfolio-rand) - var(--portfolio-rand)));
+  margin-inline: auto;
+}
+
+.seitenkopf {
+  border-bottom: 2px solid var(--portfolio-rot);
+}
+
+.seitenkopf-inhalt,
+.portfolio-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.seitenkopf-inhalt {
+  justify-content: space-between;
+  gap: .4rem 1.5rem;
+  padding-block: .7rem;
+}
+
+.portfolio-name {
+  color: var(--portfolio-text);
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.portfolio-navigation {
+  gap: .25rem clamp(.55rem, 2.5vw, 1.65rem);
+}
+
+.portfolio-navigation a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .4rem .3rem;
+  color: var(--portfolio-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portfolio-navigation a:hover,
+.portfolio-navigation a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.portfolio-navigation .kontakt-link {
+  padding-inline: 1rem;
+  border-radius: .4rem;
+  background: var(--portfolio-rot);
+  color: var(--portfolio-weiss);
+}
+
+.portfolio-navigation .kontakt-link:hover {
+  background: var(--portfolio-dunkelrot);
+}
+
+.portfolio-navigation a:focus-visible,
+#kontakt a:focus-visible {
+  outline: 3px solid var(--portfolio-text);
+  outline-offset: 3px;
+}
+
+/* Kurzprofil in der vorhandenen Startseite. */
+body > main {
+  padding-block: clamp(2rem, 6vw, 4.25rem);
+}
+
+main > h1 {
+  max-width: 22ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 5.6vw, 4.1rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+main > p,
+#kontakt > p {
+  max-width: 65ch;
+  margin: .65rem 0;
+  color: var(--portfolio-zweittext);
+}
+
+.portfolio-projekte {
+  margin-block: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(.95rem, 3vw, 2rem);
+  border: 1px solid var(--portfolio-linie);
+  border-radius: .85rem;
+  background: var(--portfolio-hellgrau);
+}
+
+.portfolio-projekte > h2,
+#kontakt > h2 {
+  margin: 0 0 1rem;
+  color: var(--portfolio-text);
+  font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+  letter-spacing: -.04em;
+  line-height: 1.14;
+}
+
+.projektliste {
+  display: grid;
+  gap: 1rem;
+}
+
+.projektkarte {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--portfolio-linie);
+  border-radius: .55rem;
+  background: var(--portfolio-weiss);
+  overflow-wrap: break-word;
+}
+
+.projektkarte-breit {
+  border-inline-start: .25rem solid var(--portfolio-rot);
+}
+
+.projektart {
+  margin: 0 0 .4rem;
+  color: var(--portfolio-dunkelrot);
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.projektkarte h3 {
+  margin: 0;
+  font-size: clamp(1.22rem, 2.15vw, 1.66rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  hyphens: auto;
+}
+
+.projekttext {
+  margin: .85rem 0 0;
+  color: var(--portfolio-zweittext);
+}
+
+main > #kontakt {
+  border-top: 1px solid var(--portfolio-linie);
+  padding-top: 1.6rem;
+}
+
+#kontakt a {
+  color: var(--portfolio-dunkelrot);
+  text-underline-offset: .17em;
+}
+
+/* Ab Tabletbreite bekommt die Diplomarbeit eine eigene, breite Zeile. */
+@media (min-width: 48rem) {
+  .projektliste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projektkarte-breit {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3.5vw, 2.5rem);
+  }
+
+  .projektkarte-breit .projekttext {
+    margin-top: 0;
+  }
+}
