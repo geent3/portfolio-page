@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="de">
+<link rel="stylesheet" href="laufbahn.css">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +32,85 @@
     und bei wem ich nachfragen konnte.
   </p>
 </section>
+
+<section class="laufbahn" id="laufbahn" aria-labelledby="laufbahn-titel">
+  <h2 id="laufbahn-titel">Meine Laufbahn</h2>
+  <p class="laufbahn-intro">
+    Mein Weg begann im Kindergarten in Biel. 2019 kam mit meiner
+    kaufmännischen Lehre bei der SBB die zweite Linie dazu.
+    Heute arbeite ich als Business Analyst und studiere an der Berner Fachhochschule.
+  </p>
+  <div class="route-board">
+    <div class="route-legend" aria-hidden="true">
+      <span class="legend-school">Ausbildung</span>
+      <span class="legend-career">Beruf bei der SBB</span>
+    </div>
+    <ol class="route-list" aria-label="Ausbildung und Beruf, aktuelle Stationen zuerst">
+      <li class="route-row with-career current-stops">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span>Seit <time datetime="2026">2026</time></p>
+          <h3>Bachelor in Wirtschaftsinformatik</h3>
+          <p class="stop-place">Berner Fachhochschule · Abschluss geplant für 2028</p>
+        </div>
+        <div class="route-stop route-career">
+          <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span>Seit <time datetime="2025-09">September 2025</time></p>
+          <h3>Business Analyst</h3>
+        </div>
+      </li>
+      <li class="route-row with-career">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2023">2023</time>–<time datetime="2026">2026</time></p>
+          <h3>Dipl. Wirtschaftsinformatiker HF</h3>
+        </div>
+        <div class="route-stop route-career">
+          <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2023-05">Mai 2023</time> – <time datetime="2025-08">August 2025</time></p>
+          <h3>Fachspezialist Claimmanagement</h3>
+        </div>
+      </li>
+      <li class="route-row with-career">
+        <div class="route-stop route-career">
+          <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2022-08">August 2022</time> – <time datetime="2023-04">April 2023</time></p>
+          <h3>Fachspezialist Prozessmanagement</h3>
+        </div>
+      </li>
+      <li class="route-row with-career shared-stop">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2019">2019</time>–<time datetime="2022">2022</time></p>
+          <h3>Berufsschule</h3>
+          <p class="stop-place">Dreijährige kaufmännische Grundbildung</p>
+        </div>
+        <div class="route-stop route-career">
+          <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2019">2019</time>–<time datetime="2022">2022</time></p>
+          <h3>Kaufmann EFZ</h3>
+          <p class="stop-place">Kaufmännische Lehre bei der SBB</p>
+        </div>
+        <span class="track-connection" aria-hidden="true"></span>
+      </li>
+      <li class="route-row school-years">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span>7.–9. Klasse</p>
+          <h3>Oberstufenzentrum Mett-Bözingen</h3>
+          <p class="stop-place">Biel</p>
+        </div>
+      </li>
+      <li class="route-row school-years">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span>1.–6. Klasse</p>
+          <h3>Quartierschule Bözingen</h3>
+          <p class="stop-place">Biel</p>
+        </div>
+      </li>
+      <li class="route-row school-years">
+        <div class="route-stop route-school">
+          <p class="stop-date"><span class="stop-line">Ausbildung · </span>Schulbeginn</p>
+          <h3>Kindergarten</h3>
+          <p class="stop-place">Biel</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 
 <section id="kontakt">
   <h2>Kontakt</h2>

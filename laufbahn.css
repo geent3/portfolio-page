@@ -1,0 +1,102 @@
+.laufbahn {
+  --blue: #234bd0;
+  --blue-dark: #1738aa;
+  --teal: #086b60;
+  --line: #d7dddc;
+  --surface: #fff;
+  --sub: #465661;
+  --mono: ui-monospace, Consolas, monospace;
+  max-width: 64rem;
+  margin-block: 2.5rem;
+  color: #17252f;
+  font: 400 1rem/1.55 system-ui, sans-serif;
+}
+.laufbahn *, .laufbahn *::before, .laufbahn *::after { box-sizing: border-box; }
+.laufbahn h2 { margin: 0 0 .55rem; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+.laufbahn p { margin: 0; }
+.laufbahn .laufbahn-intro { max-width: 65ch; margin-bottom: 1.2rem; }
+
+.laufbahn .route-board {
+  --track-gap: 2.2rem;
+  --half-gap: calc(var(--track-gap) / 2);
+  --school-x: calc(50% - var(--half-gap));
+  --career-x: calc(50% + var(--half-gap));
+  --rail-width: .27rem;
+  --label-inset: calc(var(--half-gap) + 1.65rem);
+  --pin-y: 1.58rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+.laufbahn .route-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(90deg, #edf2ff 50%, #e8f4ef 50%);
+  border-radius: .8rem .8rem 0 0;
+  border-bottom: 1px solid var(--line);
+  padding: .85rem clamp(.7rem, 2.2vw, 1.8rem);
+}
+.laufbahn .route-legend span { display: flex; align-items: center; gap: .55rem; font-weight: 650; line-height: 1.4; }
+.laufbahn .legend-school { justify-content: flex-end; padding-right: var(--label-inset); color: var(--blue-dark); }
+.laufbahn .legend-career { padding-left: var(--label-inset); color: var(--teal); }
+.laufbahn .route-list { list-style: none; margin: 0; padding: .85rem clamp(.7rem, 2.2vw, 1.8rem) 1.1rem; }
+.laufbahn .route-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; isolation: isolate; }
+
+/* Die Gleise wachsen mit, wenn ein Stationsname auf mehrere Zeilen umbricht. */
+.laufbahn .route-row::before, .laufbahn .route-row.with-career::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: var(--rail-width);
+  transform: translateX(-50%); pointer-events: none;
+}
+.laufbahn .route-row::before { left: var(--school-x); background: var(--blue); }
+.laufbahn .route-row.with-career::after { left: var(--career-x); background: var(--teal); }
+.laufbahn .route-row:first-child::before, .laufbahn .route-row:first-child.with-career::after { top: var(--pin-y); }
+.laufbahn .route-row:last-child::before, .laufbahn .route-row.shared-stop::after { bottom: auto; height: var(--pin-y); }
+.laufbahn .route-stop { position: relative; grid-row: 1; min-width: 0; padding: 1rem .6rem 1.1rem; }
+.laufbahn .route-school { --stop-color: var(--blue); --pin-x: calc(100% - var(--half-gap)); grid-column: 1; text-align: right; padding-right: var(--label-inset); }
+.laufbahn .route-career { --stop-color: var(--teal); --pin-x: var(--half-gap); grid-column: 2; padding-left: var(--label-inset); }
+.laufbahn .route-stop::before, .laufbahn .track-connection::before, .laufbahn .track-connection::after {
+  content: ''; position: absolute; z-index: 2; width: .88rem; height: .88rem;
+  border: .21rem solid var(--stop-color); border-radius: 50%; background: white;
+  transform: translate(-50%, -50%); pointer-events: none;
+}
+.laufbahn .route-stop::before { top: var(--pin-y); left: var(--pin-x); }
+.laufbahn .current-stops .route-stop::before { width: 1.09rem; height: 1.09rem; background: var(--stop-color); box-shadow: inset 0 0 0 .14rem white; }
+.laufbahn .stop-date { color: var(--stop-color); font: 600 .84rem/1.4 var(--mono); }
+.laufbahn .route-stop h3 { margin: .2rem 0 0; font-size: clamp(1rem, 1.55vw, 1.28rem); font-weight: 640; line-height: 1.3; letter-spacing: -.027em; overflow-wrap: anywhere; }
+.laufbahn .stop-place { margin-top: .18rem; color: var(--sub); font-size: .91rem; line-height: 1.45; }
+.laufbahn .shared-stop { border-radius: .55rem; background: #eef4f4; }
+.laufbahn .shared-stop .route-stop::before { content: none; }
+.laufbahn .track-connection {
+  position: absolute; z-index: 2; left: var(--school-x); top: var(--pin-y);
+  width: var(--track-gap); height: .27rem; background: #435b66; transform: translateY(-50%);
+}
+.laufbahn .track-connection::before { --stop-color: var(--blue); left: 0; top: 50%; }
+.laufbahn .track-connection::after { --stop-color: var(--teal); left: 100%; top: 50%; }
+.laufbahn .school-years .route-stop { padding-bottom: .67rem; }
+@media (min-width: 42.001rem) {
+  .laufbahn .stop-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 42rem) {
+  .laufbahn .route-board {
+    --track-gap: .94rem;
+    --school-x: .62rem;
+    --career-x: calc(var(--school-x) + var(--track-gap));
+    --pin-y: 1.41rem;
+    --rail-width: .2rem;
+  }
+  .laufbahn .route-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: .8rem .85rem; background: #edf3f3; }
+  .laufbahn .route-legend span { padding: 0; font-size: .88rem; }
+  .laufbahn .route-list { padding: .5rem .65rem .9rem; }
+  .laufbahn .route-row { display: block; }
+  .laufbahn .route-stop { padding: .83rem .35rem .75rem 2.85rem; text-align: left; }
+  .laufbahn .route-school { --pin-x: var(--school-x); }
+  .laufbahn .route-career { --pin-x: var(--career-x); }
+  .laufbahn .stop-date { font-size: .79rem; }
+  .laufbahn .stop-place { font-size: .86rem; }
+  .laufbahn .route-row:first-child.with-career::after { content: none; }
+  .laufbahn .current-stops .route-career::after {
+    content: ''; position: absolute; top: var(--pin-y); bottom: 0; left: var(--career-x);
+    width: var(--rail-width); background: var(--teal); transform: translateX(-50%);
+  }
+  .laufbahn .shared-stop .route-career { padding-top: .22rem; }
+}
