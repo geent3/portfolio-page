@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eine interaktive Arbeitsprobe von Argjent Elmazi. Abfahrten, Zugarten und Wetter an vier Schweizer Bahnhöfen.">
+  <title>Fahrplan-Radar | Argjent Elmazi</title>
+  <link rel="stylesheet" href="fahrplan-radar/radar.css">
+  <script defer src="fahrplan-radar/vendor/d3.v5.9.2.min.js"></script>
+  <script defer src="fahrplan-radar/modell.js"></script>
+  <script defer src="fahrplan-radar/live.js"></script>
+  <script defer src="fahrplan-radar/diagramm.js"></script>
+  <script defer src="fahrplan-radar/ansicht.js"></script>
+</head>
+<body class="radar">
+  <a class="sprunglink" href="#inhalt">Zum Inhalt</a>
+  <header class="kopf">
+    <div class="rahmen kopf-innen">
+      <span class="name"><span class="namensmarke" aria-hidden="true">AE</span> Argjent Elmazi</span>
+      <a class="portfolio-link" href="index.html#projekte">Zurück zu meinen Projekten</a>
+    </div>
+  </header>
+  <main id="inhalt" class="rahmen" tabindex="-1">
+    <div class="einstieg">
+      <h1>Fahrplan-Radar</h1>
+      <p>Welche Züge fahren als Nächstes? Entdecke die Abfahrten und das Wetter an vier Schweizer Bahnhöfen.</p>
+    </div>
+
+    <p class="css-hinweis">
+      <strong>Das Layout fehlt.</strong> Prüfe, ob der Ordner <code>fahrplan-radar</code>
+      direkt neben <code>fahrplan.html</code> liegt und die Datei <code>radar.css</code> enthält.
+    </p>
+
+    <div class="werkzeugleiste" role="group" aria-label="Fahrplan einstellen">
+      <label for="bahnhof">Bahnhof
+        <span class="auswahl"><select id="bahnhof"></select></span>
+      </label>
+      <label for="zugart">Zugart
+        <span class="auswahl"><select id="zugart"><option value="alle">Alle Zugarten</option></select></span>
+      </label>
+      <fieldset class="datenquelle">
+        <legend>Datenquelle</legend>
+        <div class="moduswahl">
+          <label><input type="radio" name="modus" value="beispiel" checked><span>Beispieldaten</span></label>
+          <label><input type="radio" name="modus" value="live"><span>Live-Daten</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <noscript><p>Bitte aktiviere JavaScript für die interaktive Abfahrtstafel.</p></noscript>
+
+    <div class="dashboard">
+      <section class="tafel" aria-labelledby="tafel-titel">
+        <header class="bahnhofskopf">
+          <div>
+            <p class="tafel-label">Abfahrten ab</p>
+            <h2 id="tafel-titel">Bern</h2>
+            <p id="tafel-stand" class="stand" role="status">Bleibt die Bahnhofsauswahl leer? Prüfe die JavaScript-Dateien im Ordner <code>fahrplan-radar</code>.</p>
+          </div>
+          <svg class="bahnhofsuhr" width="80" height="80" viewBox="0 0 100 100" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="48" class="zifferblatt"/>
+            <g id="uhrstriche"></g>
+            <g id="uhrzeiger" hidden>
+              <path id="stundenzeiger" d="M50 55 V28"/>
+              <path id="minutenzeiger" d="M50 58 V14"/>
+              <circle cx="50" cy="50" r="4" class="uhrmitte"/>
+            </g>
+          </svg>
+        </header>
+        <div class="tafel-inhalt">
+          <table id="abfahrtstabelle" hidden>
+            <caption class="nur-vorlesen" id="tabellentitel">Abfahrtstafel</caption>
+            <thead><tr>
+              <th scope="col" class="spalte-zeit">Abfahrt</th>
+              <th scope="col">Zug / Richtung</th>
+              <th scope="col" class="spalte-gleis">Gleis</th>
+            </tr></thead>
+            <tbody id="abfahrten"></tbody>
+          </table>
+          <p class="meldung" id="tafel-hinweis" hidden></p>
+          <div class="seitennavigation" id="seitenleiste" hidden>
+            <span id="seiteninfo" role="status"></span>
+            <div class="seitentasten" role="group" aria-label="Seiten der Abfahrtstafel">
+              <button type="button" id="zurueck" aria-label="Vorherige Seite">Zurück</button>
+              <button type="button" id="weiter" aria-label="Nächste Seite">Weiter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="seitenkarten">
+        <section class="wetter karte" aria-labelledby="wetter-titel">
+          <h2 id="wetter-titel">Wetter in Bern</h2>
+          <div class="wetter-daten" id="wetter-daten" hidden>
+            <p id="temperatur" class="temperatur"></p>
+            <p id="wetterlage" class="wetterlage"></p>
+          </div>
+          <p id="wetter-stand" class="kleindruck" role="status"></p>
+        </section>
+        <section class="karte" aria-labelledby="diagramm-titel">
+          <h2 id="diagramm-titel">Abfahrten nach Zugart</h2>
+          <p class="kleindruck" id="diagramm-hinweis"></p>
+          <ul class="balkenliste" id="balkenliste" aria-label="Anzahl Abfahrten pro Zugart"></ul>
+        </section>
+      </div>
+    </div>
+    <div class="dateninfo">
+      <p id="modus-hinweis"></p>
+      <button type="button" id="aktualisieren" hidden>Daten aktualisieren</button>
+    </div>
+  </main>
+  <footer class="fuss">
+    <div class="rahmen fuss-innen">
+      <span>Argjent Elmazi · Wirtschaftsinformatik</span>
+      <p>Datenquellen <a href="https://transport.opendata.ch/">Transport API</a> und
+        <a href="https://open-meteo.com/">Open-Meteo</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>
+    </div>
+  </footer>
+</body>
+</html>
