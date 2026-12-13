@@ -1,102 +1,373 @@
+/* Linienplan für Ausbildung und Beruf. Alle Regeln gelten nur in der Laufbahn. */
 .laufbahn {
-  --blue: #234bd0;
-  --blue-dark: #1738aa;
-  --teal: #086b60;
-  --line: #d7dddc;
-  --surface: #fff;
-  --sub: #465661;
-  --mono: ui-monospace, Consolas, monospace;
+  --ausbildung: #303236;
+  --beruf: var(--portfolio-rot, #eb0000);
+  --beruf-text: var(--portfolio-dunkelrot, #a20013);
+  --text: var(--portfolio-text, #212121);
+  --nebenfarbe: #50545a;
+  --rahmen: var(--portfolio-linie, #dcdcdc);
+  --karte: var(--portfolio-hellgrau, #f6f6f6);
+  --weiss: var(--portfolio-weiss, #fff);
   max-width: 64rem;
-  margin-block: 2.5rem;
-  color: #17252f;
-  font: 400 1rem/1.55 system-ui, sans-serif;
+  margin-block: clamp(2.25rem, 5vw, 3.5rem);
+  scroll-margin-top: 1rem;
+  color: var(--text);
+  font: 400 1rem/1.55 Inter, Roboto, system-ui, sans-serif;
 }
-.laufbahn *, .laufbahn *::before, .laufbahn *::after { box-sizing: border-box; }
-.laufbahn h2 { margin: 0 0 .55rem; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
-.laufbahn p { margin: 0; }
-.laufbahn .laufbahn-intro { max-width: 65ch; margin-bottom: 1.2rem; }
 
-.laufbahn .route-board {
-  --track-gap: 2.2rem;
-  --half-gap: calc(var(--track-gap) / 2);
-  --school-x: calc(50% - var(--half-gap));
-  --career-x: calc(50% + var(--half-gap));
-  --rail-width: .27rem;
-  --label-inset: calc(var(--half-gap) + 1.65rem);
-  --pin-y: 1.58rem;
-  border: 1px solid var(--line);
-  border-radius: .85rem;
-  background: var(--surface);
+.laufbahn *,
+.laufbahn *::before,
+.laufbahn *::after {
+  box-sizing: border-box;
 }
+
+.laufbahn h2 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -.04em;
+}
+
+.laufbahn p { margin: 0; }
+
+.laufbahn .laufbahn-intro {
+  max-width: 69ch;
+  margin-bottom: 1.5rem;
+  color: var(--portfolio-zweittext, #444);
+  line-height: 1.6;
+}
+
+/* Eine gemeinsame Geometrie für Gleise, Stationspunkte und Umstieg. */
+.laufbahn .route-board {
+  --gleisabstand: 2.5rem;
+  --halb: calc(var(--gleisabstand) / 2);
+  --schule-x: calc(50% - var(--halb));
+  --beruf-x: calc(50% + var(--halb));
+  --gleisbreite: .28rem;
+  --abstand-zum-gleis: 1.6rem;
+  --einzug: calc(var(--halb) + var(--abstand-zum-gleis));
+  --zeilenrand: .45rem;
+  --punkt-y: 50%;
+  --gleisende: 50%;
+  border: 1px solid var(--rahmen);
+  border-radius: .85rem;
+  background: var(--weiss);
+  box-shadow: 0 5px 18px rgb(26 30 35 / 5%);
+}
+
+/* Die beiden Farbfelder entsprechen den Linien darunter. */
 .laufbahn .route-legend {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: linear-gradient(90deg, #edf2ff 50%, #e8f4ef 50%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-radius: .8rem .8rem 0 0;
-  border-bottom: 1px solid var(--line);
-  padding: .85rem clamp(.7rem, 2.2vw, 1.8rem);
+  overflow: hidden;
 }
-.laufbahn .route-legend span { display: flex; align-items: center; gap: .55rem; font-weight: 650; line-height: 1.4; }
-.laufbahn .legend-school { justify-content: flex-end; padding-right: var(--label-inset); color: var(--blue-dark); }
-.laufbahn .legend-career { padding-left: var(--label-inset); color: var(--teal); }
-.laufbahn .route-list { list-style: none; margin: 0; padding: .85rem clamp(.7rem, 2.2vw, 1.8rem) 1.1rem; }
-.laufbahn .route-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; isolation: isolate; }
 
-/* Die Gleise wachsen mit, wenn ein Stationsname auf mehrere Zeilen umbricht. */
-.laufbahn .route-row::before, .laufbahn .route-row.with-career::after {
-  content: ''; position: absolute; top: 0; bottom: 0; width: var(--rail-width);
-  transform: translateX(-50%); pointer-events: none;
+.laufbahn .route-legend span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  padding: 1rem .6rem;
+  color: var(--weiss);
+  background: var(--linienfarbe);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  text-align: center;
 }
-.laufbahn .route-row::before { left: var(--school-x); background: var(--blue); }
-.laufbahn .route-row.with-career::after { left: var(--career-x); background: var(--teal); }
-.laufbahn .route-row:first-child::before, .laufbahn .route-row:first-child.with-career::after { top: var(--pin-y); }
-.laufbahn .route-row:last-child::before, .laufbahn .route-row.shared-stop::after { bottom: auto; height: var(--pin-y); }
-.laufbahn .route-stop { position: relative; grid-row: 1; min-width: 0; padding: 1rem .6rem 1.1rem; }
-.laufbahn .route-school { --stop-color: var(--blue); --pin-x: calc(100% - var(--half-gap)); grid-column: 1; text-align: right; padding-right: var(--label-inset); }
-.laufbahn .route-career { --stop-color: var(--teal); --pin-x: var(--half-gap); grid-column: 2; padding-left: var(--label-inset); }
-.laufbahn .route-stop::before, .laufbahn .track-connection::before, .laufbahn .track-connection::after {
-  content: ''; position: absolute; z-index: 2; width: .88rem; height: .88rem;
-  border: .21rem solid var(--stop-color); border-radius: 50%; background: white;
-  transform: translate(-50%, -50%); pointer-events: none;
+
+.laufbahn .legend-school,
+.laufbahn .route-school {
+  --linienfarbe: var(--ausbildung);
+  --datumsfarbe: var(--ausbildung);
 }
-.laufbahn .route-stop::before { top: var(--pin-y); left: var(--pin-x); }
-.laufbahn .current-stops .route-stop::before { width: 1.09rem; height: 1.09rem; background: var(--stop-color); box-shadow: inset 0 0 0 .14rem white; }
-.laufbahn .stop-date { color: var(--stop-color); font: 600 .84rem/1.4 var(--mono); }
-.laufbahn .route-stop h3 { margin: .2rem 0 0; font-size: clamp(1rem, 1.55vw, 1.28rem); font-weight: 640; line-height: 1.3; letter-spacing: -.027em; overflow-wrap: anywhere; }
-.laufbahn .stop-place { margin-top: .18rem; color: var(--sub); font-size: .91rem; line-height: 1.45; }
-.laufbahn .shared-stop { border-radius: .55rem; background: #eef4f4; }
+
+.laufbahn .legend-career,
+.laufbahn .route-career {
+  --linienfarbe: var(--beruf);
+  --datumsfarbe: var(--beruf-text);
+}
+
+.laufbahn .route-legend span::before {
+  content: "";
+  flex: 0 0 2rem;
+  height: 1rem;
+  background:
+    radial-gradient(circle, var(--linienfarbe) .2rem, currentColor .22rem .37rem, transparent .39rem),
+    linear-gradient(currentColor, currentColor) center / 100% .16rem no-repeat;
+}
+
+.laufbahn .route-list {
+  list-style: none;
+  margin: 0;
+  padding: clamp(.75rem, 2vw, 1.35rem) clamp(.8rem, 2.5vw, 1.7rem);
+}
+
+.laufbahn .route-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Jede Zeile trägt ihren Gleisabschnitt selbst. Mehrzeiliger Text verlängert ihn. */
+.laufbahn .route-row::before,
+.laufbahn .route-row.with-career::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: var(--gleisbreite);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.laufbahn .route-row::before {
+  left: var(--schule-x);
+  background: var(--ausbildung);
+}
+
+.laufbahn .route-row.with-career::after {
+  left: var(--beruf-x);
+  background: var(--beruf);
+}
+
+.laufbahn .route-row:first-child::before,
+.laufbahn .route-row:first-child.with-career::after {
+  top: var(--gleisende);
+}
+
+.laufbahn .route-row:last-child::before,
+.laufbahn .route-row.shared-stop::after {
+  bottom: auto;
+  height: var(--gleisende);
+}
+
+/* Stationskarten. Die Punkte sitzen ausserhalb der Karte genau auf dem Gleis. */
+.laufbahn .route-stop {
+  position: relative;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin-block: var(--zeilenrand);
+  padding: 1rem clamp(.95rem, 1.8vw, 1.35rem);
+  border-radius: .62rem;
+  background: var(--karte);
+  box-shadow: inset 0 0 0 1px #e6e6e6, 0 2px 4px rgb(0 0 0 / 3%);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.laufbahn .route-school {
+  --punkt-x: calc(100% + var(--abstand-zum-gleis));
+  grid-column: 1;
+  margin-right: var(--einzug);
+  text-align: right;
+}
+
+.laufbahn .route-career {
+  --punkt-x: calc(0px - var(--abstand-zum-gleis));
+  grid-column: 2;
+  margin-left: var(--einzug);
+}
+
+.laufbahn .route-stop::before,
+.laufbahn .track-connection::before,
+.laufbahn .track-connection::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 1rem;
+  height: 1rem;
+  border: .22rem solid var(--linienfarbe);
+  border-radius: 50%;
+  background: var(--weiss);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.laufbahn .route-stop::before {
+  left: var(--punkt-x);
+  top: var(--punkt-y);
+}
+
+.laufbahn .stop-date {
+  color: var(--datumsfarbe);
+  font-weight: 700;
+  font-size: .9rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.laufbahn .route-stop h3 {
+  margin: .25rem 0 0;
+  font-size: clamp(1.05rem, 1.65vw, 1.23rem);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  font-weight: 700;
+}
+
+.laufbahn .stop-place {
+  margin-top: .25rem;
+  color: var(--nebenfarbe);
+  font-size: .94rem;
+  line-height: 1.45;
+}
+
+/* Aktuelle Stationen mit kräftiger Innenkante und doppeltem Stationsring. */
+.laufbahn .current-stops .route-school { --kante: -.25rem; }
+.laufbahn .current-stops .route-career { --kante: .25rem; }
+
+.laufbahn .current-stops .route-stop {
+  background: var(--weiss);
+  box-shadow:
+    inset var(--kante) 0 var(--linienfarbe),
+    inset 0 0 0 1px var(--rahmen),
+    0 4px 13px rgb(27 29 32 / 8%);
+}
+
+.laufbahn .current-stops .route-stop::before {
+  width: 1.28rem;
+  height: 1.28rem;
+  background: var(--linienfarbe);
+  box-shadow: inset 0 0 0 .16rem var(--weiss), 0 0 0 .18rem var(--weiss);
+}
+
+/* Die Ausbildung läuft bis zum Kindergarten weiter. Das rote Gleis endet 2019. */
 .laufbahn .shared-stop .route-stop::before { content: none; }
+
 .laufbahn .track-connection {
-  position: absolute; z-index: 2; left: var(--school-x); top: var(--pin-y);
-  width: var(--track-gap); height: .27rem; background: #435b66; transform: translateY(-50%);
+  position: absolute;
+  top: 50%;
+  left: var(--schule-x);
+  width: var(--gleisabstand);
+  height: var(--gleisbreite);
+  background: var(--ausbildung);
+  transform: translateY(-50%);
+  pointer-events: none;
 }
-.laufbahn .track-connection::before { --stop-color: var(--blue); left: 0; top: 50%; }
-.laufbahn .track-connection::after { --stop-color: var(--teal); left: 100%; top: 50%; }
-.laufbahn .school-years .route-stop { padding-bottom: .67rem; }
-@media (min-width: 42.001rem) {
-  .laufbahn .stop-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.laufbahn .track-connection::before {
+  --linienfarbe: var(--ausbildung);
+  left: 0;
+  top: 50%;
 }
-@media (max-width: 42rem) {
+
+.laufbahn .track-connection::after {
+  --linienfarbe: var(--beruf);
+  left: 100%;
+  top: 50%;
+}
+
+.laufbahn .school-years .route-stop { padding-block: .8rem; }
+
+/* In zwei Spalten steht die Linienbezeichnung schon in der Kopfzeile. */
+.laufbahn .stop-line {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Auf schmalen Bildschirmen verlaufen beide Gleise links neben den Karten. */
+@media (max-width: 47rem) {
   .laufbahn .route-board {
-    --track-gap: .94rem;
-    --school-x: .62rem;
-    --career-x: calc(var(--school-x) + var(--track-gap));
-    --pin-y: 1.41rem;
-    --rail-width: .2rem;
+    --gleisabstand: 1.25rem;
+    --schule-x: .65rem;
+    --beruf-x: calc(var(--schule-x) + var(--gleisabstand));
+    --gleisbreite: .22rem;
+    --einzug: calc(var(--beruf-x) + 1.25rem);
+    --zeilenrand: .375rem;
+    --punkt-y: 1.5rem;
+    --gleisende: calc(var(--zeilenrand) + var(--punkt-y));
   }
-  .laufbahn .route-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: .8rem .85rem; background: #edf3f3; }
-  .laufbahn .route-legend span { padding: 0; font-size: .88rem; }
-  .laufbahn .route-list { padding: .5rem .65rem .9rem; }
-  .laufbahn .route-row { display: block; }
-  .laufbahn .route-stop { padding: .83rem .35rem .75rem 2.85rem; text-align: left; }
-  .laufbahn .route-school { --pin-x: var(--school-x); }
-  .laufbahn .route-career { --pin-x: var(--career-x); }
-  .laufbahn .stop-date { font-size: .79rem; }
-  .laufbahn .stop-place { font-size: .86rem; }
-  .laufbahn .route-row:first-child.with-career::after { content: none; }
+
+  .laufbahn .route-legend span {
+    gap: .45rem;
+    padding: .85rem .45rem;
+    font-size: .93rem;
+  }
+
+  .laufbahn .route-legend span::before { flex-basis: 1.35rem; }
+  .laufbahn .route-list { padding: .6rem .75rem .85rem; }
+  .laufbahn .route-row { grid-template-columns: minmax(0, 1fr); }
+
+  .laufbahn .route-stop {
+    grid-column: 1;
+    grid-row: auto;
+    margin-inline: var(--einzug) 0;
+    padding: .9rem 1rem;
+    text-align: left;
+  }
+
+  .laufbahn .route-school { --punkt-x: calc(var(--schule-x) - var(--einzug)); }
+  .laufbahn .route-career { --punkt-x: calc(var(--beruf-x) - var(--einzug)); }
+  .laufbahn .current-stops .route-school { --kante: .25rem; }
+  .laufbahn .stop-date { font-size: .875rem; text-wrap: pretty; }
+  .laufbahn .stop-place { font-size: .91rem; }
+  .laufbahn .stop-line {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  /* In der ersten Zeile beginnt der rote Strang erst an der zweiten Karte. */
+  .laufbahn .current-stops.with-career::after { content: none; }
   .laufbahn .current-stops .route-career::after {
-    content: ''; position: absolute; top: var(--pin-y); bottom: 0; left: var(--career-x);
-    width: var(--rail-width); background: var(--teal); transform: translateX(-50%);
+    content: "";
+    position: absolute;
+    top: var(--punkt-y);
+    bottom: calc(0px - var(--zeilenrand));
+    left: var(--punkt-x);
+    width: var(--gleisbreite);
+    transform: translateX(-50%);
+    background: var(--beruf);
   }
-  .laufbahn .shared-stop .route-career { padding-top: .22rem; }
+
+  /* Beide Hälften der Lehre teilen sich eine Karte und denselben Umsteigepunkt. */
+  .laufbahn .route-row.shared-stop::after { height: 50%; }
+  .laufbahn .shared-stop .route-school {
+    margin-bottom: 0;
+    border-radius: .62rem .62rem 0 0;
+    box-shadow: none;
+  }
+  .laufbahn .shared-stop .route-career {
+    margin-top: 0;
+    border-radius: 0 0 .62rem .62rem;
+    box-shadow: inset 0 1px var(--rahmen);
+  }
+}
+
+@media (max-width: 25rem) {
+  .laufbahn .route-list { padding-inline: .48rem .6rem; }
+  .laufbahn .route-legend span { font-size: .875rem; }
+  .laufbahn .route-legend span::before { display: none; }
+  .laufbahn .route-stop { padding-inline: .78rem; }
+}
+
+@media (forced-colors: active) {
+  .laufbahn .route-board {
+    --ausbildung: CanvasText;
+    --beruf: LinkText;
+    --weiss: Canvas;
+  }
+  .laufbahn .route-legend span,
+  .laufbahn .route-stop { border: 1px solid CanvasText; }
+  .laufbahn .route-row::before,
+  .laufbahn .route-row::after,
+  .laufbahn .route-stop::before,
+  .laufbahn .route-stop::after,
+  .laufbahn .track-connection,
+  .laufbahn .track-connection::before,
+  .laufbahn .track-connection::after { forced-color-adjust: none; }
 }
