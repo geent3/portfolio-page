@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mein Portfolio | Wirtschaftsinformatik</title>
+  <title>Argjent Elmazi | Business Analyst bei der SBB</title>
+  <meta name="description" content="Argjent Elmazi, Business Analyst bei der SBB und Student der Wirtschaftsinformatik an der Berner Fachhochschule. Meine Projekte und meine Laufbahn.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="laufbahn.css">
   <link rel="stylesheet" href="fahrplan-radar/projektlink.css">
   <link rel="stylesheet" href="priorisierung/projektlink.css">
+  <link rel="stylesheet" href="startbereich/start.css">
 </head>
 <body>
-  <header class="seitenkopf">
+  <header id="seitenanfang" class="seitenkopf">
     <div class="seitenkopf-inhalt">
-      <span class="portfolio-name">Argjent Elmazi</span>
+      <a class="portfolio-name start-logo" href="#seitenanfang" aria-label="Argjent Elmazi, zum Seitenanfang">
+        <span class="start-monogramm" aria-hidden="true">AE</span>
+        <span class="start-vollname">Argjent Elmazi</span>
+      </a>
       <nav class="portfolio-navigation" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#laufbahn">Laufbahn</a>
@@ -22,10 +27,24 @@
   </header>
 
   <main>
-    <h1>Hallo, ich bin Argjent Elmazi.</h1>
-    <p>Ich studiere Wirtschaftsinformatik an der Berner Fachhochschule.</p>
-    <p>Hier stelle ich Projekte aus meinem Studium vor und zeige,
-       welche Technologien ich dabei eingesetzt habe.</p>
+    <section class="startbereich" aria-labelledby="start-name">
+      <div class="start-text">
+        <h1 id="start-name">Argjent <span>Elmazi<span class="start-punkt" aria-hidden="true">.</span></span></h1>
+        <p class="start-rolle">Business Analyst bei der SBB</p>
+        <p class="start-intro">
+          Ich studiere Wirtschaftsinformatik an der Berner Fachhochschule...xy...
+        </p>
+        <div class="start-links">
+          <a class="start-link start-link-rot" href="#projekte">Meine Projekte</a>
+          <a class="start-link" href="#laufbahn">Meine Laufbahn</a>
+        </div>
+      </div>
+      <div class="start-bild">
+        <img src="startbereich/zug-am-see.webp" width="1254" height="1254"
+             alt="Ein rot-weisser Zug fährt am Ufer eines Bergsees entlang. KI-generiertes Motiv."
+             fetchpriority="high">
+      </div>
+    </section>
 
     <section id="projekte" class="portfolio-projekte" aria-labelledby="projekte-titel">
       <h2 id="projekte-titel">Meine Projekte</h2>
@@ -94,7 +113,7 @@
         <ol class="route-list" aria-label="Ausbildung und Beruf, aktuelle Stationen zuerst">
           <li class="route-row with-career current-stops">
             <div class="route-stop route-school">
-              <p class="stop-date"><span class="stop-line">Ausbildung · </span>Seit <time datetime="2026"> September 2026</time></p>
+              <p class="stop-date"><span class="stop-line">Ausbildung · </span>Seit <time datetime="2026-09">September 2026</time></p>
               <h3>Bachelor in Wirtschaftsinformatik</h3>
               <p class="stop-place">Berner Fachhochschule · Abschluss geplant für 2028</p>
             </div>
@@ -106,7 +125,7 @@
           </li>
           <li class="route-row with-career">
             <div class="route-stop route-school">
-              <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2023">Oktober 2023</time>–<time datetime="2026">September 2026</time></p>
+              <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2023-10">Oktober 2023</time> – <time datetime="2026-09">September 2026</time></p>
               <h3>Dipl. Wirtschaftsinformatiker HF</h3>
             </div>
             <div class="route-stop route-career">
@@ -124,12 +143,12 @@
           </li>
           <li class="route-row with-career shared-stop">
             <div class="route-stop route-school">
-              <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2019">August 2019</time>–<time datetime="2022"> Juli 2022</time></p>
+              <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2019-08">August 2019</time> – <time datetime="2022-07">Juli 2022</time></p>
               <h3>Berufsschule</h3>
               <p class="stop-place">Dreijährige kaufmännische Grundbildung</p>
             </div>
             <div class="route-stop route-career">
-              <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2019">August 2019</time>–<time datetime="2022"> Juli 2022</time></p>
+              <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2019-08">August 2019</time> – <time datetime="2022-07">Juli 2022</time></p>
               <h3>Kaufmann EFZ</h3>
               <p class="stop-place">Kaufmännische Lehre bei der SBB</p>
             </div>

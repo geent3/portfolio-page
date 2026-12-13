@@ -1,0 +1,184 @@
+/* Lokale Schrift für die grossen Buchstaben im Einstieg. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("DM-Sans-Bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Das Monogramm greift die Kopfzeile der beiden Arbeitsproben auf. */
+.start-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  color: var(--portfolio-text);
+  font-family: "DM Sans", Inter, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.start-monogramm {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .38rem;
+  background: var(--portfolio-rot);
+  color: white;
+  font-size: 1.05rem;
+  letter-spacing: -.06em;
+}
+
+.start-logo:focus-visible,
+.start-link:focus-visible {
+  outline: 3px solid var(--portfolio-text);
+  outline-offset: 4px;
+}
+
+/* Das Bild hat von Anfang an einen festen Platz, auch während es lädt. */
+.startbereich {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(1.6rem, 4.5vw, 4.2rem);
+  align-items: center;
+}
+
+.start-text,
+.start-bild {
+  min-width: 0;
+}
+
+.startbereich h1 {
+  margin: 0;
+  font: 700 clamp(4.2rem, 8.5vw, 6.8rem)/.94 "DM Sans", Inter, system-ui, sans-serif;
+  letter-spacing: -.065em;
+  color: var(--portfolio-text);
+  overflow-wrap: anywhere;
+}
+
+.startbereich h1 > span { display: block; }
+.start-punkt { color: var(--portfolio-rot); }
+
+.start-rolle {
+  margin: 1.25rem 0 .85rem;
+  color: var(--portfolio-dunkelrot);
+  font: 700 clamp(1.3rem, 2.15vw, 1.63rem)/1.23 "DM Sans", Inter, system-ui, sans-serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.start-intro {
+  margin: 0;
+  max-width: 45ch;
+  font-size: clamp(1rem, 1.32vw, 1.125rem);
+  line-height: 1.63;
+  color: var(--portfolio-zweittext);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+.start-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.start-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: .7rem clamp(.85rem, 1.5vw, 1.35rem);
+  border: 1px solid #95989b;
+  border-radius: .45rem;
+  background: var(--portfolio-weiss);
+  color: var(--portfolio-text);
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.35;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.start-link:hover {
+  border-color: var(--portfolio-text);
+  background: var(--portfolio-hellgrau);
+}
+
+.start-link-rot {
+  border-color: var(--portfolio-rot);
+  background: var(--portfolio-rot);
+  color: white;
+}
+
+.start-link-rot:hover {
+  border-color: var(--portfolio-dunkelrot);
+  background: var(--portfolio-dunkelrot);
+}
+
+.start-bild {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .9rem;
+  background: var(--portfolio-hellgrau);
+}
+
+.start-bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 53%;
+}
+
+#projekte,
+#kontakt { scroll-margin-top: 1rem; }
+
+/* Unterhalb der Tabletbreite folgen Bild und Text aufeinander. */
+@media (max-width: 47rem) {
+  .startbereich {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .startbereich h1 { font-size: clamp(3.65rem, 16.5vw, 5.6rem); }
+  .start-rolle { margin: 1rem 0 .7rem; font-size: clamp(1.22rem, 4.7vw, 1.52rem); }
+  .start-intro { max-width: 54ch; }
+  .start-bild { aspect-ratio: 6 / 5; }
+}
+
+@media (max-width: 34rem) {
+  .seitenkopf .seitenkopf-inhalt { gap: .4rem .6rem; padding-block: .55rem; }
+  .start-vollname { display: none; }
+  .start-monogramm { width: 2.2rem; height: 2.2rem; }
+  .seitenkopf .portfolio-navigation { gap: .25rem clamp(.35rem, 2vw, .65rem); font-size: .92rem; }
+  .seitenkopf .portfolio-navigation a { padding-inline: .22rem; }
+  .seitenkopf .portfolio-navigation .kontakt-link { padding-inline: .75rem; }
+  .start-links { gap: .6rem; }
+  .start-link { flex: 1 1 8.25rem; padding-inline: .5rem; font-size: .93rem; }
+}
+
+@media (max-width: 21rem) {
+  .start-links { flex-direction: column; }
+  .start-link { flex: none; }
+}
+
+/* Die Animation ist rein visuell. Alle Verweise sind sofort bedienbar. */
+@media (prefers-reduced-motion: no-preference) {
+  .start-text { animation: start-einblenden .48s ease-out; }
+  .start-bild img { animation: start-zoom .9s cubic-bezier(.22, .7, .3, 1); }
+  .start-link { transition: background-color .16s, border-color .16s; }
+}
+
+@keyframes start-einblenden {
+  from { opacity: .55; transform: translateY(.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes start-zoom {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
