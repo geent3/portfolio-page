@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drei fiktive Vorhaben des Teilportfolios Supply Chain anhand von fünf gewichteten Kriterien vergleichen. Eine Demo zur HF-Diplomarbeit von Argjent Elmazi.">
+  <title>Priorisierungsrechner | Argjent Elmazi</title>
+  <link rel="stylesheet" href="rechner.css">
+  <script defer src="modell.js"></script>
+  <script defer src="rechner.js"></script>
+</head>
+<body class="rechner">
+  <a class="sprunglink" href="#bewertung">Zur Bewertung springen</a>
+  <header class="seitenkopf">
+    <div class="rahmen kopfzeile">
+      <span class="name"><span class="monogramm" aria-hidden="true">AE</span>Argjent Elmazi</span>
+      <a class="rueckweg" href="../index.html#projekte">Zurück zu meinen Projekten</a>
+    </div>
+  </header>
+
+  <main class="rahmen">
+    <div class="einstieg">
+      <div>
+        <p class="kontext">HF-Diplomarbeit · Teilportfolio Supply Chain</p>
+        <h1>Vorhaben priorisieren</h1>
+        <p class="einleitung">Welches Vorhaben hat Vorrang, wenn Budget frei wird? Bewerte drei fiktive Vorhaben und vergleiche ihre Punktzahlen.</p>
+      </div>
+      <button class="knopf zuruecksetzen" type="button" id="zuruecksetzen">
+        <svg class="symbol" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Beispiel zurücksetzen
+      </button>
+    </div>
+    <p class="css-hinweis">Das Layout fehlt. Prüfe, ob <code>rechner.css</code> neben <code>rechner.html</code> liegt.</p>
+    <p id="ladehinweis" role="status">Der Rechner wird geladen. Falls dieser Text stehen bleibt, prüfe, ob JavaScript aktiviert ist und die Dateien <code>modell.js</code> und <code>rechner.js</code> im selben Ordner liegen.</p>
+
+    <div id="arbeitsbereich" class="arbeitsbereich" hidden>
+      <section class="karte bewertung" id="bewertung" aria-labelledby="projektname" tabindex="-1">
+        <fieldset class="projektwahl">
+          <legend class="nur-vorlesen">Vorhaben auswählen</legend>
+          <label>
+            <input type="radio" name="projekt" value="0" checked>
+            <span>
+              <svg class="symbol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/>
+                <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>
+              </svg>
+              Fahrzeuge
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="projekt" value="1">
+            <span>
+              <svg class="symbol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>
+              </svg>
+              Prüfstand
+            </span>
+          </label>
+          <label>
+            <input type="radio" name="projekt" value="2">
+            <span>
+              <svg class="symbol" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"/>
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"/>
+                <path d="M6 13h12"/><path d="M6 17h12"/>
+              </svg>
+              Lager
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="karteninhalt">
+          <div class="projektkopf">
+            <div>
+              <p id="bereich" class="bereich"></p>
+              <h2 id="projektname"></h2>
+            </div>
+            <div class="punktsumme">
+              <span class="nur-vorlesen">Gesamtpunktzahl </span>
+              <strong id="gesamtwert"></strong><span> / 5</span>
+            </div>
+          </div>
+          <p class="beschreibung" id="beschreibung"></p>
+          <div class="skala">
+            <h3>Bewertung</h3>
+            <p id="skalenhinweis">1 = sehr gering · 5 = sehr hoch</p>
+          </div>
+          <div id="kriterien" aria-describedby="skalenhinweis"></div>
+          <details class="rechenweg" id="rechenweg">
+            <summary>Wie entsteht die Punktzahl?</summary>
+            <p>Ich multipliziere die Punkte je Kriterium mit dem jeweiligen Gewicht und zähle die Beiträge zusammen.</p>
+            <table>
+              <caption id="rechnungstitel" class="nur-vorlesen"></caption>
+              <thead>
+                <tr><th scope="col">Kriterium</th><th scope="col">Rechnung</th><th scope="col">Beitrag</th></tr>
+              </thead>
+              <tbody id="rechnung"></tbody>
+              <tfoot><tr><th scope="row" colspan="2">Gesamtpunktzahl</th><td id="rechnungssumme"></td></tr></tfoot>
+            </table>
+          </details>
+          <a href="#rangliste" class="mobil-link">Zur Rangliste</a>
+        </div>
+      </section>
+
+      <div class="ergebnisse">
+        <section id="rangliste" class="rangkarte" aria-labelledby="rangtitel" tabindex="-1">
+          <div class="rangkopf">
+            <h2 id="rangtitel">Rangliste</h2>
+            <span>Max. 5 Punkte</span>
+          </div>
+          <ol id="rangkarten" class="rangfolge" role="list"></ol>
+          <p class="abstand" id="vorsprung"></p>
+        </section>
+
+        <section class="karte gewichte" aria-labelledby="gewichtstitel">
+          <h2 id="gewichtstitel">Gewichtung</h2>
+          <p id="gewichtungsart"></p>
+          <button class="knopf primaer" id="gewichte-oeffnen" type="button" aria-haspopup="dialog">
+            <svg class="symbol" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/>
+              <path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>
+            </svg>
+            Gewichtung ändern
+          </button>
+        </section>
+        <a href="#bewertung" class="mobil-link">Zur Bewertung</a>
+      </div>
+    </div>
+    <p id="rueckmeldung" class="nur-vorlesen" role="status" aria-atomic="true"></p>
+
+    <section class="hintergrund" aria-labelledby="hintergrund-titel">
+      <h2 id="hintergrund-titel">Aus meiner Diplomarbeit</h2>
+      <p>Für das Teilportfolio Supply Chain der SBB Infrastruktur habe ich ein Priorisierungsmodell entwickelt.
+        Mit dem Analytic Hierarchy Process (AHP) habe ich die fünf Kriterien paarweise verglichen und daraus ihre Gewichte abgeleitet.
+        Bei neuen Vorhaben hilft die Eisenhower-Matrix, Dringlichkeit und Wichtigkeit getrennt zu beurteilen.</p>
+      <p>Hier kannst du die Nutzwertanalyse mit Beispieldaten ausprobieren. Für die Finanzierungsentscheidung
+        betrachte ich zusätzlich den Mittelbedarf pro Jahr und Leistungsvereinbarungsperiode.</p>
+    </section>
+  </main>
+
+  <dialog id="gewichtsdialog" aria-labelledby="dialogtitel" aria-describedby="dialoginfo">
+    <form id="gewichtsformular" novalidate>
+      <div class="dialogkopf">
+        <h2 id="dialogtitel">Gewichtung ändern</h2>
+        <button class="schliessen" id="schliessen" type="button" aria-label="Schliessen">
+          <svg class="symbol" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p id="dialoginfo">Verteile 100 % auf die fünf Kriterien. Die Gewichte gelten für alle drei Vorhaben.</p>
+      <div id="gewichtsfelder"></div>
+      <p class="summe" id="summenhinweis" role="status" aria-atomic="true"></p>
+      <div class="aktionen">
+        <button type="button" id="abbrechen" class="knopf">Abbrechen</button>
+        <button type="submit" id="speichern" class="knopf primaer">Übernehmen</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

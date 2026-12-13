@@ -1,0 +1,23 @@
+/* Link in der breiten Projektkarte auf der Portfolio-Startseite. */
+.projektkarte .modell-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 1.1rem;
+  padding: .45rem 1rem;
+  border-radius: .4rem;
+  background: var(--portfolio-rot, #eb0000);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.projektkarte .modell-link:hover {
+  background: var(--portfolio-dunkelrot, #a20013);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.projektkarte .modell-link:focus-visible {
+  outline: 3px solid #212121;
+  outline-offset: 3px;
+}

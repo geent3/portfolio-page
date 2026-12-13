@@ -1,0 +1,310 @@
+@font-face {
+  font-family: Inter;
+  src: url("schriften/Inter-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("schriften/Inter-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.rechner {
+  --rot: #e60000;
+  --dunkelrot: #a20013;
+  --schwarz: #202225;
+  --grau: #535960;
+  --linie: #dcdfe2;
+  --hell: #f5f6f7;
+  --abstand: clamp(1.1rem, 2.3vw, 1.8rem);
+  --radius: .85rem;
+  margin: 0;
+  background: var(--hell);
+  color: var(--schwarz);
+  font: 400 1rem/1.55 Inter, Roboto, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+.rechner *, .rechner *::before, .rechner *::after { box-sizing: border-box; }
+.rechner [hidden], .rechner .css-hinweis { display: none !important; }
+.rechner :is(h1, h2, h3, p, ol, fieldset) { margin: 0; }
+.rechner :is(h1, h2, h3, strong) { font-weight: 700; }
+.rechner :is(p, h1, h2, h3, strong, th, td, span) { overflow-wrap: anywhere; hyphens: auto; }
+.rechner :is(button, input) { font: inherit; }
+.rechner :is(button, summary, input[type="radio"], .projektwahl label, .punktwahl label) { cursor: pointer; }
+.rechner a { color: var(--dunkelrot); font-weight: 700; text-underline-offset: .22em; }
+.rechner a:hover { color: var(--rot); }
+.rechner :focus-visible { outline: 3px solid var(--dunkelrot); outline-offset: 3px; }
+.rechner section[tabindex="-1"] { scroll-margin-top: 1rem; }
+.rechner .rahmen { width: min(75rem, 100% - clamp(2rem, 8vw, 7rem)); margin-inline: auto; }
+.rechner .symbol { flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.rechner .nur-vorlesen, .rechner input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  margin: 0;
+  white-space: nowrap;
+}
+.rechner .sprunglink { position: absolute; left: 1rem; top: .3rem; transform: translateY(-150%); }
+.rechner .sprunglink:focus { padding: .55rem; background: white; transform: none; z-index: 2; }
+
+/* Kopfzeile und Einleitung */
+.rechner .seitenkopf { background: white; border-bottom: 2px solid var(--rot); }
+.rechner .kopfzeile, .rechner .einstieg, .rechner .projektkopf,
+.rechner .skala, .rechner .rangkopf, .rechner .dialogkopf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.2rem;
+}
+.rechner .kopfzeile { padding-block: .7rem; }
+.rechner .name { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; letter-spacing: -.035em; }
+.rechner .monogramm {
+  display: grid;
+  place-items: center;
+  background: var(--rot);
+  color: white;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .35rem;
+}
+.rechner .rueckweg, .rechner .mobil-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .94rem; }
+.rechner .mobil-link { display: none; }
+.rechner .einstieg { align-items: flex-end; gap: 1.3rem 2rem; padding-block: clamp(1.8rem, 4vw, 3.3rem) 1.7rem; }
+.rechner .einstieg > div { flex: 1 1 34rem; }
+.rechner .kontext { margin-bottom: .6rem; font-weight: 700; color: var(--dunkelrot); font-size: .95rem; }
+.rechner h1 { font-size: clamp(2.15rem, 4.9vw, 4.15rem); line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
+.rechner .einleitung { margin-top: .8rem; max-width: 64ch; color: var(--grau); font-size: clamp(1rem, 1.4vw, 1.12rem); }
+.rechner .knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 2.875rem;
+  padding: .62rem 1.05rem;
+  border: 1px solid #babec3;
+  border-radius: .48rem;
+  background: white;
+  color: var(--schwarz);
+  font-size: .94rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.rechner .knopf:hover:enabled { border-color: #70757b; background: #f1f2f4; }
+.rechner .primaer { color: white; border-color: var(--rot); background: var(--rot); }
+.rechner .primaer:hover:enabled { border-color: var(--dunkelrot); background: var(--dunkelrot); }
+.rechner .knopf:disabled { color: #60646a; background: #e7e8e9; border-color: #d4d6d9; cursor: default; }
+
+/* Auswahl und Bewertung */
+.rechner .arbeitsbereich {
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(20rem, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.55rem);
+}
+.rechner .karte, .rechner .rangkarte {
+  min-width: 0;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 2px 4px rgb(20 26 32 / 3%);
+}
+.rechner .projektwahl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--linie);
+}
+.rechner .projektwahl label, .rechner .punktwahl label { position: relative; min-width: 0; }
+.rechner .projektwahl label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  padding: 1rem .4rem;
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  font-size: .975rem;
+  font-weight: 700;
+  color: var(--grau);
+  text-align: center;
+}
+.rechner .projektwahl label:first-of-type span { border-top-left-radius: var(--radius); }
+.rechner .projektwahl label:last-of-type span { border-top-right-radius: var(--radius); }
+.rechner .projektwahl input:checked + span { background: #fff5f5; color: var(--dunkelrot); border-color: var(--rot); }
+.rechner .projektwahl label:hover span { color: var(--dunkelrot); }
+.rechner .projektwahl input:focus-visible + span { outline: 3px solid var(--dunkelrot); outline-offset: -5px; }
+.rechner .karteninhalt { padding: var(--abstand); }
+.rechner .projektkopf { align-items: end; }
+.rechner .bereich { margin-bottom: .25rem; font-size: .9rem; color: var(--grau); }
+.rechner h2 { line-height: 1.2; font-size: clamp(1.35rem, 2.25vw, 1.7rem); letter-spacing: -.04em; }
+.rechner .projektkopf h2 { font-size: clamp(1.55rem, 2.7vw, 2rem); }
+.rechner .punktsumme { line-height: 1.1; color: var(--grau); white-space: nowrap; }
+.rechner .punktsumme strong { color: var(--dunkelrot); font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.045em; }
+.rechner .beschreibung { margin-top: .75rem; color: var(--grau); }
+.rechner .skala { margin: 1.45rem 0 0; padding-bottom: .7rem; gap: .25rem .8rem; }
+.rechner .skala h3 { font-size: 1.1rem; letter-spacing: -.025em; }
+.rechner .skala p { font-size: .88rem; color: var(--grau); }
+.rechner .kriterium {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13.8rem, 38%);
+  align-items: center;
+  gap: .75rem 1.3rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--linie);
+}
+.rechner .beschriftung { display: flex; align-items: baseline; flex-wrap: wrap; gap: .23rem .62rem; line-height: 1.4; }
+.rechner .beschriftung strong { letter-spacing: -.025em; }
+.rechner .anteil { font-size: .89rem; color: var(--dunkelrot); font-weight: 700; white-space: nowrap; }
+.rechner .frage { flex: 1 1 100%; font-size: .9rem; line-height: 1.45; color: var(--grau); }
+.rechner .punktwahl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; }
+.rechner .punktwahl label span {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  border: 1px solid #c2c6ca;
+  border-radius: .42rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.rechner .punktwahl label:hover span { border-color: var(--dunkelrot); color: var(--dunkelrot); }
+.rechner .punktwahl input:checked + span { border-color: var(--rot); background: var(--rot); color: white; }
+.rechner .punktwahl input:focus-visible + span { outline: 2px solid var(--dunkelrot); outline-offset: 2px; }
+
+/* Rangliste und Ergebnis */
+.rechner .ergebnisse { min-width: 0; display: grid; gap: 1.2rem; }
+.rechner .rangkarte { padding: var(--abstand); background: #23262a; border-color: #23262a; color: white; }
+.rechner .rangkopf span { font-size: .9rem; color: #d3d6da; }
+.rechner .rangfolge { padding: 0; list-style: none; margin-block: 1.4rem; }
+.rechner .rangzeile {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .52rem .5rem;
+}
+.rechner .rangzeile + .rangzeile { margin-top: 1.2rem; }
+.rechner .platz { color: #c6cbd0; }
+.rechner .rangname { font-weight: 700; letter-spacing: -.02em; }
+.rechner .rangwert { font-size: 1.26rem; letter-spacing: -.035em; line-height: 1.2; }
+.rechner .rangzeile meter {
+  --balken: #c1c8ce;
+  grid-column: 2 / -1;
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: .65rem;
+  border: 0;
+  border-radius: .2rem;
+  background: #4b5157;
+  overflow: hidden;
+}
+.rechner .rangzeile[data-rang="1"] meter { --balken: #ff554d; }
+.rechner meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: #4b5157; }
+.rechner meter::-webkit-meter-optimum-value { border-radius: 0; background: var(--balken); }
+.rechner meter::-moz-meter-bar { background: var(--balken); }
+.rechner .abstand { padding-top: 1.05rem; border-top: 1px solid #4b5157; color: #e2e4e6; font-size: .93rem; }
+.rechner .gewichte { padding: var(--abstand); }
+.rechner .gewichte p { margin: .7rem 0 1.15rem; color: var(--grau); }
+.rechner .gewichte .knopf { width: 100%; }
+.rechner .rechenweg { border-top: 1px solid var(--linie); }
+.rechner summary { padding-block: .95rem .2rem; font-weight: 700; color: var(--dunkelrot); }
+.rechner .rechenweg p { margin-block: .55rem .8rem; color: var(--grau); }
+.rechner table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.rechner :is(th, td) { padding: .55rem .25rem; border-bottom: 1px solid var(--linie); text-align: right; }
+.rechner th:first-child { padding-left: 0; text-align: left; }
+.rechner td:last-child { padding-right: 0; }
+.rechner tbody th { font-weight: 400; }
+.rechner tfoot td { font-weight: 700; color: var(--dunkelrot); }
+.rechner .hintergrund { margin-block: 2.35rem 3rem; padding-block-start: 1.7rem; border-top: 1px solid #cfd2d5; }
+.rechner .hintergrund h2 { font-size: 1.35rem; }
+.rechner .hintergrund p { max-width: 78ch; margin-top: .7rem; color: var(--grau); }
+
+/* Änderungen an den Gewichten werden erst mit «Übernehmen» wirksam. */
+.rechner dialog {
+  width: min(31.5rem, 100% - 1.6rem);
+  max-width: none;
+  max-height: calc(100% - 1.6rem);
+  max-height: calc(100dvh - 1.6rem);
+  padding: var(--abstand);
+  border: 0;
+  border-radius: var(--radius);
+  background: white;
+  color: var(--schwarz);
+  box-shadow: 0 20px 70px rgb(0 0 0 / 24%);
+  overscroll-behavior: contain;
+}
+.rechner dialog::backdrop { background: rgb(16 20 25 / 58%); }
+.rechner .dialogkopf { flex-wrap: nowrap; gap: .35rem; }
+.rechner .schliessen { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; background: var(--hell); color: var(--schwarz); border: 0; border-radius: .45rem; }
+.rechner .schliessen:hover { background: #e8e8e8; }
+.rechner #dialoginfo { color: var(--grau); margin: .6rem 0 .95rem; }
+.rechner .gewichtszeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.4rem auto;
+  gap: .5rem;
+  align-items: center;
+  border-top: 1px solid var(--linie);
+  padding-block: .5rem;
+}
+.rechner .gewichtszeile input {
+  min-width: 0;
+  text-align: right;
+  padding: .55rem .65rem;
+  border: 1px solid #a0a6aa;
+  border-radius: .35rem;
+  color: var(--schwarz);
+  font-weight: 700;
+}
+.rechner .gewichtszeile input[aria-invalid="true"] { border-color: var(--dunkelrot); background: #fff2f2; }
+.rechner .summe { margin: .6rem 0 1.1rem; padding: .7rem .8rem; font-size: .92rem; font-weight: 700; background: var(--hell); border-radius: .4rem; }
+.rechner .summe[data-gueltig="false"] { color: var(--dunkelrot); background: #fff1f1; }
+.rechner .aktionen { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: flex-end; }
+
+@media (min-width: 62rem) and (min-height: 47rem) {
+  .rechner .ergebnisse { position: sticky; top: 1rem; }
+}
+@media (max-width: 62rem) {
+  .rechner .arbeitsbereich { grid-template-columns: minmax(0, 1fr); }
+  .rechner .ergebnisse { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .rechner .mobil-link { display: inline-flex; grid-column: 1 / -1; }
+  .rechner .karteninhalt .mobil-link { margin-top: .6rem; }
+}
+@media (max-width: 43rem) {
+  .rechner .ergebnisse { grid-template-columns: minmax(0, 1fr); }
+  .rechner .kriterium { grid-template-columns: minmax(0, 1fr); }
+  .rechner .projektwahl label > span { flex-direction: column; gap: .3rem; padding: .85rem .15rem; font-size: .9rem; }
+  .rechner .projektkopf { align-items: flex-start; }
+  .rechner .kopfzeile { gap: .15rem .8rem; }
+  .rechner .einstieg { padding-bottom: 1.2rem; }
+  .rechner .punktwahl { gap: .48rem; }
+  .rechner .projektkopf h2 { font-size: 1.55rem; }
+  .rechner .skala { margin-top: 1.05rem; }
+  .rechner .aktionen .knopf { flex: 1 1 8.5rem; }
+  .rechner .hintergrund { margin-top: 1.5rem; }
+}
+@media (max-width: 25rem) {
+  .rechner .rahmen { width: calc(100% - 1.5rem); }
+  .rechner .karteninhalt, .rechner .rangkarte, .rechner .gewichte { padding: .95rem; }
+  .rechner table { table-layout: fixed; font-size: .875rem; }
+  .rechner table th:first-child { width: 42%; }
+  .rechner .projektwahl label > span { font-size: .875rem; }
+  .rechner .gewichtszeile { grid-template-columns: minmax(0, 1fr) 4.65rem auto; gap: .35rem; font-size: .93rem; }
+  .rechner .gewichtszeile input { padding-inline: .3rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rechner :is(.knopf, .punktwahl span, .projektwahl span) { transition: background-color .16s, color .16s, border-color .16s; }
+  .rechner meter::-webkit-meter-optimum-value { transition: width .22s ease-out; }
+  .rechner meter::-moz-meter-bar { transition: width .22s ease-out; }
+}
+@media (forced-colors: active) {
+  .rechner input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; }
+  .rechner meter { appearance: auto; }
+}
