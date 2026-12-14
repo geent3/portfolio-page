@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Supply Chain | Argjent Elmazi</title>
+  <meta name="description" content="Interaktive Webdemo von Argjent Elmazi mit fiktiven Projekten, Plankosten und Ressourcen im Teilportfolio Supply Chain.">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="vendor/d3.v5.9.2.min.js"></script>
+  <script defer src="daten.js"></script>
+  <script defer src="modell.js"></script>
+  <script defer src="diagramme.js"></script>
+  <script defer src="ansicht.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="seitenkopf">
+    <div class="rahmen kopf-inhalt">
+      <div class="marke"><span class="signet" aria-hidden="true">AE</span> Argjent Elmazi</div>
+      <a class="zurueck" href="../index.html#projekte">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+        <span>Zurück <span class="lang">zu meinen Projekten</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="inhalt" class="rahmen" tabindex="-1">
+    <div class="einstieg">
+      <div>
+        <p class="rubrik">Portfoliomanagement</p>
+        <h1>Teilportfolio Supply Chain<span aria-hidden="true">.</span></h1>
+      </div>
+      <div class="demo">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/>
+        </svg>
+        Webdemo mit fiktiven Daten
+      </div>
+    </div>
+    <p id="ladehinweis" role="status">Dashboard wird geladen. Falls diese Meldung bleibt, prüfe, ob JavaScript aktiviert und der Ordner «dashboard» vollständig ist.</p>
+
+    <div id="arbeitsbereich" hidden>
+      <section class="filter" aria-label="Dashboard filtern">
+        <label>Geschäftsjahr
+          <select id="jahr">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+          </select>
+        </label>
+        <label>Stichtag
+          <select id="monat" aria-describedby="stichtag-hilfe"></select>
+        </label>
+        <label>Bereich
+          <select id="bereich"><option value="">Alle Bereiche</option></select>
+        </label>
+        <label>Projektstatus
+          <select id="status"><option value="">Alle Status</option></select>
+        </label>
+        <button class="reset" type="button" id="reset">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4v6h6M3.6 10A8.5 8.5 0 1 1 5 17"/>
+          </svg>
+          Zurücksetzen
+        </button>
+      </section>
+
+      <section aria-label="Kennzahlen" class="karte kennzahlen" aria-live="polite" aria-atomic="true">
+        <div>
+          <h2>Projekte</h2>
+          <strong id="k-anzahl"></strong>
+          <p id="k-bereiche"></p>
+        </div>
+        <div>
+          <h2>Jahresbudget</h2>
+          <strong id="k-budget"></strong>
+          <p id="k-jahr"></p>
+        </div>
+        <div>
+          <h2><i class="punkt ytd" aria-hidden="true"></i>Kosten YTD</h2>
+          <strong id="k-ytd"></strong>
+          <p id="k-bis"></p>
+        </div>
+        <div>
+          <h2><i class="punkt ytg" aria-hidden="true"></i>Kosten YTG</h2>
+          <strong id="k-ytg"></strong>
+          <p id="k-ab"></p>
+        </div>
+        <div>
+          <h2>Auslastung</h2>
+          <strong id="k-auslastung"></strong>
+          <p id="k-stunden"></p>
+        </div>
+      </section>
+
+      <div class="diagramme">
+        <section class="karte grafik monatskarte" aria-labelledby="titel-kosten">
+          <div class="grafikkopf">
+            <h2 id="titel-kosten">Plankosten</h2>
+            <div class="umschalter" role="group" aria-label="Darstellung der Plankosten">
+              <button id="monatlich" type="button" aria-pressed="true">Monatlich</button>
+              <button id="kumuliert" type="button" aria-pressed="false">Kumuliert</button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <span>in Tsd. CHF</span>
+            <strong id="monat-wert"></strong>
+          </div>
+          <div class="saeulen">
+            <div id="gitter" aria-hidden="true"></div>
+            <div id="monatswerte" role="group" aria-label="Stichtag über Monat wählen"></div>
+          </div>
+          <div class="chart-info unten">
+            <div class="farbcode">
+              <span><i class="punkt ytd" aria-hidden="true"></i>YTD</span>
+              <span><i class="punkt ytg" aria-hidden="true"></i>YTG</span>
+            </div>
+            <p id="monats-hilfe">Wähle einen Monat als Stichtag.</p>
+          </div>
+        </section>
+
+        <section class="karte grafik bereichskarte" aria-labelledby="titel-budget">
+          <h2 id="titel-budget">Budget nach Bereich</h2>
+          <div class="budget-inhalt">
+            <div class="ring" aria-hidden="true">
+              <svg id="ring" viewBox="-90 -90 180 180" width="180" height="180"></svg>
+              <div><strong id="ring-wert"></strong><span>CHF</span></div>
+            </div>
+            <div id="bereichsliste" role="group" aria-label="Nach Bereich filtern"></div>
+          </div>
+          <p class="tipp" id="bereich-tipp"></p>
+        </section>
+
+        <section class="karte grafik ressourcen" aria-labelledby="titel-ressourcen">
+          <div class="grafikkopf">
+            <h2 id="titel-ressourcen">Ressourcenauslastung</h2>
+            <span class="zusatz" id="stunden-jahr"></span>
+          </div>
+          <div id="balken" role="list"></div>
+        </section>
+
+        <section class="karte grafik ampel" aria-labelledby="titel-ampel">
+          <h2 id="titel-ampel">Projektstatus</h2>
+          <svg id="statusband" width="100" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="statusliste" role="group" aria-label="Nach Projektstatus filtern"></div>
+          <p class="tipp" id="status-tipp"></p>
+        </section>
+      </div>
+
+      <section class="karte tabelle" aria-labelledby="titel-projekte" id="projektliste">
+        <div class="tabellenkopf">
+          <h2 id="titel-projekte">Projektübersicht</h2>
+          <div class="werkzeuge">
+            <div class="suche">
+              <label class="nur-text" for="suche">Tabelle nach Projekt, ID oder Bereich durchsuchen</label>
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>
+              </svg>
+              <input id="suche" type="search" placeholder="Tabelle durchsuchen" autocomplete="off">
+            </div>
+            <label class="nur-text" for="sortierung">Tabelle sortieren</label>
+            <select id="sortierung">
+              <option value="budget">Höchstes Budget</option>
+              <option value="name">Name A–Z</option>
+              <option value="status">Kritisch zuerst</option>
+              <option value="auslastung">Höchste Auslastung</option>
+            </select>
+          </div>
+        </div>
+        <table id="tabelle">
+          <caption class="nur-text">Projekte mit jährlichen Plankosten in CHF und Auslastung. Wähle einen Projektnamen für Details.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Projekt</th>
+              <th scope="col">Bereich</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="zahl">Budget (CHF)</th>
+              <th scope="col" class="zahl">YTD (CHF)</th>
+              <th scope="col" class="zahl">YTG (CHF)</th>
+              <th scope="col" class="zahl">Auslastung</th>
+            </tr>
+          </thead>
+          <tbody id="zeilen"></tbody>
+        </table>
+        <div id="kein-treffer" hidden>
+          <p>Keine passenden Projekte gefunden.</p>
+          <button type="button" id="suche-leeren">Suche löschen</button>
+        </div>
+        <div class="seitenwahl">
+          <p id="treffer" role="status"></p>
+          <div>
+            <button type="button" id="vorher">Zurück</button>
+            <button type="button" id="weiter">Weiter</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="hinweise" aria-labelledby="titel-demo">
+        <h2 id="titel-demo">Zur Webdemo</h2>
+        <p>Mein Power-BI-Dashboard für das Teilportfolio Supply Chain dient als Vorbild.
+          Für diese Webdemo habe ich die Auswertungen mit JavaScript und D3.js nachgebaut.
+          Alle Projekte und Zahlen sind frei erfunden.</p>
+        <p id="stichtag-hilfe">Der Stichtag teilt das Jahresbudget in Plankosten bis einschliesslich des gewählten Monats (YTD)
+          und Plankosten für die restlichen Monate (YTG). Status und Auslastung beziehen sich auf das ganze Geschäftsjahr.
+          Die Auslastung ergibt sich aus den geplanten Stunden geteilt durch die verfügbaren Stunden.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="details" aria-labelledby="detail-name">
+    <div class="dialogkopf">
+      <span class="rubrik" id="detail-id"></span>
+      <button type="button" id="schliessen" aria-label="Projektdetails schliessen" autofocus>
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <h2 id="detail-name"></h2>
+    <p id="detail-bereich"></p>
+    <p id="detail-ziel"></p>
+    <dl id="detail-daten"></dl>
+    <p class="fussnote">Fiktive Projektdaten · Alle Kosten sind Planwerte.</p>
+  </dialog>
+</body>
+</html>

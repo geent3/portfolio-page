@@ -1,0 +1,21 @@
+.projektkarte .dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: .45rem 1rem;
+  border-radius: .4rem;
+  background: var(--portfolio-rot, #eb0000);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.projektkarte .dashboard-link:hover {
+  background: var(--portfolio-dunkelrot, #a20013);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.projektkarte .dashboard-link:focus-visible {
+  outline: 3px solid #212121;
+  outline-offset: 3px;
+}
