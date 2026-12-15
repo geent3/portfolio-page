@@ -299,6 +299,19 @@
   .rechner .gewichtszeile { grid-template-columns: minmax(0, 1fr) 4.65rem auto; gap: .35rem; font-size: .93rem; }
   .rechner .gewichtszeile input { padding-inline: .3rem; font-size: 1rem; }
 }
+/* Auf kleinen Handys gehört die erste Zeile dem ganzen Kriterium. */
+@media (max-width: 23rem) {
+  .rechner .gewichtszeile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .3rem .55rem;
+  }
+  .rechner .gewichtszeile > span:first-child {
+    grid-column: 1 / -1;
+    font-weight: 700;
+  }
+  .rechner .gewichtszeile input { min-height: 2.75rem; padding-inline: .75rem; }
+  .rechner .aktionen .knopf { flex-basis: 100%; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .rechner :is(.knopf, .punktwahl span, .projektwahl span) { transition: background-color .16s, color .16s, border-color .16s; }
   .rechner meter::-webkit-meter-optimum-value { transition: width .22s ease-out; }

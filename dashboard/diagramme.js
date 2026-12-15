@@ -13,11 +13,15 @@ const PortfolioDiagramme = (() => {
       .attr('type', 'button')
       .on('click', d => aktionen.monat(d.monat));
 
-    monate.append('svg').attr('viewBox', '0 0 100 200')
-      .attr('preserveAspectRatio', 'none').attr('aria-hidden', 'true')
-      .append('rect').attr('x', 15).attr('width', 70).attr('rx', 3).attr('ry', 1.3);
-    monate.append('span').attr('class', 'langmonat').text((d, i) => kurz[i]);
-    monate.append('span').attr('class', 'kurzmonat').text((d, i) => kurz[i][0]);
+    // Ein einziger Button je Monat. CSS wählt je nach Breite Säule oder Querbalken.
+    const grafik = monate.append('svg').attr('viewBox', '0 0 100 200')
+      .attr('preserveAspectRatio', 'none').attr('aria-hidden', 'true');
+    grafik.append('rect').attr('class', 'senkrecht')
+      .attr('x', 15).attr('width', 70).attr('rx', 3).attr('ry', 1.3);
+    grafik.append('rect').attr('class', 'waagrecht')
+      .attr('height', 200).attr('display', 'none');
+    monate.append('span').attr('class', 'monatsname').text((d, i) => kurz[i]);
+    monate.append('span').attr('class', 'monatszahl').attr('aria-hidden', 'true');
 
     const legende = d3.select('#bereichsliste').selectAll('button')
       .data(Object.keys(PortfolioModell.bereiche)).enter().append('button')
@@ -41,7 +45,8 @@ const PortfolioDiagramme = (() => {
     // Gleichmässige Abstände mit gut lesbaren Beschriftungen.
     const schritt = Math.max(1, d3.tickStep(0, maximum, 5));
     const obergrenze = Math.ceil(maximum / schritt) * schritt;
-    const skala = d3.scaleLinear().domain([0, obergrenze]).range([0, 200]);
+    const hoehe = d3.scaleLinear().domain([0, obergrenze]).range([0, 200]);
+    const breite = hoehe.copy().range([0, 100]);
     const marken = d3.range(obergrenze, -schritt, -schritt);
     const raster = d3.select('#gitter').selectAll('div').data(marken);
     raster.exit().remove();
@@ -59,8 +64,10 @@ const PortfolioDiagramme = (() => {
       .attr('aria-label', d => (kumuliert ? 'Bis ' : '') + d.name + ', ' + chf(wert(d)) + ' CHF. Als Stichtag wählen')
       .on('mouseenter', betragAnzeigen).on('focus', betragAnzeigen)
       .on('mouseleave', () => betragAnzeigen(aktuell)).on('blur', () => betragAnzeigen(aktuell));
-    balken.select('svg').select('rect')
-      .attr('y', d => 200 - skala(wert(d))).attr('height', d => skala(wert(d)));
+    balken.select('.senkrecht')
+      .attr('y', d => 200 - hoehe(wert(d))).attr('height', d => hoehe(wert(d)));
+    balken.select('.waagrecht').attr('width', d => breite(wert(d)));
+    balken.select('.monatszahl').text(d => zahl(wert(d)));
     d3.select('#monats-hilfe').text(kumuliert ? 'Summe ab Januar. Monat als Stichtag wählen.' : 'Wähle einen Monat als Stichtag.');
   }
 

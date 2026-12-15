@@ -272,7 +272,7 @@ input:hover, select:hover { border-color: #6f7882; }
 #monatswerte button[aria-pressed="true"] { color: var(--dunkelrot); font-weight: 700; }
 #monatswerte svg { width: 100%; height: 100%; min-height: 0; fill: var(--farbe); stroke: none; }
 #monatswerte span { justify-self: center; line-height: 1.6; }
-.kurzmonat { display: none; }
+#monatswerte .monatszahl { display: none; }
 .unten { margin: 1rem 0 0; }
 .farbcode { gap: 1rem; }
 .farbcode span { gap: .35rem; color: var(--text); }
@@ -503,11 +503,43 @@ dd { text-align: right; font-weight: 700; }
   }
   .kennzahlen strong { font-size: clamp(1.33rem, 5.2vw, 1.58rem); }
   .kennzahlen > div:last-child strong { margin: 0; }
-  .saeulen { flex-basis: 12rem; }
   .grafikkopf { gap: .75rem; }
-  .umschalter button { padding-inline: .6rem; min-height: 2.5rem; }
-  #monatswerte .langmonat { display: none; }
-  #monatswerte .kurzmonat { display: block; }
+  .umschalter button { padding-inline: .6rem; min-height: 2.75rem; }
+
+  /* Die ganze Zeile ist antippbar. Name und Wert sind auch ohne Hover lesbar. */
+  .saeulen { flex: none; min-height: 0; }
+  #gitter, #monatswerte .senkrecht { display: none; }
+  #monatswerte {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: .15rem;
+  }
+  #monatswerte button {
+    grid-template-columns: 2.2rem minmax(0, 1fr) 4.2rem;
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: .55rem;
+    min-height: 2.75rem;
+    padding: .32rem .5rem;
+    border-radius: .35rem;
+    font-size: .875rem;
+    color: var(--text);
+  }
+  #monatswerte button[aria-pressed="true"] {
+    background: #fff1f2;
+    box-shadow: inset .2rem 0 var(--rot);
+  }
+  #monatswerte button:focus-visible { outline-offset: 0; }
+  #monatswerte .monatsname { order: -1; justify-self: start; }
+  #monatswerte .monatszahl { display: block; justify-self: end; }
+  #monatswerte svg {
+    height: .72rem;
+    background: #e8ecf0;
+    border-radius: .15rem;
+    overflow: hidden;
+  }
+  #monatswerte .waagrecht { display: inline; }
   .tipp, .chart-info { font-size: .8125rem; }
   .unten { gap: .6rem 1.2rem; }
   .werkzeuge { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -525,8 +557,6 @@ dd { text-align: right; font-weight: 700; }
   #statusliste { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   #statusliste button { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; min-height: 2.75rem; }
   #statusliste strong { font-size: 1.32rem; }
-  .saeulen { --achse: 2.9rem; }
-  #gitter div::after { margin-left: .25rem; }
   .tabellenkopf, .seitenwahl { padding-block: 1rem; }
   .seitenwahl { gap: .5rem; }
   #detail-daten { font-size: .875rem; }

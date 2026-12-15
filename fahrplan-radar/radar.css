@@ -206,11 +206,20 @@ li[data-gruppe="weitere"] .balken { fill: #777e84; }
 @media (max-width: 33rem) {
   .seitenkarten { grid-template-columns: minmax(0, 1fr); }
   .verbindung { flex-direction: column; align-items: flex-start; gap: .15rem; }
+  .ziel { text-wrap: balance; }
+  .bahnhofskopf > div { min-width: 0; }
+  .bahnhofskopf h2 { overflow-wrap: anywhere; }
   .kopf-innen { column-gap: .8rem; }
 }
 @media (max-width: 25rem) {
   .werkzeugleiste { grid-template-columns: minmax(0, 1fr); }
-  .spalte-gleis { width: 2.4rem; }
+  /* Genug Platz für «Gleis» samt Innenabstand. Die Zielspalte bleibt flexibel. */
+  .spalte-gleis { width: 3rem; }
+  th:last-child, td:last-child { padding-left: .2rem; }
+  th:nth-child(2), td:nth-child(2) { padding-inline: .25rem; }
+  .gleis { padding-inline: 0; }
+  .bahnhofskopf { gap: .6rem; }
+  .bahnhofskopf h2 { font-size: clamp(1.95rem, 9.5vw, 2.35rem); }
   .kopf-innen { justify-content: flex-start; }
 }
 @media (forced-colors: active) {
