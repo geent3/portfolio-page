@@ -1,0 +1,124 @@
+/* Das Profil nutzt die Farben und Abstände der Portfolio-Startseite. */
+.profil {
+  --profil-innen: clamp(1.1rem, 3.1vw, 2.35rem);
+  margin-block: clamp(2rem, 5vw, 3.5rem);
+  color: var(--portfolio-text);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.profil,
+.profil .kompetenzen { scroll-margin-top: 1rem; }
+
+.profil :is(h2, h3, p, ul) { margin: 0; }
+.profil h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.profil h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.32rem);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.profil p, .profil li { color: var(--portfolio-zweittext); line-height: 1.55; }
+
+/* Die persönliche Einleitung und alle drei Funktionen gehören zusammen. */
+.profil-rollen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  border: 1px solid var(--portfolio-linie);
+  border-radius: .85rem;
+  background: var(--portfolio-weiss);
+}
+.profil-einstieg {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--profil-innen);
+  background: #292b2e;
+  color: var(--portfolio-weiss);
+  border-radius: .8rem 0 0 .8rem;
+}
+.profil-einstieg::before {
+  content: "";
+  width: 3.2rem;
+  height: .3rem;
+  margin-bottom: 1.15rem;
+  background: var(--portfolio-rot);
+}
+.profil-einstieg p {
+  margin-top: 1.2rem;
+  color: #f2f3f4;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  text-wrap: pretty;
+}
+.profil-aufgaben { padding: .5rem var(--profil-innen); }
+.profil-aufgaben article {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+  padding-block: 1.25rem;
+}
+.profil-aufgaben article + article { border-top: 1px solid var(--portfolio-linie); }
+.profil-aufgaben p { margin-top: .35rem; }
+.profil-symbol {
+  width: 2rem;
+  height: auto;
+  stroke: var(--portfolio-dunkelrot);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* Fünf Fachbereiche und die persönlichen Stärken passen in eine bis drei Spalten. */
+.kompetenzen { margin-top: clamp(2rem, 4vw, 3rem); }
+.kompetenz-spalten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: clamp(1.5rem, 3.5vw, 2.4rem);
+  margin-top: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+.kompetenz-spalten h3 {
+  padding-bottom: .65rem;
+  color: var(--portfolio-dunkelrot);
+  background: linear-gradient(to right, var(--portfolio-rot) 2.75rem, var(--portfolio-linie) 2.75rem)
+              left bottom / 100% 2px no-repeat;
+  hyphens: manual;
+}
+.kompetenz-spalten ul { padding: .85rem 0 0 1.2rem; }
+.kompetenz-spalten li { padding-inline-start: .15rem; text-wrap: pretty; }
+.kompetenz-spalten li + li { margin-top: .55rem; }
+.kompetenz-spalten li::marker { color: var(--portfolio-rot); }
+
+@media (max-width: 49rem) {
+  .profil-rollen { grid-template-columns: minmax(0, 1fr); }
+  .profil-einstieg { border-radius: .8rem .8rem 0 0; }
+  .profil-einstieg p { max-width: 60ch; margin-top: .75rem; }
+}
+@media (max-width: 42rem) {
+  .start-vollname { display: none; }
+}
+@media (max-width: 29rem) {
+  .profil-aufgaben article { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .45rem .65rem; }
+  .profil-aufgaben article > div { display: contents; }
+  .profil-aufgaben h3 { align-self: center; }
+  .profil-aufgaben p { grid-column: 1 / -1; margin: 0; }
+  .profil-symbol { width: 1.6rem; }
+}
+
+/* Vier Sprungziele bleiben auch bei 320 Pixeln ohne Menü erreichbar. */
+@media (max-width: 26.5rem) {
+  .seitenkopf .start-vollname { display: inline; }
+  .seitenkopf .seitenkopf-inhalt { gap: .2rem; }
+  .seitenkopf .portfolio-navigation {
+    flex-basis: 100%;
+    justify-content: space-between;
+    font-size: .875rem;
+    gap: .15rem;
+  }
+  .seitenkopf .portfolio-navigation .kontakt-link { padding-inline: .55rem; }
+}
