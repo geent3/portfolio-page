@@ -4,8 +4,13 @@ const Farbmodus = (() => {
   const schluessel = seite.dataset.startmodus ? 'ae-portfolio.vorschau.farbmodus' : 'ae-portfolio.farbmodus';
   const system = window.matchMedia('(prefers-color-scheme: dark)');
   const erlaubt = wert => ['hell', 'dunkel', 'system'].includes(wert);
+  const zugbilder = {
+    hell: 'kontakt/zugpanorama.svg',
+    dunkel: 'kontakt/zugpanorama-nacht.svg'
+  };
   let wahl = seite.dataset.startmodus || 'system';
   let schalter;
+  let panorama;
 
   function lesen() {
     try {
@@ -19,6 +24,14 @@ const Farbmodus = (() => {
   function anzeigen() {
     const dunkel = wahl === 'system' ? system.matches : wahl === 'dunkel';
     seite.dataset.modus = dunkel ? 'dunkel' : 'hell';
+
+    // Externe SVGs übernehmen einen manuellen Farbwechsel nicht in jedem Browser.
+    // Bild und Schalter folgen deshalb derselben Auswahl.
+    const bild = zugbilder[seite.dataset.modus];
+    if (panorama && panorama.getAttribute('src') !== bild) {
+      panorama.setAttribute('src', bild);
+    }
+
     if (!schalter) return;
     schalter.setAttribute('aria-pressed', String(dunkel));
     schalter.title = dunkel ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln';
@@ -40,8 +53,9 @@ const Farbmodus = (() => {
   anzeigen();
   document.addEventListener('DOMContentLoaded', () => {
     schalter = document.getElementById('farbschalter');
-    if (!schalter) return;
+    panorama = document.querySelector('.seitenfuss-panorama');
     anzeigen();
+    if (!schalter) return;
     schalter.hidden = false;
     schalter.addEventListener('click', () => {
       waehlen(seite.dataset.modus === 'dunkel' ? 'hell' : 'dunkel');

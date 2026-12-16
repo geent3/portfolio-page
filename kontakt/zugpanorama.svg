@@ -1,35 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="240" viewBox="0 0 1600 240">
   <title>Ein rot-weisser Zug überquert ein Viadukt in den Schweizer Alpen</title>
-  <style>
-    /* Bei einem eingebetteten SVG folgt die Farbauswahl dem Farbschema der Seite. */
-    @media (prefers-color-scheme: dark) {
-      #nacht { display: inline; }
-      #himmel { fill: url(#abend); }
-      #berge .fern { fill: #48556b; }
-      #berge .gipfel { fill: #63718a; }
-      #berge .schatten { fill: #39465c; }
-      #berge .schnee { fill: #c7d2df; }
-      #berge .grat { fill: #323f54; }
-      #berge .grat-nah { fill: #283446; }
-      #berge .see { fill: #35465f; }
-      #berge .spiegelung { fill: #8196b2; }
-      .tal { fill: #202b39; }
-      .hang { fill: #19202b; }
-      .vorne { fill: #101216; }
-      #fenster { fill: #ffe5ae; }
-      #haus .licht, .kirchenfenster { fill: #ffdc96; }
-      #haus .fassade, .kirche { fill: #96a3b6; }
-      #haus .seite, .kirchenseite { fill: #637187; }
-      #bogen .stein { fill: #303946; }
-      #bogen .innen { fill: #18202c; }
-    }
-  </style>
   <defs>
-    <linearGradient id="abend" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#14161a"/>
-      <stop offset=".28" stop-color="#263248"/>
-      <stop offset=".7" stop-color="#8a8591"/>
-    </linearGradient>
     <path id="tanne" d="M-1.8 0v-7h-14l10-16h-7l9-16h-5L0-62l9 23H4l9 16H6L16-7H1.8V0Z"/>
     <g id="wald">
       <use xlink:href="#tanne" transform="translate(0 1) scale(.6)"/>
@@ -93,14 +64,6 @@
 
   <!-- Berge, Schneefelder und See -->
   <path id="himmel" fill="#fff" d="M0 0h1600v240H0Z"/>
-  <g id="nacht" display="none">
-    <path fill="#fff4d9" d="M910 15a17 17 0 1 0 15 23 15 15 0 0 1-15-23Z"/>
-    <path fill="none" stroke="#e6efff" stroke-linecap="round" stroke-width="2.6"
-          d="M81 28h.1M370 35h.1M585 22h.1M819 47h.1M1172 16h.1M1421 35h.1"/>
-    <path fill="none" stroke="#c9d3e7" stroke-linecap="round" stroke-width="1.8"
-          d="M28 17h.1M187 22h.1M327 19h.1M485 48h.1M539 17h.1M643 42h.1M682 24h.1M787 19h.1
-             M872 35h.1M995 25h.1M1100 24h.1M1132 38h.1M1223 29h.1M1400 19h.1M1518 34h.1M1582 19h.1"/>
-  </g>
   <g id="berge">
     <path class="fern" fill="#e9edf0" d="M0 52l32 16 38-10 77 33 92-31 95 15 33-21 25 9 16-8 73 34 50-47 17 12 12-3 35 31 31-9 25 18 33-12 17 8 30-28 16 5 17-8 44 34 27-12 33 17 75-41 14 11 38-28 23 5 40 44 33-19 46 22 45-35 26 8 54 20 46-48 34 2 45 47 74-19 81 24 53-27 40 4 27-19V240H0Z"/>
     <path class="gipfel" fill="#d4dade" d="M0 81 52 60 79 74 127 44 161 62 201 34 221 30 246 7 269 16 284 42 300 48 327 80 359 76 410 112 464 99 522 122 565 91 595 99 622 85 663 101 710 93 783 124 838 89 881 117 961 75 991 83 1035 55 1086 87 1112 81 1147 101 1190 45 1212 48 1241 77 1286 31 1307 26 1327 9 1352 18 1379 52 1407 64 1423 53 1463 80 1500 59 1521 63 1557 32 1600 49V240H0Z"/>
