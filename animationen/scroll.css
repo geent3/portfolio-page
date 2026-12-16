@@ -1,0 +1,54 @@
+/* Ohne Skript, beim Drucken und bei reduzierter Bewegung gilt das normale Layout. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Die Einblendung verschiebt weder den Text darunter noch die Sprungziele. */
+  .projektkarte[data-eintritt],
+  .kompetenz-spalten > div[data-eintritt] {
+    --anfang: .22;
+    --weg: 8px;
+    --dauer: 420ms;
+  }
+
+  /* Das Bild selbst bleibt frei für den bestehenden Zoom beim Überfahren. */
+  .fotogalerie > .aufnahme[data-eintritt] {
+    --anfang: .12;
+    --weg: 0px;
+    --dauer: 520ms;
+  }
+
+  :is(.projektkarte, .kompetenz-spalten > div, .aufnahme)[data-eintritt="bereit"]:not(:focus-within, :target) {
+    opacity: var(--anfang);
+  }
+
+  :is(.projektkarte, .kompetenz-spalten > div, .aufnahme)[data-eintritt="aktiv"] {
+    animation: portfolio-einblenden var(--dauer) cubic-bezier(.2,.7,.3,1) var(--versatz, 0ms) backwards;
+  }
+
+  @keyframes portfolio-einblenden {
+    from { opacity: var(--anfang); transform: translateY(var(--weg)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Eine feine Grundlinie verbindet die Stationen bereits vor dem Farbaufbau.
+     Länge und Position der Gleise kommen unverändert aus laufbahn.css. */
+  .laufbahn .route-row::before { --gleisfarbe: var(--ausbildung); }
+  .laufbahn .route-row.with-career::after,
+  .laufbahn .current-stops .route-career::after { --gleisfarbe: var(--beruf); }
+
+  .laufbahn .route-row[data-eintritt]::before,
+  .laufbahn .route-row.with-career[data-eintritt]::after,
+  .laufbahn .current-stops[data-eintritt] .route-career::after {
+    background: var(--rahmen) linear-gradient(var(--gleisfarbe), var(--gleisfarbe)) top / 100% 0 no-repeat;
+  }
+
+  .laufbahn .route-row[data-eintritt="aktiv"]::before,
+  .laufbahn .route-row.with-career[data-eintritt="aktiv"]::after,
+  .laufbahn .current-stops[data-eintritt="aktiv"] .route-career::after {
+    background-size: 100% 100%;
+    animation: gleis-zeichnen 150ms linear var(--versatz, 0ms) backwards;
+  }
+
+  @keyframes gleis-zeichnen {
+    from { background-size: 100% 0; }
+    to { background-size: 100% 100%; }
+  }
+}
