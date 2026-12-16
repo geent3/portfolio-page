@@ -32,6 +32,56 @@ body > main {
   border-bottom: 2px solid var(--portfolio-rot);
 }
 
+/* Ohne JavaScript bleibt die rote Trennlinie erhalten. */
+@media screen {
+  .seitenkopf.mit-fortschritt {
+    --gleisfarbe: var(--signal, var(--portfolio-rot));
+    --haltepunkt: clamp(.75rem, 1.2vw, .875rem);
+    border-bottom-color: var(--kontur, #cdd1d6);
+  }
+
+  .seitenkopf.mit-fortschritt::before,
+  .seitenkopf.mit-fortschritt::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* Die rote Strecke wächst von links, ohne die Höhe der Navigation zu ändern. */
+  .seitenkopf.mit-fortschritt::before {
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gleisfarbe);
+    transform: scaleX(var(--fortschritt, 0));
+    transform-origin: left;
+  }
+
+  /* Der gesamte Kreis bleibt am Anfang und am Ende im sichtbaren Bereich. */
+  .seitenkopf.mit-fortschritt::after {
+    top: calc(100% + 1px);
+    left: calc((100% - var(--haltepunkt)) * var(--fortschritt, 0));
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: var(--haltepunkt);
+    height: var(--haltepunkt);
+    border-radius: 50%;
+    border: 3px solid var(--gleisfarbe);
+    background: #fff;
+  }
+}
+
+@media screen and (forced-colors: active) {
+  .seitenkopf.mit-fortschritt {
+    --gleisfarbe: Highlight;
+    border-bottom-color: GrayText;
+  }
+  .seitenkopf.mit-fortschritt::before,
+  .seitenkopf.mit-fortschritt::after { forced-color-adjust: none; }
+  .seitenkopf.mit-fortschritt::after { background: Canvas; }
+}
+
 .seitenkopf-inhalt,
 .portfolio-navigation {
   display: flex;
