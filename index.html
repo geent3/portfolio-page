@@ -15,9 +15,11 @@
   <link rel="stylesheet" href="farbmodus/modus.css">
   <link rel="stylesheet" href="einblicke/einblicke.css">
   <link rel="stylesheet" href="kennzahlen/kennzahlen.css">
+  <link rel="stylesheet" href="technologien/tools.css">
   <script defer src="navigation.js"></script>
   <script defer src="einblicke/einblicke.js"></script>
   <script defer src="kennzahlen/kennzahlen.js"></script>
+  <script defer src="technologien/tools.js"></script>
 </head>
 <body id="seitenanfang">
   <header class="seitenkopf">
@@ -266,6 +268,297 @@
               <li>Verhandlungsgeschick und Durchsetzungsvermögen</li>
               <li>Lösungs- und Verbesserungsorientierung</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="technologien" id="technologien" aria-labelledby="technologien-titel">
+        <h2 id="technologien-titel">Technologien &amp; Tools</h2>
+        <p class="tool-einleitung">Wähle ein Tool aus, um ein Beispiel aus der Praxis zu sehen.</p>
+        <div class="tool-ansicht">
+          <!-- Die SVG-Symbole sind für diese Ansicht vereinfacht und neu gezeichnet.
+               HTML5 von W3C (https://www.w3.org/html/logo/) und CSS3 von daPhyre, Elfi und ExE Boss
+               (https://commons.wikimedia.org/wiki/File:CSS3_logo.svg), jeweils CC BY 3.0
+               https://creativecommons.org/licenses/by/3.0/
+               JavaScript in Anlehnung an das Community-Logo von Chris Williams.
+               Weitere Bildmarken von Microsoft, SAP und GitHub. -->
+          <fieldset class="tool-liste" hidden>
+            <legend>Technologie auswählen</legend>
+
+            <label>
+              <input type="radio" name="werkzeug" value="powerbi" aria-controls="tool-powerbi" checked>
+              <span class="tool-feld">
+                <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bi-hell" x2="0" y2="1">
+                      <stop stop-color="#ffe895"/><stop offset="1" stop-color="#ffc716"/>
+                    </linearGradient>
+                    <linearGradient id="bi-mitte" x2="0" y2="1">
+                      <stop stop-color="#ffda45"/><stop offset="1" stop-color="#f2ae00"/>
+                    </linearGradient>
+                    <linearGradient id="bi-links" x2="0" y2="1">
+                      <stop stop-color="#edb500"/><stop offset="1" stop-color="#c77e00"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="32" y="2" width="19" height="52" rx="3" fill="url(#bi-hell)"/>
+                  <path d="M32 14h3a6 6 0 0 1 6 6v34h-9Z" fill="#996500" opacity=".16"/>
+                  <rect x="18.5" y="14" width="19" height="40" rx="3" fill="url(#bi-mitte)"/>
+                  <path d="M18.5 26H22a6 6 0 0 1 6 6v22h-9.5Z" fill="#805100" opacity=".18"/>
+                  <rect x="5" y="26" width="19" height="28" rx="3" fill="url(#bi-links)"/>
+                </svg>
+                Power BI
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="excel" aria-controls="tool-excel">
+              <span class="tool-feld">
+                <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                  <rect x="15" y="4" width="39" height="48" rx="3" fill="#185c37"/>
+                  <path fill="#33c481" d="M15 16V7a3 3 0 0 1 3-3h33a3 3 0 0 1 3 3v9Z"/>
+                  <path fill="#21a366" d="M15 4h19.5v12H15ZM34.5 16H54v12H34.5Z"/>
+                  <path fill="#107c41" d="M15 16h19.5v12H15ZM34.5 28H54v12H34.5Z"/>
+                  <rect x="15" y="14" width="19" height="30" rx="3" fill="#002d1a" opacity=".35"/>
+                  <rect x="2" y="14" width="29" height="28" rx="2.7" fill="#107c41"/>
+                  <path fill="#fff" d="M8.8 20h4.6l3.3 5.8 3.1-5.8H24l-5.2 8 5.4 8h-4.6l-3.2-5.9-3.4 5.9H8.7l5.4-8Z"/>
+                </svg>
+                Excel
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="sap" aria-controls="tool-sap">
+              <span class="tool-feld">
+                <svg class="tool-breit" viewBox="0 0 100 52" width="76" height="56" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sap-blau" x2="0" y2="1">
+                      <stop stop-color="#10b5ed"/><stop offset="1" stop-color="#0066b2"/>
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#sap-blau)" d="M0 1H100L50 51H0Z"/>
+                  <g fill="white" fill-rule="evenodd">
+                    <path d="M25.5 15.4q-4.5-2.9-10-2.9-10 0-10 7.9c0 8.4 12.4 7.3 12.4 11 0 1.3-1.5 1.9-3.3 1.9q-3.7 0-7.3-2.6l-2.7 5.4q4.4 3.1 10.1 3.1c5.2 0 10-2.3 10-8.4 0-8.2-12.3-7.7-12.3-10.7 0-1.1 1.4-1.7 3.2-1.7q3.1 0 6.8 2Z"/>
+                    <path d="m19.7 38.7 9.4-25.5h8l9.4 25.5h-7.2l-1.2-4.1q-5 1.7-10 0l-1.2 4.1Zm10-9.7q3.4 1.2 6.7 0L33 18.5Z"/>
+                    <path d="M44 13.2h10.1q10.7 0 10.7 8.9 0 9-10.7 9h-3v7.6H44Zm7.1 5.4v7h2.1q4.5 0 4.5-3.5 0-3.5-4.5-3.5Z"/>
+                  </g>
+                </svg>
+                SAP
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="bpmn" aria-controls="tool-bpmn">
+              <span class="tool-feld">
+                <svg class="tool-breit" viewBox="0 0 82 56" width="76" height="56" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 28h12m25 0h11"/>
+                    <path d="m22 25 5 3-5 3m36-6 5 3-5 3"/>
+                  </g>
+                  <circle cx="9" cy="28" r="6.5" fill="#ccf4df" stroke="#119260" stroke-width="2.3"/>
+                  <rect x="28.5" y="16" width="24" height="24" rx="5" fill="#d9eaff" stroke="#397cd0" stroke-width="2.3"/>
+                  <path d="M34 25h13m-13 6h9" stroke="#397cd0" stroke-width="2" stroke-linecap="round"/>
+                  <path d="m72 18 9 10-9 10-9-10Z" fill="#fff0b5" stroke="#cb8000" stroke-width="2.1"/>
+                  <path d="m69.5 25.5 5 5m-5 0 5-5" stroke="#9b6200" stroke-width="1.8"/>
+                </svg>
+                BPMN 2.0
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="html" aria-controls="tool-html">
+              <span class="tool-feld">
+                <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                  <path fill="#e44d26" d="M4.5 2h47l-4.3 47L28 54.5 8.8 49Z"/>
+                  <path fill="#f16529" d="M28 5.8h19.4l-3.7 40.4L28 50.7Z"/>
+                  <path fill="#ebebeb" d="M28 11H13l1.6 17.5H28v-5.8h-8.1l-.6-6H28Zm0 26-6.9-1.9-.4-4.3h-5.9l.8 8.9L28 43.2Z"/>
+                  <path fill="white" d="M28 11h15l-.6 5.7H28Zm0 11.7h13.4l-1.6 17L28 43.2V37l6.6-1.9.6-6.6H28Z"/>
+                </svg>
+                HTML
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="css" aria-controls="tool-css">
+              <span class="tool-feld">
+                <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                  <path fill="#1572b6" d="M4.5 2h47l-4.3 47L28 54.5 8.8 49Z"/>
+                  <path fill="#33a9dc" d="M28 5.8h19.4l-3.7 40.4L28 50.7Z"/>
+                  <path fill="#ebebeb" d="M28 11H13l.6 5.7H28Zm0 11.7H14.1l.5 5.8H28ZM28 37l-6.9-1.9-.4-4.3h-5.9l.8 8.9L28 43.2Z"/>
+                  <path fill="white" d="M28 11h15l-2.6 28.7L28 43.2V37l6.8-1.9.6-6.6H28v-5.8h7.9l.6-6H28Z"/>
+                </svg>
+                CSS
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="js" aria-controls="tool-js">
+              <span class="tool-feld">
+                <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                  <rect x="3" y="3" width="50" height="50" fill="#f7df1e"/>
+                  <path fill="#151515" d="M26.5 25.6h5v16.1q0 7.4-7.6 7.4-5.6 0-8-4.7l4.1-2.5q1.3 2.7 3.8 2.7 2.7 0 2.7-3Zm22 4-3.9 2.5c-1-1.7-2-2.5-3.5-2.5-3.2 0-3.7 3.1-.7 4.5l3.8 1.7q5.8 2.4 5.8 7c0 8.1-12.6 8.9-16.7 1.2l4.1-2.4c2.4 4.4 7.7 3.9 7.7.9 0-1.3-1.4-2.1-3.4-2.9l-2-.9q-5.7-2.4-5.7-7.1c0-7.4 10.8-9 14.5-2Z"/>
+                </svg>
+                JavaScript
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="werkzeug" value="github" aria-controls="tool-github">
+              <span class="tool-feld">
+                <svg viewBox="0 0 32 32" width="56" height="56" aria-hidden="true" fill="currentColor">
+                  <path d="M16 .5a15.6 15.6 0 0 0-4.9 30.4c.8.1 1.1-.3 1.1-.8v-2.9c-4.3 1-5.3-1.8-5.3-1.8
+                  -.7-1.8-1.7-2.3-1.7-2.3-1.4-1 .1-1 .1-1 1.6.2 2.4 1.7 2.4 1.7
+                  1.4 2.3 3.6 1.6 4.6 1.2.1-1 .5-1.7 1-2.1-3.5-.4-7.1-1.7-7.1-7.7
+                  0-1.7.6-3.1 1.6-4.2-.2-.4-.7-2 .2-4.1 0 0 1.3-.4 4.3 1.6
+                  a15.5 15.5 0 0 1 7.7 0c3-2 4.3-1.6 4.3-1.6.9 2.1.4 3.7.2 4.1
+                  1 1.1 1.6 2.5 1.6 4.2 0 6-3.7 7.3-7.2 7.7.6.5 1.1 1.5 1.1 2.9v4.3c
+                  0 .5.3.9 1.1.8A15.6 15.6 0 0 0 16 .5Z"/>
+                </svg>
+                GitHub
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="tool-beispiele" aria-live="polite" aria-atomic="true">
+            <article id="tool-powerbi">
+              <p class="tool-gebiet">Portfoliomanagement</p>
+              <h3>Microsoft Power BI</h3>
+              <p>Für das Teilportfolio Supply Chain habe ich ein Dashboard gebaut. Es zeigt, wie sich die geplanten Kosten über das Jahr verteilen.</p>
+              <figure class="tool-kosten">
+                <figcaption>Plankosten 2026 in CHF · Beispieldaten</figcaption>
+                <svg viewBox="0 0 360 62" width="360" height="62" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 2H360M0 32H360M0 61H360" stroke="#545962" fill="none"/>
+                  <rect x="5" y="32.73" width="20" height="28.27" rx="2" fill="#ff6169"/>
+                  <rect x="35" y="21.31" width="20" height="39.69" rx="2" fill="#ff6169"/>
+                  <rect x="65" y="5.98" width="20" height="55.02" rx="2" fill="#ff6169"/>
+                  <rect x="95" y="23.79" width="20" height="37.21" rx="2" fill="#ff6169"/>
+                  <rect x="125" y="14.63" width="20" height="46.37" rx="2" fill="#ff6169"/>
+                  <rect x="155" y="11.82" width="20" height="49.18" rx="2" fill="#ff6169"/>
+                  <rect x="185" y="29.04" width="20" height="31.96" rx="2" fill="#ff6169"/>
+                  <rect x="215" y="4.30" width="20" height="56.70" rx="2" fill="#ff6169"/>
+                  <rect x="245" y="15.98" width="20" height="45.02" rx="2" fill="#bdc4ce"/>
+                  <rect x="275" y="3.00" width="20" height="58.00" rx="2" fill="#bdc4ce"/>
+                  <rect x="305" y="14.05" width="20" height="46.95" rx="2" fill="#bdc4ce"/>
+                  <rect x="335" y="30.38" width="20" height="30.62" rx="2" fill="#bdc4ce"/>
+                </svg>
+                <div class="tool-legende">
+                  <span>Jan–Aug · 8,2 Mio.</span>
+                  <span>Sep–Dez · 4,3 Mio.</span>
+                </div>
+              </figure>
+              <a href="dashboard/portfolio.html">Dashboard-Demo öffnen</a>
+            </article>
+
+            <article id="tool-excel">
+              <p class="tool-gebiet">Datenanalyse</p>
+              <h3>Microsoft Excel</h3>
+              <p>Wie hoch sind die Plankosten im ersten Quartal? In diesem Beispiel addiert eine Formel die drei Monatswerte aus der Dashboard-Demo.</p>
+              <table class="tool-tabelle">
+                <caption>Plankosten in Tausend CHF · Beispiel</caption>
+                <thead>
+                  <tr><th>Januar</th><th>Februar</th><th>März</th><th>Summe</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>673</td><td>945</td><td>1’310</td><td>2’928</td></tr>
+                </tbody>
+              </table>
+              <code class="tool-formel">=SUMME(A2:C2)</code>
+            </article>
+
+            <article id="tool-sap">
+              <p class="tool-gebiet">Einkauf</p>
+              <h3>SAP</h3>
+              <p>Ein Ersatzteil kommt später als vereinbart. In der Bestellung lassen sich der ursprüngliche und der neue Liefertermin vergleichen.</p>
+              <figure class="tool-termine">
+                <figcaption>Liefertermin · Beispiel</figcaption>
+                <div>
+                  <span>Vereinbart<strong>12. Mai</strong></span>
+                  <span>Neu<strong>16. Mai</strong></span>
+                </div>
+                <p>4 Tage später</p>
+              </figure>
+            </article>
+
+            <article id="tool-bpmn">
+              <p class="tool-gebiet">Prozessmanagement</p>
+              <h3>BPMN 2.0</h3>
+              <p>Mit BPMN mache ich sichtbar, wo sich ein Prozess verzweigt. Ist der Antrag vollständig, geht er zur Freigabe. Sonst braucht es eine Rückfrage.</p>
+              <figure class="tool-ablauf">
+                <figcaption>Ist der Antrag vollständig?</figcaption>
+                <div>
+                  <span>Antrag<br>prüfen</span>
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100" height="100" aria-hidden="true">
+                    <path d="M0 50H18M53 50H70V24H99M70 50V76H99" stroke="#cbd0d7" stroke-width="2" fill="none"/>
+                    <path d="m14 46 7 4-7 4ZM93 20l7 4-7 4ZM93 72l7 4-7 4Z" fill="#cbd0d7"/>
+                    <path d="M20 50l16-16 16 16-16 16Z" fill="#ff6169"/>
+                    <path d="m31 45 10 10m0-10L31 55" stroke="#22262b" stroke-width="3"/>
+                  </svg>
+                  <span>Ja · Freigabe</span>
+                  <span>Nein · Rückfrage</span>
+                </div>
+              </figure>
+            </article>
+
+            <article id="tool-html">
+              <p class="tool-gebiet">Webentwicklung</p>
+              <h3>HTML</h3>
+              <p>Jeder Bereich meines Portfolios hat eine eigene Adresse auf der Seite. So führt ein Klick in der Navigation direkt zu meiner Laufbahn.</p>
+              <pre class="tool-code"><code>&lt;a <span>href</span>="<b>#laufbahn</b>"&gt;
+  Laufbahn
+&lt;/a&gt;</code></pre>
+              <a href="#laufbahn">Zur Laufbahn</a>
+            </article>
+
+            <article id="tool-css">
+              <p class="tool-gebiet">Responsives Design</p>
+              <h3>CSS</h3>
+              <p>Auf dem Desktop stehen Ausbildung und Beruf nebeneinander. Auf dem Handy rücken die beiden Linien an den linken Rand des Linienplans.</p>
+              <svg class="tool-layout" viewBox="0 0 350 100" width="350" height="100" aria-hidden="true">
+                <g stroke="#b6bdc5" stroke-width="2" fill="none">
+                  <rect x="29" y="3" width="194" height="79" rx="5"/>
+                  <path d="M126 83v12m-23 0h46"/>
+                  <rect x="257" y="3" width="61" height="93" rx="6"/>
+                  <path d="M281 10h13"/>
+                </g>
+                <path d="M120 19V64m148-41v54" fill="none" stroke="#e7e9eb" stroke-width="3"/>
+                <path d="M132 19V64m144-24v37" fill="none" stroke="#ff6169" stroke-width="3"/>
+                <g fill="#eee">
+                  <circle cx="120" cy="19" r="4.5"/><circle cx="120" cy="41" r="4.5"/><circle cx="120" cy="64" r="4.5"/>
+                  <circle cx="268" cy="23" r="3.6"/><circle cx="268" cy="58" r="3.6"/>
+                </g>
+                <g fill="#ff6169">
+                  <circle cx="132" cy="19" r="4.5"/><circle cx="132" cy="41" r="4.5"/><circle cx="132" cy="64" r="4.5"/>
+                  <circle cx="276" cy="40" r="3.6"/><circle cx="276" cy="77" r="3.6"/>
+                </g>
+                <path d="M65 19h41M53 41h53M72 64h34m39-45h48m-48 22h30m-30 23h54m86-41h20m-20 17h14m-14 18h18m-18 19h22" stroke="#9da3ab" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <a href="#laufbahn">Linienplan ansehen</a>
+            </article>
+
+            <article id="tool-js">
+              <p class="tool-gebiet">Interaktive Anwendungen</p>
+              <h3>JavaScript</h3>
+              <p>Wenn du im Fahrplan-Radar die Zugart wechselst, aktualisiert JavaScript die Abfahrtstafel und das Diagramm gemeinsam.</p>
+              <table class="tool-tabelle tool-fahrplan">
+                <caption>Bern · Fernverkehr · Beispieldaten</caption>
+                <tbody>
+                  <tr><th scope="row">08:07</th><td>IC 1</td><td>Zürich HB</td><td>Gl. 7</td></tr>
+                  <tr><th scope="row">08:17</th><td>IC 6</td><td>Basel SBB</td><td>Gl. 5</td></tr>
+                </tbody>
+              </table>
+              <a href="fahrplan.html">Fahrplan-Radar öffnen</a>
+            </article>
+
+            <article id="tool-github">
+              <p class="tool-gebiet">Versionsverwaltung</p>
+              <h3>GitHub</h3>
+              <p>Mit jedem Commit halte ich fest, was sich an meinem Portfolio geändert hat. Die fertige Seite veröffentliche ich über GitHub Pages.</p>
+              <div class="tool-repo">
+                <span>geent3 / <strong>portfolio-page</strong></span>
+                <svg viewBox="0 0 360 62" width="360" height="62" aria-hidden="true">
+                  <path d="M6 14H354" stroke="#e6e9ee" stroke-width="3" fill="none"/>
+                  <path d="M60 14c34 0 20 36 55 36H230c40 0 20-36 60-36" stroke="#ff6169" stroke-width="3" fill="none"/>
+                  <g stroke="#e6e9ee" fill="#24272c" stroke-width="3">
+                    <circle cx="10" cy="14" r="6"/><circle cx="60" cy="14" r="6"/><circle cx="173" cy="14" r="6"/>
+                    <circle cx="290" cy="14" r="6"/><circle cx="350" cy="14" r="6"/>
+                    <circle cx="115" cy="50" r="6" stroke="#ff6169"/><circle cx="230" cy="50" r="6" stroke="#ff6169"/>
+                  </g>
+                </svg>
+              </div>
+              <a href="https://github.com/geent3/portfolio-page">Repository ansehen</a>
+            </article>
           </div>
         </div>
       </section>
