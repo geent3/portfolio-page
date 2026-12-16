@@ -32,7 +32,7 @@ const Farbmodus = (() => {
     try {
       localStorage.setItem(schluessel, wahl);
     } catch {
-      // Die aktuelle Auswahl bleibt für diese Seite erhalten.
+      // Die aktuelle Auswahl bleibt für diese Seite erhalten. 
     }
   }
 
