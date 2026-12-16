@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="kontakt/kontakt.css">
   <link rel="stylesheet" href="farbmodus/modus.css">
   <link rel="stylesheet" href="einblicke/einblicke.css">
+  <link rel="stylesheet" href="kennzahlen/kennzahlen.css">
   <script defer src="navigation.js"></script>
   <script defer src="einblicke/einblicke.js"></script>
+  <script defer src="kennzahlen/kennzahlen.js"></script>
 </head>
 <body id="seitenanfang">
   <header class="seitenkopf">
@@ -74,6 +76,28 @@
           </g>
         </svg>
       </div>
+    </section>
+
+    <section class="profil-zahlen" id="kennzahlen" aria-label="Mein Weg in Zahlen">
+      <dl>
+        <div>
+          <dt>Jahre Berufserfahrung</dt>
+          <dd><span data-kennzahl="jahre">7</span><span class="zahlen-plus">+</span></dd>
+        </div>
+        <div>
+          <dt>Aktuelle Rollen</dt>
+          <dd><span data-kennzahl="rollen">3</span></dd>
+        </div>
+        <div>
+          <dt>Berufliche Stationen</dt>
+          <dd><span data-kennzahl="stationen">4</span></dd>
+        </div>
+        <div>
+          <dt>Abschlüsse</dt>
+          <!-- Kaufmann EFZ und dipl. Wirtschaftsinformatiker HF -->
+          <dd><span data-kennzahl="abschluesse">2</span></dd>
+        </div>
+      </dl>
     </section>
 
     <section id="projekte" class="portfolio-projekte" aria-labelledby="projekte-titel">
