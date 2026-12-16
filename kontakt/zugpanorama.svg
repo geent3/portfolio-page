@@ -1,6 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="240" viewBox="0 0 1600 240">
   <title>Ein rot-weisser Zug überquert ein Viadukt in den Schweizer Alpen</title>
+  <style>
+    /* Bei einem eingebetteten SVG folgt die Farbauswahl dem Farbschema der Seite. */
+    @media (prefers-color-scheme: dark) {
+      #nacht { display: inline; }
+      #himmel { fill: url(#abend); }
+      #berge .fern { fill: #48556b; }
+      #berge .gipfel { fill: #63718a; }
+      #berge .schatten { fill: #39465c; }
+      #berge .schnee { fill: #c7d2df; }
+      #berge .grat { fill: #323f54; }
+      #berge .grat-nah { fill: #283446; }
+      #berge .see { fill: #35465f; }
+      #berge .spiegelung { fill: #8196b2; }
+      .tal { fill: #202b39; }
+      .hang { fill: #19202b; }
+      .vorne { fill: #101216; }
+      #fenster { fill: #ffe5ae; }
+      #haus .licht, .kirchenfenster { fill: #ffdc96; }
+      #haus .fassade, .kirche { fill: #96a3b6; }
+      #haus .seite, .kirchenseite { fill: #637187; }
+      #bogen .stein { fill: #303946; }
+      #bogen .innen { fill: #18202c; }
+    }
+  </style>
   <defs>
+    <linearGradient id="abend" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14161a"/>
+      <stop offset=".28" stop-color="#263248"/>
+      <stop offset=".7" stop-color="#8a8591"/>
+    </linearGradient>
     <path id="tanne" d="M-1.8 0v-7h-14l10-16h-7l9-16h-5L0-62l9 23H4l9 16H6L16-7H1.8V0Z"/>
     <g id="wald">
       <use xlink:href="#tanne" transform="translate(0 1) scale(.6)"/>
@@ -12,14 +41,14 @@
       <use xlink:href="#tanne" transform="translate(89 0) scale(.77)"/>
     </g>
     <g id="haus">
-      <path fill="#fafbfc" d="M0 0v-14l10-10 10 10V0Z"/>
-      <path fill="#a3abb1" d="M20 0v-14h24V0Z"/>
+      <path class="fassade" fill="#fafbfc" d="M0 0v-14l10-10 10 10V0Z"/>
+      <path class="seite" fill="#a3abb1" d="M20 0v-14h24V0Z"/>
       <path fill="#515960" d="M-3-12l13-13h24l13 13H19l-9-9-9 9Z"/>
-      <path fill="#515960" d="M4-10h3v4H4zm9 0h3v4h-3zm11 0h4v4h-4zm9 0h4v4h-4z"/>
+      <path class="licht" fill="#515960" d="M4-10h3v4H4zm9 0h3v4h-3zm11 0h4v4h-4zm9 0h4v4h-4z"/>
     </g>
     <g id="bogen">
-      <path fill="#51565c" d="M0 0h128v90h-7l-4-32a53 50 0 0 0-106 0L7 90H0Z"/>
-      <path fill="#35393e" d="M11 58a53 50 0 0 1 106 0l4 32h-12l-2-31c-1-26-20-47-44-47-23 0-41 14-52 46Z"/>
+      <path class="stein" fill="#51565c" d="M0 0h128v90h-7l-4-32a53 50 0 0 0-106 0L7 90H0Z"/>
+      <path class="innen" fill="#35393e" d="M11 58a53 50 0 0 1 106 0l4 32h-12l-2-31c-1-26-20-47-44-47-23 0-41 14-52 46Z"/>
     </g>
     <rect id="fenster" y="7" width="13" height="8" rx="1.5" fill="#414850"/>
     <g id="fensterreihe">
@@ -63,19 +92,29 @@
   </defs>
 
   <!-- Berge, Schneefelder und See -->
-  <path fill="#fff" d="M0 0h1600v240H0Z"/>
-  <path fill="#e9edf0" d="M0 52l32 16 38-10 77 33 92-31 95 15 33-21 25 9 16-8 73 34 50-47 17 12 12-3 35 31 31-9 25 18 33-12 17 8 30-28 16 5 17-8 44 34 27-12 33 17 75-41 14 11 38-28 23 5 40 44 33-19 46 22 45-35 26 8 54 20 46-48 34 2 45 47 74-19 81 24 53-27 40 4 27-19V240H0Z"/>
-  <path fill="#d4dade" d="M0 81 52 60 79 74 127 44 161 62 201 34 221 30 246 7 269 16 284 42 300 48 327 80 359 76 410 112 464 99 522 122 565 91 595 99 622 85 663 101 710 93 783 124 838 89 881 117 961 75 991 83 1035 55 1086 87 1112 81 1147 101 1190 45 1212 48 1241 77 1286 31 1307 26 1327 9 1352 18 1379 52 1407 64 1423 53 1463 80 1500 59 1521 63 1557 32 1600 49V240H0Z"/>
-  <path fill="#b8c1c8" d="M246 7 269 16 284 42 300 48 327 80 359 76 410 112 322 108 269 74 281 92 253 80 231 110 257 53 243 65 253 33ZM127 44l36 23 34-22-23 37-79 16ZM565 91l29 8 28-14 41 16-8 16-48-14-25 16ZM1035 55l51 32 26-6 35 20-22 19-43-10-7 7-22-18 1 12-31-31ZM1190 45l22 3 35 35-57 5ZM1327 9l25 9 27 34 28 12 16-11 40 27-54 35-53-37 7 19-49-46-15 24-21-2ZM1557 32l43 17v42l-24-13-24-23Z"/>
-  <path fill="#fff" d="M246 7 269 16 284 42 270 35 287 64 262 40 253 21 252 40 242 28 210 67 219 46 184 64 202 51 195 52 221 30ZM127 44l22 12-18-2 7 12-15-9-19 11ZM530 42l17 12 13-3 22 22-23-10 8 11-32-21-18 19 1-10-22 15ZM622 85l24 10-18-2-7 9v-9l-19 6ZM1035 55l28 18-25-6-4 14-4-14-18 8ZM1190 45l22 3 18 17-25-10-7 9-6-12-13 23-11 2ZM1327 9l25 9 27 34-33-23 12 31-31-35 2 19-12-11-24 21 7-16-33 18 19-25 21-5ZM1557 32l35 15-24-2-5 7-9-11-27 16Z"/>
-  <path fill="#a3aeb6" d="M0 105 111 75 185 95 221 78 281 112 350 94 405 111 457 87 556 122 609 111 707 144 763 135 796 149 889 118 927 123 1007 109 1058 130 1143 95 1195 119 1273 71 1325 98 1403 74 1450 98 1503 80 1600 106V240H0Z"/>
-  <path fill="#87939d" d="M0 123 101 93 175 121 266 102 389 131 412 121 495 137 544 131 809 188 982 143 1080 126 1203 130 1334 92 1411 110 1483 94 1550 86 1600 101V240H0Z"/>
-  <path fill="#d0d9dd" d="M0 191h1600v49H0Z"/>
-  <path fill="#f5f7f8" d="M541 197h213v2H541zm182 13h102v2H723zm105-8h290v3H828zm-185 24h183v2H643zm183-9h114v2H826zm-61 17h258v2H765z"/>
-  <path fill="#626f79" d="M0 144 88 92 214 126 292 120 355 136 478 138 709 203 656 204 713 213H0ZM1600 156 1493 111 1384 123 1340 112 1245 144 1164 140 938 199 1009 199 967 208 1600 205Z"/>
+  <path id="himmel" fill="#fff" d="M0 0h1600v240H0Z"/>
+  <g id="nacht" display="none">
+    <path fill="#fff4d9" d="M910 15a17 17 0 1 0 15 23 15 15 0 0 1-15-23Z"/>
+    <path fill="none" stroke="#e6efff" stroke-linecap="round" stroke-width="2.6"
+          d="M81 28h.1M370 35h.1M585 22h.1M819 47h.1M1172 16h.1M1421 35h.1"/>
+    <path fill="none" stroke="#c9d3e7" stroke-linecap="round" stroke-width="1.8"
+          d="M28 17h.1M187 22h.1M327 19h.1M485 48h.1M539 17h.1M643 42h.1M682 24h.1M787 19h.1
+             M872 35h.1M995 25h.1M1100 24h.1M1132 38h.1M1223 29h.1M1400 19h.1M1518 34h.1M1582 19h.1"/>
+  </g>
+  <g id="berge">
+    <path class="fern" fill="#e9edf0" d="M0 52l32 16 38-10 77 33 92-31 95 15 33-21 25 9 16-8 73 34 50-47 17 12 12-3 35 31 31-9 25 18 33-12 17 8 30-28 16 5 17-8 44 34 27-12 33 17 75-41 14 11 38-28 23 5 40 44 33-19 46 22 45-35 26 8 54 20 46-48 34 2 45 47 74-19 81 24 53-27 40 4 27-19V240H0Z"/>
+    <path class="gipfel" fill="#d4dade" d="M0 81 52 60 79 74 127 44 161 62 201 34 221 30 246 7 269 16 284 42 300 48 327 80 359 76 410 112 464 99 522 122 565 91 595 99 622 85 663 101 710 93 783 124 838 89 881 117 961 75 991 83 1035 55 1086 87 1112 81 1147 101 1190 45 1212 48 1241 77 1286 31 1307 26 1327 9 1352 18 1379 52 1407 64 1423 53 1463 80 1500 59 1521 63 1557 32 1600 49V240H0Z"/>
+    <path class="schatten" fill="#b8c1c8" d="M246 7 269 16 284 42 300 48 327 80 359 76 410 112 322 108 269 74 281 92 253 80 231 110 257 53 243 65 253 33ZM127 44l36 23 34-22-23 37-79 16ZM565 91l29 8 28-14 41 16-8 16-48-14-25 16ZM1035 55l51 32 26-6 35 20-22 19-43-10-7 7-22-18 1 12-31-31ZM1190 45l22 3 35 35-57 5ZM1327 9l25 9 27 34 28 12 16-11 40 27-54 35-53-37 7 19-49-46-15 24-21-2ZM1557 32l43 17v42l-24-13-24-23Z"/>
+    <path class="schnee" fill="#fff" d="M246 7 269 16 284 42 270 35 287 64 262 40 253 21 252 40 242 28 210 67 219 46 184 64 202 51 195 52 221 30ZM127 44l22 12-18-2 7 12-15-9-19 11ZM530 42l17 12 13-3 22 22-23-10 8 11-32-21-18 19 1-10-22 15ZM622 85l24 10-18-2-7 9v-9l-19 6ZM1035 55l28 18-25-6-4 14-4-14-18 8ZM1190 45l22 3 18 17-25-10-7 9-6-12-13 23-11 2ZM1327 9l25 9 27 34-33-23 12 31-31-35 2 19-12-11-24 21 7-16-33 18 19-25 21-5ZM1557 32l35 15-24-2-5 7-9-11-27 16Z"/>
+    <path class="grat" fill="#a3aeb6" d="M0 105 111 75 185 95 221 78 281 112 350 94 405 111 457 87 556 122 609 111 707 144 763 135 796 149 889 118 927 123 1007 109 1058 130 1143 95 1195 119 1273 71 1325 98 1403 74 1450 98 1503 80 1600 106V240H0Z"/>
+    <path class="grat-nah" fill="#87939d" d="M0 123 101 93 175 121 266 102 389 131 412 121 495 137 544 131 809 188 982 143 1080 126 1203 130 1334 92 1411 110 1483 94 1550 86 1600 101V240H0Z"/>
+    <path class="see" fill="#d0d9dd" d="M0 191h1600v49H0Z"/>
+    <path class="spiegelung" fill="#f5f7f8" d="M541 197h213v2H541zm182 13h102v2H723zm105-8h290v3H828zm-185 24h183v2H643zm183-9h114v2H826zm-61 17h258v2H765z"/>
+    <path class="tal" fill="#626f79" d="M0 144 88 92 214 126 292 120 355 136 478 138 709 203 656 204 713 213H0ZM1600 156 1493 111 1384 123 1340 112 1245 144 1164 140 938 199 1009 199 967 208 1600 205Z"/>
 
+  </g>
   <!-- Ein Dorf und Tannen auf beiden Talseiten -->
-  <g fill="#626f79">
+  <g class="tal" fill="#626f79">
     <use xlink:href="#wald" transform="translate(40 114) scale(.68)"/>
     <use xlink:href="#wald" transform="translate(302 141) scale(.54)"/>
     <use xlink:href="#wald" transform="translate(380 147) scale(.38)"/>
@@ -88,14 +127,14 @@
   <use xlink:href="#haus" transform="translate(256 126) scale(.68)"/>
   <use xlink:href="#haus" transform="translate(294 134) scale(-.79 .79)"/>
   <g transform="translate(1240 150)">
-    <path fill="#f4f5f6" d="M0 0v-32l15-16 15 16V0Z"/>
-    <path fill="#adb8c0" d="M30 0v-32h38V0Z"/>
+    <path class="kirche" fill="#f4f5f6" d="M0 0v-32l15-16 15 16V0Z"/>
+    <path class="kirchenseite" fill="#adb8c0" d="M30 0v-32h38V0Z"/>
     <path fill="#515960" d="M-4-30l18-19h38l19 19H28L14-44 0-30Z"/>
-    <path fill="#f4f5f6" d="M47-11v-50h16v50Z"/>
+    <path class="kirche" fill="#f4f5f6" d="M47-11v-50h16v50Z"/>
     <path fill="#39454e" d="M45-60l10-35 10 35Z"/>
-    <path fill="#98a4ae" d="M58-11v-49h5v49Z"/>
+    <path class="kirchenseite" fill="#98a4ae" d="M58-11v-49h5v49Z"/>
     <circle cx="53" cy="-53" r="3.5" fill="#47515a"/>
-    <path fill="#515960" d="M11-9v-11a4 4 0 0 1 8 0v11Z"/>
+    <path class="kirchenfenster" fill="#515960" d="M11-9v-11a4 4 0 0 1 8 0v11Z"/>
   </g>
   <use xlink:href="#haus" transform="translate(1311 133) scale(.66)"/>
   <use xlink:href="#haus" transform="translate(1340 134) scale(.9)"/>
@@ -128,7 +167,7 @@
   </g>
 
   <!-- Die Silhouette geht in die dunkelgraue Fusszeile über. -->
-  <g fill="#414950">
+  <g class="hang" fill="#414950">
     <path d="M0 92 126 118 216 134 292 139 436 181 531 224 608 240H0ZM1600 95 1490 120 1334 131 1226 147 1162 182 1115 202 1014 240H1600Z"/>
     <use xlink:href="#wald" transform="translate(8 112) scale(.83)"/>
     <use xlink:href="#wald" transform="translate(86 130) scale(.82)"/>
@@ -138,7 +177,7 @@
     <use xlink:href="#wald" transform="translate(1450 136) scale(-.75 .75)"/>
     <use xlink:href="#wald" transform="translate(1533 123) scale(.72)"/>
   </g>
-  <g fill="#292b2e">
+  <g class="vorne" fill="#292b2e">
     <path d="M0 130Q154 126 302 192L513 240H0ZM1600 127Q1451 133 1298 193L1089 240H1600Z"/>
     <use xlink:href="#wald" transform="translate(20 160) scale(1.4)"/>
     <use xlink:href="#wald" transform="translate(151 178) scale(.82)"/>

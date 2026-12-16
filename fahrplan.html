@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Eine interaktive Arbeitsprobe von Argjent Elmazi. Abfahrten, Zugarten und Wetter an vier Schweizer Bahnhöfen.">
   <title>Fahrplan-Radar | Argjent Elmazi</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="farbmodus/modus.js"></script>
   <link rel="stylesheet" href="fahrplan-radar/radar.css">
+  <link rel="stylesheet" href="farbmodus/modus.css">
   <script defer src="fahrplan-radar/vendor/d3.v5.9.2.min.js"></script>
   <script defer src="fahrplan-radar/modell.js"></script>
   <script defer src="fahrplan-radar/live.js"></script>
@@ -16,8 +19,17 @@
   <a class="sprunglink" href="#inhalt">Zum Inhalt</a>
   <header class="kopf">
     <div class="rahmen kopf-innen">
-      <span class="name"><span class="namensmarke" aria-hidden="true">AE</span> Argjent Elmazi</span>
-      <a class="portfolio-link" href="index.html#projekte">Zurück zu meinen Projekten</a>
+      <span class="name"><span class="namensmarke" aria-hidden="true">AE</span><span class="kopf-name">Argjent Elmazi</span></span>
+      <a class="portfolio-link" href="index.html#projekte" aria-label="Zurück zu meinen Projekten"><span>Zurück<span class="lang"> zu meinen Projekten</span></span></a>
+      <button type="button" class="farbschalter" id="farbschalter" aria-label="Dunkelmodus" aria-pressed="false" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="mond" d="M20.9 13.6A9 9 0 0 1 10.4 3.1a9 9 0 1 0 10.5 10.5Z"/>
+          <g class="sonne">
+            <circle cx="12" cy="12" r="4.3"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
   <main id="inhalt" class="rahmen" tabindex="-1">

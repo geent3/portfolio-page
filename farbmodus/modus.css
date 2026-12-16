@@ -1,0 +1,231 @@
+/* Der Schalter sitzt auf jeder Seite rechts neben der Navigation. */
+:root { color-scheme: light; }
+.seitenkopf-inhalt { column-gap: 1rem; }
+.portfolio-navigation, .kopf-innen > a, .kopfzeile > a, .kopf-inhalt > a { margin-inline-start: auto; }
+
+button.farbschalter {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ced1d5;
+  background: #f5f6f7;
+  color: #212429;
+  cursor: pointer;
+}
+.farbschalter[hidden], .farbschalter .sonne { display: none; }
+.farbschalter svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
+button.farbschalter:hover:enabled { background: #e6e8eb; border-color: #868c93; }
+button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 46rem) {
+  .seitenkopf .start-vollname { display: none; }
+  .seitenkopf-inhalt { column-gap: .55rem; }
+  .rahmen .lang { display: none; }
+  header .rahmen { column-gap: .75rem; }
+}
+@media (max-width: 28rem) {
+  .seitenkopf-inhalt { width: calc(100% - 1rem); column-gap: .35rem; }
+  .seitenkopf .start-monogramm { width: 2rem; height: 2rem; font-size: .94rem; }
+  .portfolio-navigation { gap: .1rem; font-size: .875rem; letter-spacing: -.015em; }
+  .portfolio-navigation a { padding-inline: .13rem; }
+  .portfolio-navigation .kontakt-link { padding-inline: .4rem; }
+  header .rahmen, .rechner .kopfzeile { column-gap: .55rem; }
+}
+@media (max-width: 23rem) {
+  .seitenkopf-inhalt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .12rem;
+    padding-block: .25rem;
+  }
+  .seitenkopf .start-vollname { display: inline; }
+  .seitenkopf-inhalt .start-logo { justify-self: start; }
+  .seitenkopf-inhalt .farbschalter { grid-column: 2; grid-row: 1; }
+  .portfolio-navigation { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .kopf-name { display: none; }
+}
+
+/* Die Farben der D3-Elemente kommen aus denselben Klassen wie die Legenden. */
+#ring path, #statusband rect, #balken rect { fill: var(--farbe); }
+
+/* Gemeinsame Palette. Die weisse Beschriftung der roten Tasten bleibt erhalten. */
+:root[data-modus="dunkel"] {
+  color-scheme: dark;
+  --grund: #14161a;
+  --flaeche: #202329;
+  --erhoeht: #2a2e35;
+  --eingabe: #181b20;
+  --auswahl: #48252e;
+  --text: #f5f6f8;
+  --grau: #c1c7d0;
+  --linie: #3e444e;
+  --kontur: #77808f;
+  --akzent: #ff8187;
+  --signal: #ff555e;
+  --fokus: #ff9da2;
+  --hintergrund: var(--grund);
+  --portfolio-text: var(--text);
+  --portfolio-zweittext: var(--grau);
+  --portfolio-linie: var(--linie);
+  --portfolio-hellgrau: #191c21;
+  background-color: var(--grund);
+}
+
+[data-modus="dunkel"] .farbschalter .mond { display: none; }
+[data-modus="dunkel"] .farbschalter .sonne { display: inline; }
+[data-modus="dunkel"] button.farbschalter {
+  background: var(--erhoeht);
+  color: var(--text);
+  border-color: #545d69;
+}
+[data-modus="dunkel"] button.farbschalter:hover:enabled { background: #363c45; border-color: var(--grau); }
+[data-modus="dunkel"] :focus-visible { outline-color: var(--fokus); }
+
+/* Hauptseite und Projektkarten */
+[data-modus="dunkel"] #seitenanfang { background: var(--grund); }
+[data-modus="dunkel"] :is(.seitenkopf, .kopf) { background: #191c21; }
+[data-modus="dunkel"] .portfolio-navigation a[aria-current]:not(.kontakt-link) { color: var(--akzent); }
+[data-modus="dunkel"] .portfolio-navigation .kontakt-link:not([aria-current]) { border-color: var(--kontur); }
+[data-modus="dunkel"] :is(.start-rolle, .projektart, .kompetenz-spalten h3, .kontakt-ziel) { color: var(--akzent); }
+[data-modus="dunkel"] .start-punkt { color: var(--signal); }
+[data-modus="dunkel"] .start-link:not(.start-link-rot) { background: var(--flaeche); border-color: var(--kontur); }
+[data-modus="dunkel"] .start-link:not(.start-link-rot):hover { background: var(--erhoeht); border-color: var(--text); }
+[data-modus="dunkel"] :is(.projektkarte, .profil-rollen) { background: var(--flaeche); }
+[data-modus="dunkel"] .projektkarte-breit { border-inline-start-color: var(--signal); }
+[data-modus="dunkel"] .projektkarte:hover { border-color: #68707e; box-shadow: 0 .4rem 1.1rem #0003; }
+[data-modus="dunkel"] .projektkarte-breit:hover { border-inline-start-color: var(--signal); }
+[data-modus="dunkel"] .projektkarte:focus-within { box-shadow: 0 0 0 2px var(--akzent); }
+[data-modus="dunkel"] .profil-einstieg { background: var(--erhoeht); }
+[data-modus="dunkel"] .profil-symbol { stroke: var(--akzent); }
+[data-modus="dunkel"] .kompetenz-spalten li::marker { color: var(--signal); }
+
+/* Silber und Rot trennen Ausbildung und Beruf auch auf dunklem Grund. */
+[data-modus="dunkel"] .laufbahn {
+  --ausbildung: #ccd4df;
+  --beruf: var(--signal);
+  --beruf-text: var(--akzent);
+  --nebenfarbe: var(--grau);
+  --karte: var(--erhoeht);
+  --weiss: var(--flaeche);
+}
+[data-modus="dunkel"] .laufbahn .route-legend span { color: #101318; }
+[data-modus="dunkel"] .laufbahn .route-stop { box-shadow: inset 0 0 0 1px var(--linie); }
+[data-modus="dunkel"] .laufbahn .current-stops .route-stop {
+  background: #30353e;
+  box-shadow: inset var(--kante) 0 var(--linienfarbe), inset 0 0 0 1px #59606a;
+}
+[data-modus="dunkel"] #kontakt::before { border-color: var(--signal); background: var(--grund); }
+[data-modus="dunkel"] #kontakt .kontakt-github { color: #16181c; background: #f2f4f7; }
+[data-modus="dunkel"] #kontakt .kontakt-github:hover { background: #d9dee5; }
+[data-modus="dunkel"] .seitenfuss { background: #101216; }
+[data-modus="dunkel"] .seitenfuss-panorama { background: var(--grund); }
+
+/* Fahrplan, Filter, Abfahrtstafel und Balkendiagramm */
+[data-modus="dunkel"] .radar {
+  --leise: var(--grau);
+  --weiss: var(--flaeche);
+  --dunkelrot: var(--akzent);
+}
+[data-modus="dunkel"] .radar :is(select, .seitentasten button, .moduswahl) {
+  color: var(--text);
+  background: var(--eingabe);
+  border-color: var(--kontur);
+}
+[data-modus="dunkel"] .radar :is(button:enabled, select):hover { background-color: var(--erhoeht); border-color: var(--text); }
+[data-modus="dunkel"] .radar button:disabled { color: #a4abb5; border-color: var(--linie); background: var(--erhoeht); }
+[data-modus="dunkel"] .radar .moduswahl input:checked + span { color: var(--grund); background: var(--text); }
+[data-modus="dunkel"] .bahnhofskopf { background: #12151a; }
+[data-modus="dunkel"] .linie { background: #30353d; border-color: #5f6876; }
+[data-modus="dunkel"] .linie[data-gruppe="fern"] { color: #ffb1b5; background: var(--auswahl); border-color: #9e525d; }
+[data-modus="dunkel"] .fuss { background: var(--flaeche); }
+[data-modus="dunkel"] .balken-grund { fill: #393f48; }
+[data-modus="dunkel"] .balken { fill: #e0e6ef; }
+[data-modus="dunkel"] li[data-gruppe="fern"] .balken { fill: #ff6971; }
+[data-modus="dunkel"] li[data-gruppe="weitere"] .balken { fill: #a1adbc; }
+
+/* HF-Rechner, Bewertung, Rangfolge und Dialog für die Gewichtung */
+[data-modus="dunkel"] .rechner {
+  --schwarz: var(--text);
+  --grau: var(--portfolio-zweittext);
+  --linie: var(--portfolio-linie);
+  --dunkelrot: var(--akzent);
+  --hell: var(--grund);
+}
+[data-modus="dunkel"] .rechner :is(.seitenkopf, .sprunglink:focus, .karte, dialog) { background: var(--flaeche); }
+[data-modus="dunkel"] .rechner a:hover { color: var(--text); }
+[data-modus="dunkel"] .rechner .knopf:not(.primaer) { color: var(--text); background: var(--erhoeht); border-color: var(--kontur); }
+[data-modus="dunkel"] .rechner .knopf:hover:enabled,
+[data-modus="dunkel"] .rechner .schliessen:hover { background: #353b45; border-color: var(--grau); }
+[data-modus="dunkel"] .rechner .primaer:hover:enabled { background: #b30011; border-color: var(--signal); }
+[data-modus="dunkel"] .rechner .knopf:disabled { color: var(--grau); background: #333841; border-color: var(--linie); }
+[data-modus="dunkel"] .rechner .projektwahl input:checked + span { background: var(--auswahl); border-color: var(--signal); }
+[data-modus="dunkel"] .rechner .punktwahl input:not(:checked) + span,
+[data-modus="dunkel"] .rechner .gewichtszeile input { background: var(--eingabe); border-color: var(--kontur); }
+[data-modus="dunkel"] .rechner .punktwahl label:hover input:not(:checked) + span { border-color: var(--akzent); }
+[data-modus="dunkel"] .rechner .gewichtszeile input[aria-invalid="true"],
+[data-modus="dunkel"] .rechner .summe[data-gueltig="false"] { background: var(--auswahl); border-color: var(--akzent); }
+[data-modus="dunkel"] .rechner .rangkarte { background: #111317; border-color: var(--linie); }
+[data-modus="dunkel"] .rechner .rangzeile[data-rang="1"] meter { --balken: #ff777e; }
+[data-modus="dunkel"] .rechner .hintergrund { border-color: var(--linie); }
+[data-modus="dunkel"] dialog::backdrop { background: #06080bb8; }
+
+/* Portfoliomanagement mit gemeinsamen Farbcodes für Legenden und Diagramme */
+[data-modus="dunkel"] .portfolio-dashboard {
+  --dunkelrot: var(--akzent);
+  --flotte: #ff616b;
+  --technik: #e2e6ef;
+  --logistik: #8ea8c6;
+}
+[data-modus="dunkel"] .portfolio-dashboard :is(.karte, dialog, .sprung:focus) { background-color: var(--flaeche); }
+[data-modus="dunkel"] .portfolio-dashboard h1 span { color: var(--signal); }
+[data-modus="dunkel"] .portfolio-dashboard :is(select, input, .reset, .seitenwahl button, #suche-leeren) {
+  background-color: var(--eingabe);
+  border-color: var(--kontur);
+}
+[data-modus="dunkel"] .portfolio-dashboard select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--grau) 50%),
+                    linear-gradient(135deg, var(--grau) 50%, transparent 50%);
+}
+[data-modus="dunkel"] .portfolio-dashboard :is(select, input):hover { border-color: var(--text); }
+[data-modus="dunkel"] .portfolio-dashboard :is(.reset, .seitenwahl button:enabled, #suche-leeren):hover { background-color: var(--erhoeht); }
+[data-modus="dunkel"] .portfolio-dashboard button:disabled { opacity: .65; }
+[data-modus="dunkel"] .ytg { --farbe: #9caec5; }
+[data-modus="dunkel"] .plan { --farbe: #52d2a3; }
+[data-modus="dunkel"] .beobachten { --farbe: #ffbf52; }
+[data-modus="dunkel"] .kritisch { --farbe: #ff646e; }
+[data-modus="dunkel"] .umschalter button[aria-pressed="true"] { color: var(--grund); }
+[data-modus="dunkel"] #gitter div::after { border-color: var(--linie); }
+[data-modus="dunkel"] #monatswerte button:is(:hover, :focus-visible) { background: var(--erhoeht); }
+[data-modus="dunkel"] #monatswerte button:is(:hover, :focus-visible) rect { filter: brightness(1.1); }
+[data-modus="dunkel"] :is(#bereichsliste, #statusliste) button:is(:hover, [aria-pressed="true"]) { background: #30363e; }
+[data-modus="dunkel"] #balken svg { background-color: #383e46; }
+[data-modus="dunkel"] .portfolio-dashboard thead th { background: var(--erhoeht); color: var(--text); }
+[data-modus="dunkel"] .portfolio-dashboard tbody tr:hover { background: #292e36; }
+@media (max-width: 43rem) {
+  [data-modus="dunkel"] #monatswerte button[aria-pressed="true"] { background: var(--auswahl); box-shadow: inset .2rem 0 var(--signal); }
+  [data-modus="dunkel"] #monatswerte svg { background: #383e46; }
+}
+
+/* Nur Farben wechseln. Position und Grösse aller Bedienelemente bleiben gleich. */
+@media (prefers-reduced-motion: no-preference) {
+  body, .seitenkopf, .kopf, .farbschalter, .portfolio-projekte, .projektkarte,
+  .profil-rollen, .profil-einstieg, .route-board, .route-stop, .route-legend span,
+  .karte, .tafel, .werkzeugleiste, .linie, .rangkarte, .fuss, .seitenfuss,
+  .filter select, .reset, .seitenwahl button, .suche input, .punkt {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  #ring path, #statusband rect, #balken rect, #monatswerte svg, .balken { transition: fill .2s ease; }
+}
+@media (forced-colors: active) {
+  button.farbschalter { color: ButtonText; border: 1px solid ButtonText; }
+  .farbschalter svg { forced-color-adjust: auto; }
+  [data-modus="dunkel"] .portfolio-dashboard select { background-image: none; }
+  #ring path, #statusband rect, #balken rect { forced-color-adjust: none; }
+}

@@ -99,9 +99,6 @@
   .profil-einstieg { border-radius: .8rem .8rem 0 0; }
   .profil-einstieg p { max-width: 60ch; margin-top: .75rem; }
 }
-@media (max-width: 42rem) {
-  .start-vollname { display: none; }
-}
 @media (max-width: 29rem) {
   .profil-aufgaben article { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .45rem .65rem; }
   .profil-aufgaben article > div { display: contents; }
@@ -110,15 +107,3 @@
   .profil-symbol { width: 1.6rem; }
 }
 
-/* Vier Sprungziele bleiben auch bei 320 Pixeln ohne Menü erreichbar. */
-@media (max-width: 26.5rem) {
-  .seitenkopf .start-vollname { display: inline; }
-  .seitenkopf .seitenkopf-inhalt { gap: .2rem; }
-  .seitenkopf .portfolio-navigation {
-    flex-basis: 100%;
-    justify-content: space-between;
-    font-size: .875rem;
-    gap: .15rem;
-  }
-  .seitenkopf .portfolio-navigation .kontakt-link { padding-inline: .55rem; }
-}

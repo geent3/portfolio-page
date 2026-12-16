@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Argjent Elmazi | Business Analyst bei der SBB</title>
   <meta name="description" content="Argjent Elmazi, Business Analyst bei der SBB. Einblicke in meine Arbeit im Risiko- und Portfoliomanagement und mein Studium der Wirtschaftsinformatik an der Berner Fachhochschule.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="farbmodus/modus.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="laufbahn.css">
-  <link rel="stylesheet" href="fahrplan-radar/projektlink.css">
-  <link rel="stylesheet" href="priorisierung/projektlink.css">
   <link rel="stylesheet" href="startbereich/start.css">
-  <link rel="stylesheet" href="dashboard/projektlink.css">
   <link rel="stylesheet" href="profil.css">
   <link rel="stylesheet" href="kontakt/kontakt.css">
+  <link rel="stylesheet" href="farbmodus/modus.css">
+  <script defer src="navigation.js"></script>
 </head>
-<body>
-  <header id="seitenanfang" class="seitenkopf">
+<body id="seitenanfang">
+  <header class="seitenkopf">
     <div class="seitenkopf-inhalt">
       <a class="portfolio-name start-logo" href="#seitenanfang" aria-label="Argjent Elmazi, zum Seitenanfang">
         <span class="start-monogramm" aria-hidden="true">AE</span>
@@ -27,6 +28,15 @@
         <a href="#laufbahn">Laufbahn</a>
         <a class="kontakt-link" href="#kontakt">Kontakt</a>
       </nav>
+      <button type="button" class="farbschalter" id="farbschalter" aria-label="Dunkelmodus" aria-pressed="false" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="mond" d="M20.9 13.6A9 9 0 0 1 10.4 3.1a9 9 0 1 0 10.5 10.5Z"/>
+          <g class="sonne">
+            <circle cx="12" cy="12" r="4.3"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -59,7 +69,6 @@
           <header>
             <p class="projektart">HF-Diplomarbeit · SBB Infrastruktur</p>
             <h3>Entwicklung eines Priorisierungsmodells für das Teilportfolio Supply Chain</h3>
-            <a class="modell-link" href="priorisierung/rechner.html">Modell ausprobieren</a>
           </header>
           <p class="projekttext">
             Welches Vorhaben soll nachrücken, wenn Budget frei wird? Für das Teilportfolio
@@ -69,6 +78,7 @@
             von 3,00 bis 4,41 Punkten. So lässt sich begründen, welches Vorhaben bei der
             nächsten Mittelverteilung Vorrang haben könnte.
           </p>
+          <a class="projekt-link" href="priorisierung/rechner.html">Modell ausprobieren</a>
         </article>
 
         <article class="projektkarte">
@@ -84,7 +94,7 @@
             die Werte vom Jahresbeginn bis zum Stichtag (YTD) als auch die Werte für
             den verbleibenden Teil des Jahres (YTG).
           </p>
-          <a class="dashboard-link" href="dashboard/portfolio.html">Dashboard entdecken</a>
+          <a class="projekt-link" href="dashboard/portfolio.html">Dashboard entdecken</a>
         </article>
 
         <article class="projektkarte">
@@ -99,7 +109,7 @@
             Abfahrten je Kategorie. Dazu siehst du das Wetter am gewählten Bahnhof.
             Mit Beispieldaten kannst du die Anwendung auch offline ausprobieren.
           </p>
-          <a class="radar-projektlink" href="fahrplan.html">Radar ausprobieren</a>
+          <a class="projekt-link" href="fahrplan.html">Radar ausprobieren</a>
         </article>
       </div>
     </section>

@@ -151,12 +151,6 @@
 }
 
 @media (max-width: 34rem) {
-  .seitenkopf .seitenkopf-inhalt { gap: .4rem .6rem; padding-block: .55rem; }
-  .start-vollname { display: none; }
-  .start-monogramm { width: 2.2rem; height: 2.2rem; }
-  .seitenkopf .portfolio-navigation { gap: .25rem clamp(.35rem, 2vw, .65rem); font-size: .92rem; }
-  .seitenkopf .portfolio-navigation a { padding-inline: .22rem; }
-  .seitenkopf .portfolio-navigation .kontakt-link { padding-inline: .75rem; }
   .start-links { gap: .6rem; }
   .start-link { flex: 1 1 8.25rem; padding-inline: .5rem; font-size: .93rem; }
 }

@@ -2,10 +2,7 @@
 const PortfolioDiagramme = (() => {
   const { kompakt, prozent, chf, zahl } = PortfolioFormat;
   const kurz = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-  const farben = {
-    flotte: '#df0011', technik: '#303944', logistik: '#8095a9',
-    plan: '#137652', beobachten: '#e69b15', kritisch: '#cb192c'
-  };
+  // Segmente und Legenden verwenden dieselben CSS-Klassen in beiden Farbmodi.
 
   function einrichten(aktionen) {
     const monate = d3.select('#monatswerte').selectAll('button')
@@ -80,7 +77,7 @@ const PortfolioDiagramme = (() => {
     const pfade = d3.select('#ring').selectAll('path').data(segmente);
     pfade.exit().remove();
     pfade.enter().append('path').merge(pfade)
-      .attr('fill', d => farben[d.data.id]).attr('d', kreis);
+      .attr('class', d => d.data.id).attr('d', kreis);
     d3.select('#ring-wert').text(kompakt(gesamt.budget));
     const knoepfe = d3.select('#bereichsliste').selectAll('button').data(bereiche)
       .attr('aria-pressed', d => d.id === auswahl)
@@ -103,7 +100,7 @@ const PortfolioDiagramme = (() => {
     });
     const band = d3.select('#statusband').selectAll('rect').data(teile);
     band.enter().append('rect').merge(band)
-      .attr('fill', d => farben[d.id]).attr('x', d => d.x)
+      .attr('class', d => d.id).attr('x', d => d.x)
       .attr('width', d => d.breite).attr('height', 16);
     const knoepfe = d3.select('#statusliste').selectAll('button').data(werte)
       .attr('aria-pressed', d => d.id === auswahl)
@@ -126,7 +123,7 @@ const PortfolioDiagramme = (() => {
     alle.select('strong').text(d => prozent(d.auslastung));
     alle.attr('title', d => zahl(d.stunden) + ' von ' + zahl(d.kapazitaet) + ' Stunden');
     alle.select('svg').select('rect')
-      .attr('fill', d => farben[d.id]).attr('width', d => 100 * d.auslastung);
+      .attr('class', d => d.id).attr('width', d => 100 * d.auslastung);
   }
 
   function zeichnen(bericht, filter, kumuliert) {
