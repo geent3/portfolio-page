@@ -36,11 +36,11 @@
   outline-offset: 4px;
 }
 
-/* Das Bild hat von Anfang an einen festen Platz, auch während es lädt. */
+/* Das Porträt bleibt höchstens so breit wie die Originalaufnahme. */
 .startbereich {
   display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  gap: clamp(1.6rem, 4.5vw, 4.2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .84fr);
+  gap: clamp(1.6rem, 5vw, 4.5rem);
   align-items: center;
 }
 
@@ -121,33 +121,59 @@
 }
 
 .start-bild {
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: .9rem;
-  background: var(--portfolio-hellgrau);
+  position: relative;
+  width: min(100%, 425px);
+  justify-self: end;
+  aspect-ratio: 425 / 532;
 }
 
 .start-bild img {
   display: block;
+  width: calc(100% * 393 / 425);
+  height: auto;
+  border-radius: .9rem;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 82.2% 100%, 0 100%);
+}
+
+/* Die beiden Linien aus dem Laufbahnplan laufen um die untere Bildecke. */
+.start-linien {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 42% 53%;
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+  overflow: visible;
 }
+.start-beruf { stroke: var(--signal, var(--portfolio-rot)); }
+.start-ausbildung { stroke: var(--grau, #44494f); }
+.start-linien circle { fill: var(--grund, var(--portfolio-weiss)); }
 
 #projekte,
 #kontakt { scroll-margin-top: 1rem; }
 
-/* Unterhalb der Tabletbreite folgen Bild und Text aufeinander. */
+/* Auf dem Handy stehen Name und Bild nebeneinander, der Text nutzt die volle Breite. */
 @media (max-width: 47rem) {
   .startbereich {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.8rem;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    gap: 0 3%;
   }
-  .startbereich h1 { font-size: clamp(3.65rem, 16.5vw, 5.6rem); }
-  .start-rolle { margin: 1rem 0 .7rem; font-size: clamp(1.22rem, 4.7vw, 1.52rem); }
-  .start-intro { max-width: 54ch; }
-  .start-bild { aspect-ratio: 6 / 5; }
+  .start-text { display: contents; }
+  .startbereich h1 { grid-area: 1 / 1; font-size: clamp(2.4rem, 13.65vw, 5.8rem); }
+  .start-bild { grid-area: 1 / 2; }
+  .start-bild img { border-radius: clamp(.45rem, 2vw, .85rem); }
+  .start-rolle, .start-intro, .start-links { grid-column: 1 / -1; }
+  .start-rolle { margin: 1.25rem 0 .65rem; font-size: clamp(1.22rem, 4.7vw, 1.52rem); }
+  .start-intro { max-width: 55ch; }
+}
+
+@media (min-width: 35rem) and (max-width: 47rem) {
+  .startbereich h1 { align-self: end; }
+  .start-rolle { grid-area: 2 / 1; margin-top: .9rem; align-self: start; }
+  .start-bild { grid-row: 1 / 3; }
+  .start-intro { margin-top: 1.4rem; }
 }
 
 @media (max-width: 34rem) {
@@ -163,7 +189,7 @@
 /* Die Animation ist rein visuell. Alle Verweise sind sofort bedienbar. */
 @media (prefers-reduced-motion: no-preference) {
   .start-text { animation: start-einblenden .48s ease-out; }
-  .start-bild img { animation: start-zoom .9s cubic-bezier(.22, .7, .3, 1); }
+  .start-bild { animation: start-einblenden .6s ease-out; }
   .start-link { transition: background-color .16s, border-color .16s; }
 }
 
@@ -172,7 +198,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes start-zoom {
-  from { transform: scale(1.035); }
-  to { transform: scale(1); }
+@media (forced-colors: active) {
+  .start-linien g { stroke: CanvasText; }
+  .start-linien circle { fill: Canvas; }
 }

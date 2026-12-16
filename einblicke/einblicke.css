@@ -1,0 +1,281 @@
+/* Platz für den fünften Link in der bestehenden Navigation. */
+@media (max-width: 52rem) {
+  .seitenkopf .start-vollname { display: none; }
+  .seitenkopf-inhalt { column-gap: .55rem; }
+}
+
+@media (min-width: 34.001rem) and (max-width: 46rem) {
+  .portfolio-navigation { gap: .35rem; font-size: .9375rem; }
+  .portfolio-navigation a { padding-inline: .2rem; }
+  .portfolio-navigation .kontakt-link { padding-inline: .65rem; }
+}
+
+@media (max-width: 31rem) {
+  .seitenkopf-inhalt {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .12rem;
+    padding-block: .25rem;
+  }
+  .seitenkopf .start-vollname { display: inline; }
+  .seitenkopf-inhalt .start-logo { justify-self: start; }
+  .seitenkopf-inhalt .farbschalter { grid-area: 1 / 2; }
+  .portfolio-navigation { grid-area: 2 / 1 / 3 / -1; margin: 0; }
+}
+
+@media (max-width: 22.5rem) {
+  .portfolio-navigation { font-size: .84375rem; gap: 0; }
+  .portfolio-navigation a { padding-inline: 0; }
+  .portfolio-navigation .kontakt-link { padding-inline: .29rem; }
+}
+
+.einblicke, .fotofenster, .stationsfoto {
+  --foto-rot: var(--akzent, var(--portfolio-dunkelrot));
+  --foto-fokus: var(--fokus, var(--portfolio-text));
+  --foto-flaeche: var(--flaeche, var(--portfolio-weiss));
+}
+
+.einblicke {
+  margin-block: clamp(2.25rem, 5vw, 3.5rem);
+  scroll-margin-top: 1rem;
+  color: var(--portfolio-text);
+}
+.einblicke h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.einblicke-intro {
+  margin: .65rem 0 1.5rem;
+  color: var(--portfolio-zweittext);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+/* Zwei unterschiedlich breite Spalten mit wechselnder Reihenfolge. */
+.fotogalerie {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(clamp(14rem, 29vw, 21rem), auto);
+  gap: clamp(.75rem, 1.5vw, 1.15rem);
+}
+.aufnahme {
+  position: relative;
+  isolation: isolate;
+  grid-column: span 5;
+  display: grid;
+  align-items: end;
+  margin: 0;
+  overflow: hidden;
+  border-radius: .8rem;
+  background-color: #212429;
+  color: #fff;
+}
+.aufnahme-breit { grid-column: span 7; }
+.aufnahme img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#besprechung img { object-position: 42% 51%; }
+#gleisbau img { object-position: 69% 55%; }
+#nachtarbeit img { object-position: 52% 59%; }
+#diplomuebergabe img { object-position: 48% 32%; }
+.aufnahme figcaption {
+  padding: 3.5rem clamp(.95rem, 2vw, 1.55rem) 1.05rem;
+  background: linear-gradient(transparent, rgb(4 7 12 / 79%) 74%, rgb(4 7 12 / 88%));
+  text-shadow: 0 1px 3px #0008;
+  font: 700 clamp(1.15rem, 1.95vw, 1.46rem)/1.22 "DM Sans", system-ui, sans-serif;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.foto-oeffnen, .stationsfoto, .foto-leiste button {
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+.foto-oeffnen[hidden], .stationsfoto[hidden], .fotofenster:not([open]) { display: none; }
+.foto-oeffnen, .foto-oeffnen svg, .foto-leiste button, .fotofenster { box-sizing: border-box; }
+.foto-oeffnen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: start;
+  justify-content: flex-end;
+  padding: .8rem;
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  color: white;
+}
+.foto-oeffnen svg, .foto-leiste svg, .stationsfoto svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.foto-oeffnen svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: .46rem;
+  border-radius: 50%;
+  background-color: rgb(10 13 17 / 68%);
+  border: 1px solid rgb(255 255 255 / 48%);
+}
+.foto-oeffnen:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 8px #171a1f;
+}
+.foto-oeffnen:focus-visible svg { background: var(--portfolio-rot); }
+@media (hover: hover) {
+  .foto-oeffnen:hover svg { background-color: var(--portfolio-rot); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aufnahme img { transition: transform .35s ease; }
+  .aufnahme:hover img { transform: scale(1.045); }
+  .foto-oeffnen svg { transition: background-color .2s; }
+}
+
+@media (max-width: 52rem) {
+  .fotogalerie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aufnahme { grid-column: span 1; }
+}
+@media (max-width: 40rem) {
+  .fotogalerie {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(clamp(12.5rem, 59vw, 22rem), auto);
+  }
+}
+
+/* Kameralink am passenden Halt des Linienplans. */
+.stationsfoto {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  color: var(--foto-rot);
+  font-size: .91rem;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.stationsfoto:hover { text-decoration: underline; text-underline-offset: .24em; }
+@media (max-width: 47rem) {
+  .stationsfoto { align-self: flex-start; }
+}
+
+/* Die Grossansicht nutzt dasselbe Bild ohne Ausschnitt. */
+html:has(.fotofenster[open]) { overflow: hidden; }
+.fotofenster {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: .85rem;
+  width: min(58rem, calc(100% - 1.5rem));
+  width: min(58rem, calc(100% - 1.5rem), max(28rem, 95dvh));
+  max-width: none;
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--portfolio-text);
+  background-color: var(--foto-flaeche);
+  box-shadow: 0 1.5rem 4rem #0005;
+}
+.fotofenster::backdrop { background: rgb(6 9 15 / 82%); }
+.foto-leiste {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--foto-flaeche);
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .5rem .8rem;
+}
+.foto-leiste button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--portfolio-linie);
+  border-radius: 50%;
+}
+.foto-leiste button:disabled { opacity: .5; cursor: default; }
+.foto-leiste button:hover { color: #fff; background: var(--portfolio-rot); border-color: var(--portfolio-rot); }
+.foto-leiste button:focus-visible, .stationsfoto:focus-visible {
+  outline: 3px solid var(--foto-fokus);
+  outline-offset: 2px;
+}
+#foto-schliessen { margin-left: auto; }
+#foto-stand {
+  font-variant-numeric: tabular-nums;
+  font-size: .925rem;
+  font-weight: 700;
+  text-align: center;
+  min-width: 4rem;
+}
+.foto-buehne {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: max(10rem, calc(100vh - 12.5rem));
+  max-height: max(10rem, calc(100dvh - 12.5rem));
+  background-color: #101216;
+  touch-action: pan-y pinch-zoom;
+}
+.foto-buehne img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.bildlegende { padding: 1rem clamp(1rem, 2.3vw, 1.5rem) 1.22rem; overflow-wrap: anywhere; }
+.bildlegende h3 { margin: 0; font-size: 1.3rem; line-height: 1.22; letter-spacing: -.02em; }
+.bildlegende p { margin: .35rem 0 0; line-height: 1.5; color: var(--portfolio-zweittext); }
+
+@media (max-height: 31rem) and (min-width: 36rem) {
+  .fotofenster[open] {
+    width: min(58rem, calc(100% - 1.5rem));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 36%);
+    grid-template-rows: auto 1fr;
+  }
+  .foto-buehne {
+    grid-area: 1 / 1 / 3 / 2;
+    max-height: none;
+    height: min(85vh, 24rem);
+    height: min(85dvh, 24rem);
+    aspect-ratio: auto;
+    align-self: center;
+  }
+  .foto-leiste { grid-column: 2; }
+  .bildlegende { padding-block: .65rem; }
+}
+@media (forced-colors: active) {
+  .aufnahme .foto-oeffnen { forced-color-adjust: none; }
+  .aufnahme figcaption { color: CanvasText; background: Canvas; text-shadow: none; }
+  .foto-oeffnen svg, .fotofenster { border: 1px solid ButtonText; }
+  .foto-oeffnen svg { background: Canvas; }
+  .foto-oeffnen:focus-visible { outline-color: Highlight; }
+}

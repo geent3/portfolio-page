@@ -13,7 +13,9 @@
   <link rel="stylesheet" href="profil.css">
   <link rel="stylesheet" href="kontakt/kontakt.css">
   <link rel="stylesheet" href="farbmodus/modus.css">
+  <link rel="stylesheet" href="einblicke/einblicke.css">
   <script defer src="navigation.js"></script>
+  <script defer src="einblicke/einblicke.js"></script>
 </head>
 <body id="seitenanfang">
   <header class="seitenkopf">
@@ -25,6 +27,7 @@
       <nav class="portfolio-navigation" aria-label="Hauptnavigation">
         <a href="#projekte">Projekte</a>
         <a href="#profil">Profil</a>
+        <a href="#einblicke">Einblicke</a>
         <a href="#laufbahn">Laufbahn</a>
         <a class="kontakt-link" href="#kontakt">Kontakt</a>
       </nav>
@@ -55,9 +58,22 @@
         </div>
       </div>
       <div class="start-bild">
-        <img src="startbereich/zug-am-see.webp" width="1254" height="1254"
-             alt="Ein rot-weisser Zug fährt am Ufer eines Bergsees entlang. KI-generiertes Motiv."
-             fetchpriority="high">
+        <img src="startbereich/argjent-elmazi.webp" width="393" height="500"
+             alt="Porträt von Argjent Elmazi" fetchpriority="high">
+        <svg class="start-linien" viewBox="0 0 425 532" width="425" height="532" aria-hidden="true" focusable="false">
+          <g class="start-beruf">
+            <path d="M405 58V435L328 512H52"/>
+            <circle cx="405" cy="58" r="5"/>
+            <circle cx="405" cy="294" r="5"/>
+            <circle cx="52" cy="512" r="5"/>
+          </g>
+          <g class="start-ausbildung">
+            <path d="M419 177V441L334 526H168"/>
+            <circle cx="419" cy="177" r="4"/>
+            <circle cx="419" cy="294" r="4"/>
+            <circle cx="168" cy="526" r="4"/>
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -230,6 +246,61 @@
       </section>
     </section>
 
+    <section id="einblicke" class="einblicke" aria-labelledby="einblicke-titel">
+      <h2 id="einblicke-titel">Einblicke in Beruf und Ausbildung</h2>
+      <p class="einblicke-intro">
+        Im Büro beschäftige ich mich mit Prozessen und Risiken. Bei Baustellenbesuchen
+        sehe ich, wie die Teams ihre Arbeit am Gleis aufeinander abstimmen.
+      </p>
+
+      <div class="fotogalerie">
+        <figure class="aufnahme aufnahme-breit" id="besprechung">
+          <img src="einblicke/besprechung.jpg" alt="Eine Gruppe in Warnkleidung bespricht auf der Baustelle einen Plan."
+               width="2048" height="1536" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="foto-titel" id="titel-besprechung">Besprechung vor Ort</span>
+            <span class="foto-text" hidden>Gemeinsam gehen wir den Plan durch. Direkt auf der Baustelle sehe ich, welche Arbeitsschritte voneinander abhängen.</span>
+          </figcaption>
+          <button type="button" class="foto-oeffnen" aria-labelledby="titel-besprechung" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></svg>
+          </button>
+        </figure>
+        <figure class="aufnahme" id="gleisbau">
+          <img src="einblicke/gleisbau.jpg" alt="Ein Team arbeitet neben einem Wagen mit verladenen Gleisstücken."
+               width="2048" height="1536" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="foto-titel" id="titel-gleisbau">Gleisbau bei Tag</span>
+            <span class="foto-text" hidden>In der Bestellübersicht steht ein Liefertermin. Hier sehe ich, wie viele Menschen und Maschinen auf das Material angewiesen sind.</span>
+          </figcaption>
+          <button type="button" class="foto-oeffnen" aria-labelledby="titel-gleisbau" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></svg>
+          </button>
+        </figure>
+        <figure class="aufnahme" id="nachtarbeit">
+          <img src="einblicke/nachtarbeit.webp" alt="Arbeitsscheinwerfer einer gelben Baumaschine beleuchten das Gleis und das Team in der Nacht."
+               width="2048" height="1536" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="foto-titel" id="titel-nachtarbeit">Gleisbau bei Nacht</span>
+            <span class="foto-text" hidden>Bei diesem Nachtbesuch konnte ich aus der Nähe beobachten, wie das Team im Licht der Arbeitsscheinwerfer am Gleis arbeitet.</span>
+          </figcaption>
+          <button type="button" class="foto-oeffnen" aria-labelledby="titel-nachtarbeit" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></svg>
+          </button>
+        </figure>
+        <figure class="aufnahme aufnahme-breit" id="diplomuebergabe">
+          <img src="einblicke/diplomuebergabe.webp" alt="Argjent Elmazi nimmt auf der Bühne sein HF-Diplom entgegen."
+               width="2048" height="1365" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="foto-titel" id="titel-diplom">Mein HF-Abschluss</span>
+            <span class="foto-text" hidden>Nach drei Jahren Studium neben meiner Arbeit bei der SBB halte ich mein Diplom als Wirtschaftsinformatiker HF in den Händen.</span>
+          </figcaption>
+          <button type="button" class="foto-oeffnen" aria-labelledby="titel-diplom" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/></svg>
+          </button>
+        </figure>
+      </div>
+    </section>
+
     <section class="laufbahn" id="laufbahn" aria-labelledby="laufbahn-titel">
       <h2 id="laufbahn-titel">Meine Laufbahn</h2>
       <p class="laufbahn-intro">
@@ -259,6 +330,13 @@
             <div class="route-stop route-school">
               <p class="stop-date"><span class="stop-line">Ausbildung · </span><time datetime="2023-10">Oktober 2023</time> – <time datetime="2026-09">September 2026</time></p>
               <h3>Dipl. Wirtschaftsinformatiker HF</h3>
+              <button type="button" class="stationsfoto" data-foto="diplomuebergabe" aria-haspopup="dialog" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M3 6.5h4.5L9 4h6l1.5 2.5H21a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Diplomübergabe ansehen
+              </button>
             </div>
             <div class="route-stop route-career">
               <p class="stop-date"><span class="stop-line">Beruf bei der SBB · </span><time datetime="2023-05">Mai 2023</time> – <time datetime="2025-08">August 2025</time></p>
@@ -349,5 +427,25 @@
       <a href="#seitenanfang">Nach oben</a>
     </div>
   </footer>
+
+  <dialog class="fotofenster" id="fotofenster" aria-labelledby="bildtitel" aria-describedby="bildtext">
+    <div class="foto-leiste">
+      <button type="button" id="foto-zurueck" aria-label="Vorheriges Foto">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <span id="foto-stand"></span>
+      <button type="button" id="foto-weiter" aria-label="Nächstes Foto">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+      <button type="button" id="foto-schliessen" aria-label="Grossansicht schliessen" autofocus>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="foto-buehne"></div>
+    <div class="bildlegende" aria-live="polite" aria-atomic="true">
+      <h3 id="bildtitel"></h3>
+      <p id="bildtext"></p>
+    </div>
+  </dialog>
 </body>
 </html>

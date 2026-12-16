@@ -55,7 +55,7 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 /* Die Farben der D3-Elemente kommen aus denselben Klassen wie die Legenden. */
 #ring path, #statusband rect, #balken rect { fill: var(--farbe); }
 
-/* Gemeinsame Palette. Die weisse Beschriftung der roten Tasten bleibt erhalten.*/
+/* Gemeinsame Palette. Die weisse Beschriftung der roten Tasten bleibt erhalten. */
 :root[data-modus="dunkel"] {
   color-scheme: dark;
   --grund: #14161a;
