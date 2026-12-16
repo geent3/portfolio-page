@@ -1,0 +1,131 @@
+/* Der Linienplan endet an der letzten Haltestelle vor dem Panorama. */
+body > main { padding-block-end: clamp(1rem, 2.5vw, 2.25rem); }
+
+main > #kontakt {
+  position: relative;
+  text-align: center;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+#kontakt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: .6rem;
+  height: .6rem;
+  border: .22rem solid var(--portfolio-rot);
+  border-radius: 50%;
+  background: var(--portfolio-weiss);
+}
+
+#kontakt > h2 {
+  font: 700 clamp(2rem, 4.2vw, 3.4rem)/1.1 "DM Sans", system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+
+#kontakt h2 span { display: inline-block; max-width: 100%; }
+.kontakt-ziel { color: var(--portfolio-rot); }
+
+#kontakt > p {
+  margin-inline: auto;
+  max-width: 42em;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.kontakt-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: 33rem;
+  margin: 1.65rem auto 0;
+}
+
+#kontakt .kontakt-links a,
+.seitenfuss-inhalt a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 3.25rem;
+  padding: .8rem .85rem;
+  border-radius: .45rem;
+  color: var(--portfolio-weiss);
+  font: 700 1rem/1.35 "DM Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.kontakt-links svg { flex: none; fill: currentColor; }
+.kontakt-linkedin { background: var(--portfolio-rot); }
+.kontakt-linkedin:hover { background: var(--portfolio-dunkelrot); }
+.kontakt-github { background: #292b2e; }
+.kontakt-github:hover { background: #101113; }
+
+/* Die Bahn bleibt auch auf dem Handy in der Bildmitte. */
+.seitenfuss {
+  color: var(--portfolio-weiss);
+  background: #292b2e;
+}
+
+.seitenfuss-panorama {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: min(7.5rem, 36vw);
+  object-fit: cover;
+  object-position: center bottom;
+  background: var(--portfolio-weiss);
+}
+
+.seitenfuss-inhalt {
+  width: min(64rem, calc(100% - 2 * var(--portfolio-rand)));
+  margin-inline: auto;
+  padding-block: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.seitenfuss-inhalt p {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.seitenfuss-inhalt .start-monogramm {
+  flex: none;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.seitenfuss-inhalt a {
+  min-height: 2.75rem;
+  padding: .6rem 1rem;
+  border: 1px solid #96999d;
+}
+
+.seitenfuss-inhalt a:hover { color: #292b2e; background: var(--portfolio-weiss); }
+.seitenfuss-inhalt a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+@media (max-width: 38rem) {
+  .kontakt-links { grid-template-columns: minmax(0, 1fr); max-width: 20rem; }
+  .seitenfuss-inhalt { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kontakt-links a, .seitenfuss-inhalt a { transition: background-color .16s, color .16s; }
+}
+
+@media (forced-colors: active) {
+  .kontakt-links a { border: 1px solid LinkText; }
+  .seitenfuss-panorama, #kontakt::before { display: none; }
+}
