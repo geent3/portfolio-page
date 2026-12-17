@@ -62,7 +62,7 @@
 
 .start-rolle {
   margin: 1.25rem 0 .85rem;
-  color: var(--portfolio-dunkelrot);
+  color: var(--portfolio-link);
   font: 700 clamp(1.3rem, 2.15vw, 1.63rem)/1.23 "DM Sans", Inter, system-ui, sans-serif;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: center;
   padding: .7rem clamp(.85rem, 1.5vw, 1.35rem);
-  border: 1px solid #95989b;
+  border: 1px solid #8D8D8D;
   border-radius: .45rem;
   background: var(--portfolio-weiss);
   color: var(--portfolio-text);
@@ -116,7 +116,7 @@
 }
 
 .start-link-rot:hover {
-  border-color: var(--portfolio-dunkelrot);
+  border-color: var(--portfolio-link);
   background: var(--portfolio-dunkelrot);
 }
 
@@ -148,8 +148,8 @@
   overflow: visible;
 }
 .start-beruf { stroke: var(--signal, var(--portfolio-rot)); }
-.start-ausbildung { stroke: var(--grau, #44494f); }
-.start-linien circle { fill: var(--grund, var(--portfolio-weiss)); }
+.start-ausbildung { stroke: var(--grau, #444444); }
+.start-linien circle { fill: var(--grund, var(--portfolio-hellgrau)); }
 
 #projekte,
 #kontakt { scroll-margin-top: 1rem; }

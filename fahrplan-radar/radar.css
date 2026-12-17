@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --rot: #eb0000;
-  --dunkelrot: #a20013;
-  --text: #212121;
-  --leise: #52565a;
-  --linie: #d9dbdd;
-  --hintergrund: #f6f6f6;
+  --rot: #EB0000;
+  --dunkelrot: #A20013;
+  --text: #222222;
+  --leise: #5A5A5A;
+  --linie: #DCDCDC;
+  --hintergrund: #F6F6F6;
   --weiss: #fff;
   --radius: .7rem;
 }
@@ -91,7 +91,7 @@ h1 { font-size: clamp(2.45rem, 6.2vw, 4.65rem); line-height: 1.02; letter-spacin
 }
 select, button {
   min-height: 2.8rem;
-  border: 1px solid #a8abad;
+  border: 1px solid #767676;
   border-radius: .4rem;
   background: var(--weiss);
   color: var(--text);
@@ -99,14 +99,14 @@ select, button {
 }
 select { width: 100%; appearance: none; padding: .5rem 2.45rem .5rem .85rem; font-size: 1rem; }
 button { padding: .42rem .9rem; font-weight: 650; }
-button:hover:enabled, select:hover { border-color: var(--text); background-color: #fafafa; }
-button:disabled { color: #666; border-color: #dadbdd; background: #f2f2f2; cursor: default; }
+button:hover:enabled, select:hover { border-color: var(--text); background-color: #F6F6F6; }
+button:disabled { color: #686868; border-color: #DCDCDC; background: #F6F6F6; cursor: default; }
 .datenquelle { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; margin-bottom: .32rem; }
 .moduswahl {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid #a8abad;
+  border: 1px solid #767676;
   border-radius: .4rem;
 }
 .moduswahl label { position: relative; min-width: 0; }
@@ -132,16 +132,16 @@ legend { padding: 0; margin-bottom: .32rem; }
   padding: 1.35rem clamp(1rem, 3vw, 2rem);
   border-radius: .62rem .62rem 0 0;
   border-top: .31rem solid var(--rot);
-  background: #24272a;
+  background: #222222;
   color: white;
 }
-.tafel-label { color: #e1e3e4; font-size: .95rem; }
+.tafel-label { color: #E5E5E5; font-size: .95rem; }
 .bahnhofskopf h2 { margin: .05rem 0 .35rem; font-size: clamp(2.35rem, 5vw, 3.55rem); letter-spacing: -.05em; line-height: 1.05; }
-.stand { color: #e1e3e4; font-size: .9rem; }
+.stand { color: #E5E5E5; font-size: .9rem; }
 .bahnhofsuhr { width: clamp(3.15rem, 7vw, 5.1rem); height: auto; flex-shrink: 0; }
-.zifferblatt { fill: #f8f8f7; }
-#uhrstriche line { stroke: #303235; }
-#stundenzeiger, #minutenzeiger { stroke: #212121; stroke-width: 5; stroke-linecap: round; }
+.zifferblatt { fill: #F6F6F6; }
+#uhrstriche line { stroke: #333333; }
+#stundenzeiger, #minutenzeiger { stroke: #222222; stroke-width: 5; stroke-linecap: round; }
 #minutenzeiger { stroke-width: 3; }
 .uhrmitte { fill: var(--rot); }
 .tafel-inhalt { padding-inline: clamp(.85rem, 2.5vw, 1.8rem); }
@@ -159,13 +159,13 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
 .linie {
   display: inline-block;
   padding: .07rem .38rem;
-  border: 1px solid #c3c6c9;
+  border: 1px solid #767676;
   border-radius: .24rem;
-  background: #f2f3f3;
+  background: #F6F6F6;
   font-size: .84rem;
   font-weight: 750;
 }
-.linie[data-gruppe="fern"] { border-color: #eac7c9; background: #faeeee; color: #900012; }
+.linie[data-gruppe="fern"] { border-color: #BDBDBD; background: #F6F6F6; color: #A20013; }
 .ziel { font-weight: 650; }
 .ziel, .linie, .gleis { max-width: 100%; overflow-wrap: anywhere; }
 .gleis { display: inline-block; padding-inline: .27rem; font-weight: 750; }
@@ -176,7 +176,7 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
 .seitenkarten { display: grid; gap: 1.25rem; min-width: 0; }
 .karte { padding: clamp(1rem, 2.2vw, 1.55rem); }
 .karte h2 { margin-bottom: .35rem; font-size: clamp(1.22rem, 2.4vw, 1.55rem); line-height: 1.2; letter-spacing: -.03em; }
-.wetter { border-top: 4px solid #777d82; }
+.wetter { border-top: 4px solid #767676; }
 .temperatur { font-size: clamp(2.45rem, 5.5vw, 3.65rem); line-height: 1.05; font-weight: 670; letter-spacing: -.055em; }
 .wetter-daten { margin: .8rem 0; }
 .wetterlage { margin-top: .2rem; }
@@ -186,10 +186,10 @@ th:last-child, td:last-child { padding-right: 0; text-align: right; }
 .balkenliste li + li { margin-top: .72rem; }
 .balken-legende { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: .25rem; font-size: .93rem; }
 .balkenliste svg { display: block; width: 100%; height: .55rem; }
-.balken-grund { fill: #ececed; }
-.balken { fill: #3e4449; }
-li[data-gruppe="fern"] .balken { fill: #c60019; }
-li[data-gruppe="weitere"] .balken { fill: #777e84; }
+.balken-grund { fill: #E5E5E5; }
+.balken { fill: #444444; }
+li[data-gruppe="fern"] .balken { fill: #C60018; }
+li[data-gruppe="weitere"] .balken { fill: #767676; }
 .dateninfo { padding-block: 1rem 2rem; align-items: baseline; }
 .dateninfo p { max-width: 70ch; }
 .fuss { border-top: 1px solid var(--linie); background: white; }

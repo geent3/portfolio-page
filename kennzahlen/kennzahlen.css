@@ -1,7 +1,7 @@
 /* Die vier Werte greifen die Haltepunkte aus dem Linienplan auf. */
 .profil-zahlen {
   --gleis: var(--signal, var(--portfolio-rot));
-  --papier: var(--grund, var(--portfolio-weiss));
+  --papier: var(--grund, var(--portfolio-hellgrau));
   --ziffer: clamp(3.1rem, 5.25vw, 4.25rem);
   --radius: .49rem;
   margin-block: clamp(2.15rem, 4.25vw, 3.6rem);

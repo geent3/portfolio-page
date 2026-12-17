@@ -18,7 +18,7 @@ main > #kontakt {
   height: .6rem;
   border: .22rem solid var(--portfolio-rot);
   border-radius: 50%;
-  background: var(--portfolio-weiss);
+  background: var(--portfolio-hellgrau);
 }
 
 #kontakt > h2 {
@@ -63,13 +63,13 @@ main > #kontakt {
 .kontakt-links svg { flex: none; fill: currentColor; }
 .kontakt-linkedin { background: var(--portfolio-rot); }
 .kontakt-linkedin:hover { background: var(--portfolio-dunkelrot); }
-.kontakt-github { background: #292b2e; }
-.kontakt-github:hover { background: #101113; }
+.kontakt-github { background: #444444; }
+.kontakt-github:hover { background: #111111; }
 
 /* Die Bahn bleibt auch auf dem Handy in der Bildmitte. */
 .seitenfuss {
   color: var(--portfolio-weiss);
-  background: #292b2e;
+  background: #444444;
 }
 
 .seitenfuss-panorama {
@@ -110,10 +110,10 @@ main > #kontakt {
 .seitenfuss-inhalt a {
   min-height: 2.75rem;
   padding: .6rem 1rem;
-  border: 1px solid #96999d;
+  border: 1px solid #8D8D8D;
 }
 
-.seitenfuss-inhalt a:hover { color: #292b2e; background: var(--portfolio-weiss); }
+.seitenfuss-inhalt a:hover { color: #444444; background: var(--portfolio-weiss); }
 .seitenfuss-inhalt a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 
 @media (max-width: 38rem) {

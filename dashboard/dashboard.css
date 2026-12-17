@@ -12,15 +12,15 @@
 }
 
 :root {
-  --rot: #df0011;
-  --dunkelrot: #ae0013;
-  --text: #20242a;
-  --grau: #56616c;
-  --linie: #dce0e4;
-  --hintergrund: #f3f4f6;
-  --flotte: #df0011;
-  --technik: #303944;
-  --logistik: #8095a9;
+  --rot: #EB0000;
+  --dunkelrot: #A20013;
+  --text: #222222;
+  --grau: #5A5A5A;
+  --linie: #E5E5E5;
+  --hintergrund: #F6F6F6;
+  --flotte: #EB0000;
+  --technik: #444444;
+  --logistik: #0079C7;
   --abstand: clamp(.85rem, 1.6vw, 1.25rem);
   --innen: clamp(1rem, 2vw, 1.6rem);
   --rand: clamp(1rem, 4vw, 3.5rem);
@@ -58,7 +58,7 @@ button, select, input {
 button, select { cursor: pointer; }
 button { padding: 0; font-weight: 700; }
 button:disabled { cursor: default; opacity: .42; }
-:focus-visible { outline: 3px solid #204882; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #444444; outline-offset: 3px; }
 main:focus { outline: 0; }
 svg { display: block; max-width: 100%; }
 svg[aria-hidden] { flex-shrink: 0; }
@@ -81,7 +81,7 @@ button > svg, .zurueck svg, .demo svg, .suche svg {
 
 /* Kopfzeile und Filter */
 .rahmen { width: min(79rem, 100% - 2 * var(--rand)); margin-inline: auto; }
-.seitenkopf { background: white; border-bottom: 2px solid #eb0000; }
+.seitenkopf { background: white; border-bottom: 2px solid #EB0000; }
 .kopf-inhalt, .einstieg, .grafikkopf, .chart-info, .tabellenkopf, .seitenwahl, .dialogkopf {
   display: flex;
   align-items: center;
@@ -102,7 +102,7 @@ button > svg, .zurueck svg, .demo svg, .suche svg {
   width: 2.35rem;
   height: 2.35rem;
   border-radius: .38rem;
-  background: #eb0000;
+  background: #EB0000;
   color: white;
   font-size: 1.05rem;
   letter-spacing: -.06em;
@@ -136,7 +136,7 @@ button > svg, .zurueck svg, .demo svg, .suche svg {
 select, input, .reset, .seitenwahl button, #suche-leeren {
   min-height: 2.8rem;
   background-color: white;
-  border: 1px solid #b9c0c7;
+  border: 1px solid #767676;
   padding: .55rem .85rem;
 }
 input, select {
@@ -149,14 +149,14 @@ select {
   appearance: none;
   padding-right: 2.1rem;
   text-overflow: ellipsis;
-  background-image: linear-gradient(45deg, transparent 50%, #414b55 50%), linear-gradient(135deg, #414b55 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, #444444 50%), linear-gradient(135deg, #444444 50%, transparent 50%);
   background-position: right 1.08rem center, right .77rem center;
   background-size: .32rem .32rem;
   background-repeat: no-repeat;
 }
-input:hover, select:hover { border-color: #6f7882; }
+input:hover, select:hover { border-color: #767676; }
 .reset, .seitenwahl button, #suche-leeren { justify-content: center; }
-.reset:hover, .seitenwahl button:enabled:hover, #suche-leeren:hover { background: #eef0f2; border-color: var(--grau); }
+.reset:hover, .seitenwahl button:enabled:hover, #suche-leeren:hover { background: #E5E5E5; border-color: var(--grau); }
 
 /* Die Kennzahlen bleiben beim Wechsel der Filter am selben Ort. */
 .karte {
@@ -193,12 +193,12 @@ input:hover, select:hover { border-color: #6f7882; }
   background: var(--farbe);
 }
 .ytd, .flotte { --farbe: var(--flotte); }
-.ytg { --farbe: #627589; }
+.ytg { --farbe: #686868; }
 .technik { --farbe: var(--technik); }
 .logistik { --farbe: var(--logistik); }
-.plan { --farbe: #137652; }
-.beobachten { --farbe: #e69b15; }
-.kritisch { --farbe: #cb192c; }
+.plan { --farbe: #00973B; }
+.beobachten { --farbe: #F27E00; }
+.kritisch { --farbe: #EB0000; }
 
 /* Plankosten nach Monat */
 .diagramme {
@@ -253,7 +253,7 @@ input:hover, select:hover { border-color: #6f7882; }
 #gitter div::after {
   content: "";
   width: calc(100% - var(--achse));
-  border-top: 1px solid #e3e6e9;
+  border-top: 1px solid #E5E5E5;
   margin-left: .45rem;
 }
 #monatswerte { inset: 0 0 0 var(--achse); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
@@ -267,7 +267,7 @@ input:hover, select:hover { border-color: #6f7882; }
   border-radius: .18rem;
   align-items: end;
 }
-#monatswerte button:hover, #monatswerte button:focus-visible { background: #2335410a; }
+#monatswerte button:hover, #monatswerte button:focus-visible { background: #0000000a; }
 #monatswerte button:hover rect, #monatswerte button:focus-visible rect { filter: brightness(.8); }
 #monatswerte button[aria-pressed="true"] { color: var(--dunkelrot); font-weight: 700; }
 #monatswerte svg { width: 100%; height: 100%; min-height: 0; fill: var(--farbe); stroke: none; }
@@ -301,10 +301,10 @@ input:hover, select:hover { border-color: #6f7882; }
 .ring span { color: var(--grau); font-size: .8125rem; }
 #bereichsliste { display: grid; min-width: 0; gap: .15rem; }
 #bereichsliste button, #statusliste button { text-align: left; border: 1px solid transparent; }
-#bereichsliste button:hover, #statusliste button:hover { background: #f4f5f6; }
+#bereichsliste button:hover, #statusliste button:hover { background: #F6F6F6; }
 #bereichsliste button[aria-pressed="true"], #statusliste button[aria-pressed="true"] {
   border-color: var(--technik);
-  background: #f4f5f6;
+  background: #F6F6F6;
 }
 #bereichsliste button {
   display: grid;
@@ -331,7 +331,7 @@ input:hover, select:hover { border-color: #6f7882; }
 #statusliste button > span { display: flex; gap: .45rem; align-items: center; font-size: .875rem; font-weight: 400; }
 #balken { display: grid; align-content: center; gap: .88rem; margin-top: 1rem; flex: 1; }
 #balken div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; font-size: .875rem; }
-#balken svg { grid-column: 1 / -1; width: 100%; height: .55rem; background: #eceff2; border-radius: .15rem; }
+#balken svg { grid-column: 1 / -1; width: 100%; height: .55rem; background: #E5E5E5; border-radius: .15rem; }
 
 /* Projektübersicht */
 .tabelle { scroll-margin-top: 1rem; }
@@ -346,15 +346,15 @@ input:hover, select:hover { border-color: #6f7882; }
 table { border-collapse: collapse; text-align: left; width: 100%; font-size: .875rem; }
 tbody th, td { padding: .9rem .55rem; border-bottom: 1px solid var(--linie); }
 thead th {
-  color: #404b56;
-  background: #f7f8f9;
+  color: #444444;
+  background: #F6F6F6;
   font-size: .8125rem;
   padding: .72rem .55rem;
   border-block: 1px solid var(--linie);
 }
 tr > :first-child { padding-left: var(--innen); }
 tr > :last-child { padding-right: var(--innen); }
-tbody tr:hover { background: #fafbfc; }
+tbody tr:hover { background: #F6F6F6; }
 tbody th { width: 24%; }
 td.bereich { width: 19%; }
 .projekt {
@@ -388,7 +388,7 @@ dialog {
   color: var(--text);
   background: white;
 }
-dialog::backdrop { background: rgb(18 25 33 / .5); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
 .dialogkopf { gap: .5rem; margin-bottom: .6rem; }
 #schliessen {
   width: 2.75rem;
@@ -527,7 +527,7 @@ dd { text-align: right; font-weight: 700; }
     color: var(--text);
   }
   #monatswerte button[aria-pressed="true"] {
-    background: #fff1f2;
+    background: #F6F6F6;
     box-shadow: inset .2rem 0 var(--rot);
   }
   #monatswerte button:focus-visible { outline-offset: 0; }
@@ -535,7 +535,7 @@ dd { text-align: right; font-weight: 700; }
   #monatswerte .monatszahl { display: block; justify-self: end; }
   #monatswerte svg {
     height: .72rem;
-    background: #e8ecf0;
+    background: #E5E5E5;
     border-radius: .15rem;
     overflow: hidden;
   }

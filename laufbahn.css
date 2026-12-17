@@ -1,12 +1,12 @@
 /* Linienplan für Ausbildung und Beruf. Alle Regeln gelten nur in der Laufbahn. */
 .laufbahn {
-  --ausbildung: #303236;
-  --beruf: var(--portfolio-rot, #eb0000);
-  --beruf-text: var(--portfolio-dunkelrot, #a20013);
-  --text: var(--portfolio-text, #212121);
-  --nebenfarbe: #50545a;
-  --rahmen: var(--portfolio-linie, #dcdcdc);
-  --karte: var(--portfolio-hellgrau, #f6f6f6);
+  --ausbildung: #444444;
+  --beruf: var(--portfolio-rot, #EB0000);
+  --beruf-text: var(--portfolio-dunkelrot, #A20013);
+  --text: var(--portfolio-text, #222222);
+  --nebenfarbe: #5A5A5A;
+  --rahmen: var(--portfolio-linie, #DCDCDC);
+  --karte: var(--portfolio-hellgrau, #F6F6F6);
   --weiss: var(--portfolio-weiss, #fff);
   max-width: 64rem;
   margin-block: clamp(2.25rem, 5vw, 3.5rem);
@@ -33,7 +33,7 @@
 .laufbahn .laufbahn-intro {
   max-width: 69ch;
   margin-bottom: 1.5rem;
-  color: var(--portfolio-zweittext, #444);
+  color: var(--portfolio-zweittext, #444444);
   line-height: 1.6;
 }
 
@@ -52,7 +52,7 @@
   border: 1px solid var(--rahmen);
   border-radius: .85rem;
   background: var(--weiss);
-  box-shadow: 0 5px 18px rgb(26 30 35 / 5%);
+  box-shadow: 0 5px 18px rgb(0 0 0 / 5%);
 }
 
 /* Die beiden Farbfelder entsprechen den Linien darunter. */
@@ -158,7 +158,7 @@
   padding: 1rem clamp(.95rem, 1.8vw, 1.35rem);
   border-radius: .62rem;
   background: var(--karte);
-  box-shadow: inset 0 0 0 1px #e6e6e6, 0 2px 4px rgb(0 0 0 / 3%);
+  box-shadow: inset 0 0 0 1px #E5E5E5, 0 2px 4px rgb(0 0 0 / 3%);
   overflow-wrap: anywhere;
   hyphens: auto;
 }
@@ -228,7 +228,7 @@
   box-shadow:
     inset var(--kante) 0 var(--linienfarbe),
     inset 0 0 0 1px var(--rahmen),
-    0 4px 13px rgb(27 29 32 / 8%);
+    0 4px 13px rgb(0 0 0 / 8%);
 }
 
 .laufbahn .current-stops .route-stop::before {

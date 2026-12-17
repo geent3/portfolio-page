@@ -19,10 +19,10 @@
 }
 
 :root {
-  --portfolio-rot: #eb0000;
-  --portfolio-text: #20242a;
-  --portfolio-zweittext: #444c56;
-  --portfolio-linie: #dce0e4;
+  --portfolio-rot: #EB0000;
+  --portfolio-text: #222222;
+  --portfolio-zweittext: #444444;
+  --portfolio-linie: #E5E5E5;
   --rand: clamp(1rem, 4vw, 3.5rem);
 }
 
@@ -31,14 +31,14 @@
 body {
   margin: 0;
   color: var(--portfolio-text);
-  background: var(--grund, #f3f4f6);
+  background: var(--grund, #F6F6F6);
   font: 400 1rem/1.5 Inter, system-ui, sans-serif;
 }
 .rahmen { width: min(64rem, 100% - 2 * var(--rand)); margin-inline: auto; }
 main.rahmen { padding-block: clamp(1rem, 3.2vw, 2.6rem); }
 main:focus { outline: 0; }
 a { color: inherit; text-underline-offset: .21em; }
-:focus-visible { outline: 3px solid var(--fokus, #8e0010); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--fokus, #A20013); outline-offset: 3px; }
 .sprung:not(:focus) {
   position: absolute;
   width: 1px;
@@ -71,7 +71,7 @@ a { color: inherit; text-underline-offset: .21em; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.zurueck:hover { color: var(--akzent, #ae0013); text-decoration: underline; }
+.zurueck:hover { color: var(--akzent, #A20013); text-decoration: underline; }
 @media (max-width: 26rem) {
   .marke .kopf-name { display: none; }
   .kopf-inhalt { padding-block: .45rem; }
@@ -79,7 +79,7 @@ a { color: inherit; text-underline-offset: .21em; }
 
 .risikoprojekt {
   --rot: var(--signal, var(--portfolio-rot));
-  --textrot: var(--akzent, #c60010);
+  --textrot: var(--akzent, #C60018);
   --ton: var(--portfolio-zweittext);
   --schrift: "DM Sans", Inter, system-ui, sans-serif;
   --innen: clamp(1.1rem, 3vw, 2.1rem);
@@ -87,7 +87,7 @@ a { color: inherit; text-underline-offset: .21em; }
   grid-template-columns: minmax(0, 1fr);
   background: var(--flaeche, #fff);
   border-radius: .9rem;
-  box-shadow: 0 4px 16px rgb(10 18 28 / 4%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 4%);
   border: 1px solid var(--portfolio-linie);
   overflow-wrap: anywhere;
   hyphens: auto;
@@ -173,7 +173,7 @@ a { color: inherit; text-underline-offset: .21em; }
   background: var(--rot);
 }
 .risikoprojekt :is(button,section,h2):focus-visible {
-  outline:3px solid var(--fokus, #8e0010);
+  outline:3px solid var(--fokus, #A20013);
   outline-offset: .16rem;
 }
 .risiko-inhalt section { padding-top: 1.42rem; }
@@ -210,12 +210,12 @@ a { color: inherit; text-underline-offset: .21em; }
   padding: 1.15rem 1.4rem;
   border-left: .26rem solid var(--rot);
   border-radius:0 .5rem .5rem 0;
-  background: var(--erhoeht, #f5f6f7);
+  background: var(--erhoeht, #F6F6F6);
 }
 .risiko-fazit h2 { font-size:1.18rem; }
 .risiko-fazit p { color: var(--portfolio-text); }
 @media (hover:hover) {
-  .risiko-schalter button:hover { color:var(--textrot); background:var(--erhoeht,#f6f7f8); }
+  .risiko-schalter button:hover { color:var(--textrot); background:var(--erhoeht,#F6F6F6); }
   .risiko-ansicht:hover { text-decoration: underline; text-underline-offset: .2em; }
 }
 @media (max-width: 60rem) {
@@ -251,7 +251,7 @@ a { color: inherit; text-underline-offset: .21em; }
     border-radius:.48rem; font-size:clamp(.875rem,3.65vw,1rem);
     line-height:1.25; overflow-wrap:anywhere;
   }
-  .risiko-schalter button[aria-selected="true"] { border-color:var(--rot); background: var(--auswahl,#fff5f5); }
+  .risiko-schalter button[aria-selected="true"] { border-color:var(--rot); background: var(--auswahl,#F6F6F6); }
   .risiko-schalter [aria-selected="true"]::after { display:none; }
   .risiko-fazit { padding: 1rem; }
 }

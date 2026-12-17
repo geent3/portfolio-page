@@ -14,14 +14,14 @@ button.farbschalter {
   margin: 0;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid #ced1d5;
-  background: #f5f6f7;
-  color: #212429;
+  border: 1px solid #CDCDCD;
+  background: #F6F6F6;
+  color: #222222;
   cursor: pointer;
 }
 .farbschalter[hidden], .farbschalter .sonne { display: none; }
 .farbschalter svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
-button.farbschalter:hover:enabled { background: #e6e8eb; border-color: #868c93; }
+button.farbschalter:hover:enabled { background: #E5E5E5; border-color: #8D8D8D; }
 button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @media (max-width: 46rem) {
@@ -58,23 +58,23 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 /* Gemeinsame Palette. Die weisse Beschriftung der roten Tasten bleibt erhalten. */
 :root[data-modus="dunkel"] {
   color-scheme: dark;
-  --grund: #14161a;
-  --flaeche: #202329;
-  --erhoeht: #2a2e35;
-  --eingabe: #181b20;
-  --auswahl: #48252e;
-  --text: #f5f6f8;
-  --grau: #c1c7d0;
-  --linie: #3e444e;
-  --kontur: #77808f;
-  --akzent: #ff8187;
-  --signal: #ff555e;
-  --fokus: #ff9da2;
+  --grund: #141414;
+  --flaeche: #222222;
+  --erhoeht: #292929;
+  --eingabe: #1A1A1A;
+  --auswahl: #292929;
+  --text: #F6F6F6;
+  --grau: #DCDCDC;
+  --linie: #444444;
+  --kontur: #8D8D8D;
+  --akzent: #F6F6F6;
+  --signal: #EB0000;
+  --fokus: #FFFFFF;
   --hintergrund: var(--grund);
   --portfolio-text: var(--text);
   --portfolio-zweittext: var(--grau);
   --portfolio-linie: var(--linie);
-  --portfolio-hellgrau: #191c21;
+  --portfolio-hellgrau: #1A1A1A;
   background-color: var(--grund);
 }
 
@@ -83,14 +83,14 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 [data-modus="dunkel"] button.farbschalter {
   background: var(--erhoeht);
   color: var(--text);
-  border-color: #545d69;
+  border-color: #5A5A5A;
 }
-[data-modus="dunkel"] button.farbschalter:hover:enabled { background: #363c45; border-color: var(--grau); }
+[data-modus="dunkel"] button.farbschalter:hover:enabled { background: #333333; border-color: var(--grau); }
 [data-modus="dunkel"] :focus-visible { outline-color: var(--fokus); }
 
 /* Hauptseite und Projektkarten */
 [data-modus="dunkel"] #seitenanfang { background: var(--grund); }
-[data-modus="dunkel"] :is(.seitenkopf, .kopf) { background: #191c21; }
+[data-modus="dunkel"] :is(.seitenkopf, .kopf) { background: #1A1A1A; }
 [data-modus="dunkel"] .portfolio-navigation a[aria-current]:not(.kontakt-link) { color: var(--akzent); }
 [data-modus="dunkel"] .portfolio-navigation .kontakt-link:not([aria-current]) { border-color: var(--kontur); }
 [data-modus="dunkel"] :is(.start-rolle, .projektart, .kompetenz-spalten h3, .kontakt-ziel) { color: var(--akzent); }
@@ -99,32 +99,33 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 [data-modus="dunkel"] .start-link:not(.start-link-rot):hover { background: var(--erhoeht); border-color: var(--text); }
 [data-modus="dunkel"] :is(.projektkarte, .profil-rollen) { background: var(--flaeche); }
 [data-modus="dunkel"] .projektkarte-breit { border-inline-start-color: var(--signal); }
-[data-modus="dunkel"] .projektkarte:hover { border-color: #68707e; box-shadow: 0 .4rem 1.1rem #0003; }
+[data-modus="dunkel"] .projektkarte:hover { border-color: #8D8D8D; box-shadow: 0 .4rem 1.1rem #0003; }
 [data-modus="dunkel"] .projektkarte-breit:hover { border-inline-start-color: var(--signal); }
 [data-modus="dunkel"] .projektkarte:focus-within { box-shadow: 0 0 0 2px var(--akzent); }
 [data-modus="dunkel"] .profil-einstieg { background: var(--erhoeht); }
-[data-modus="dunkel"] .profil-symbol { stroke: var(--akzent); }
+[data-modus="dunkel"] .profil-symbol { stroke: var(--signal); }
 [data-modus="dunkel"] .kompetenz-spalten li::marker { color: var(--signal); }
 
 /* Silber und Rot trennen Ausbildung und Beruf auch auf dunklem Grund. */
 [data-modus="dunkel"] .laufbahn {
-  --ausbildung: #ccd4df;
+  --ausbildung: #DCDCDC;
   --beruf: var(--signal);
   --beruf-text: var(--akzent);
   --nebenfarbe: var(--grau);
   --karte: var(--erhoeht);
   --weiss: var(--flaeche);
 }
-[data-modus="dunkel"] .laufbahn .route-legend span { color: #101318; }
+[data-modus="dunkel"] .laufbahn .route-legend .legend-school { color: #111111; }
+[data-modus="dunkel"] .laufbahn .route-legend .legend-career { color: white; }
 [data-modus="dunkel"] .laufbahn .route-stop { box-shadow: inset 0 0 0 1px var(--linie); }
 [data-modus="dunkel"] .laufbahn .current-stops .route-stop {
-  background: #30353e;
-  box-shadow: inset var(--kante) 0 var(--linienfarbe), inset 0 0 0 1px #59606a;
+  background: #292929;
+  box-shadow: inset var(--kante) 0 var(--linienfarbe), inset 0 0 0 1px #686868;
 }
 [data-modus="dunkel"] #kontakt::before { border-color: var(--signal); background: var(--grund); }
-[data-modus="dunkel"] #kontakt .kontakt-github { color: #16181c; background: #f2f4f7; }
-[data-modus="dunkel"] #kontakt .kontakt-github:hover { background: #d9dee5; }
-[data-modus="dunkel"] .seitenfuss { background: #101216; }
+[data-modus="dunkel"] #kontakt .kontakt-github { color: #1A1A1A; background: #F6F6F6; }
+[data-modus="dunkel"] #kontakt .kontakt-github:hover { background: #DCDCDC; }
+[data-modus="dunkel"] .seitenfuss { background: #111111; }
 [data-modus="dunkel"] .seitenfuss-panorama { background: var(--grund); }
 
 /* Fahrplan, Filter, Abfahrtstafel und Balkendiagramm */
@@ -139,16 +140,16 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
   border-color: var(--kontur);
 }
 [data-modus="dunkel"] .radar :is(button:enabled, select):hover { background-color: var(--erhoeht); border-color: var(--text); }
-[data-modus="dunkel"] .radar button:disabled { color: #a4abb5; border-color: var(--linie); background: var(--erhoeht); }
+[data-modus="dunkel"] .radar button:disabled { color: #A8A8A8; border-color: var(--linie); background: var(--erhoeht); }
 [data-modus="dunkel"] .radar .moduswahl input:checked + span { color: var(--grund); background: var(--text); }
-[data-modus="dunkel"] .bahnhofskopf { background: #12151a; }
-[data-modus="dunkel"] .linie { background: #30353d; border-color: #5f6876; }
-[data-modus="dunkel"] .linie[data-gruppe="fern"] { color: #ffb1b5; background: var(--auswahl); border-color: #9e525d; }
+[data-modus="dunkel"] .bahnhofskopf { background: #141414; }
+[data-modus="dunkel"] .linie { background: #333333; border-color: #686868; }
+[data-modus="dunkel"] .linie[data-gruppe="fern"] { color: #F6F6F6; background: var(--auswahl); border-color: #BDBDBD; }
 [data-modus="dunkel"] .fuss { background: var(--flaeche); }
-[data-modus="dunkel"] .balken-grund { fill: #393f48; }
-[data-modus="dunkel"] .balken { fill: #e0e6ef; }
-[data-modus="dunkel"] li[data-gruppe="fern"] .balken { fill: #ff6971; }
-[data-modus="dunkel"] li[data-gruppe="weitere"] .balken { fill: #a1adbc; }
+[data-modus="dunkel"] .balken-grund { fill: #444444; }
+[data-modus="dunkel"] .balken { fill: #E5E5E5; }
+[data-modus="dunkel"] li[data-gruppe="fern"] .balken { fill: #EB0000; }
+[data-modus="dunkel"] li[data-gruppe="weitere"] .balken { fill: #A8A8A8; }
 
 /* HF-Rechner, Bewertung, Rangfolge und Dialog für die Gewichtung */
 [data-modus="dunkel"] .rechner {
@@ -162,26 +163,26 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 [data-modus="dunkel"] .rechner a:hover { color: var(--text); }
 [data-modus="dunkel"] .rechner .knopf:not(.primaer) { color: var(--text); background: var(--erhoeht); border-color: var(--kontur); }
 [data-modus="dunkel"] .rechner .knopf:hover:enabled,
-[data-modus="dunkel"] .rechner .schliessen:hover { background: #353b45; border-color: var(--grau); }
-[data-modus="dunkel"] .rechner .primaer:hover:enabled { background: #b30011; border-color: var(--signal); }
-[data-modus="dunkel"] .rechner .knopf:disabled { color: var(--grau); background: #333841; border-color: var(--linie); }
+[data-modus="dunkel"] .rechner .schliessen:hover { background: #333333; border-color: var(--grau); }
+[data-modus="dunkel"] .rechner .primaer:hover:enabled { background: #A20013; border-color: var(--signal); }
+[data-modus="dunkel"] .rechner .knopf:disabled { color: var(--grau); background: #333333; border-color: var(--linie); }
 [data-modus="dunkel"] .rechner .projektwahl input:checked + span { background: var(--auswahl); border-color: var(--signal); }
 [data-modus="dunkel"] .rechner .punktwahl input:not(:checked) + span,
 [data-modus="dunkel"] .rechner .gewichtszeile input { background: var(--eingabe); border-color: var(--kontur); }
 [data-modus="dunkel"] .rechner .punktwahl label:hover input:not(:checked) + span { border-color: var(--akzent); }
 [data-modus="dunkel"] .rechner .gewichtszeile input[aria-invalid="true"],
 [data-modus="dunkel"] .rechner .summe[data-gueltig="false"] { background: var(--auswahl); border-color: var(--akzent); }
-[data-modus="dunkel"] .rechner .rangkarte { background: #111317; border-color: var(--linie); }
-[data-modus="dunkel"] .rechner .rangzeile[data-rang="1"] meter { --balken: #ff777e; }
+[data-modus="dunkel"] .rechner .rangkarte { background: #111111; border-color: var(--linie); }
+[data-modus="dunkel"] .rechner .rangzeile[data-rang="1"] meter { --balken: #EB0000; }
 [data-modus="dunkel"] .rechner .hintergrund { border-color: var(--linie); }
-[data-modus="dunkel"] dialog::backdrop { background: #06080bb8; }
+[data-modus="dunkel"] dialog::backdrop { background: #000000B8; }
 
 /* Portfoliomanagement mit gemeinsamen Farbcodes für Legenden und Diagramme */
 [data-modus="dunkel"] .portfolio-dashboard {
   --dunkelrot: var(--akzent);
-  --flotte: #ff616b;
-  --technik: #e2e6ef;
-  --logistik: #8ea8c6;
+  --flotte: #EB0000;
+  --technik: #F6F6F6;
+  --logistik: #0079C7;
 }
 [data-modus="dunkel"] .portfolio-dashboard :is(.karte, dialog, .sprung:focus) { background-color: var(--flaeche); }
 [data-modus="dunkel"] .portfolio-dashboard h1 span { color: var(--signal); }
@@ -196,21 +197,21 @@ button.farbschalter:focus-visible { outline: 3px solid currentColor; outline-off
 [data-modus="dunkel"] .portfolio-dashboard :is(select, input):hover { border-color: var(--text); }
 [data-modus="dunkel"] .portfolio-dashboard :is(.reset, .seitenwahl button:enabled, #suche-leeren):hover { background-color: var(--erhoeht); }
 [data-modus="dunkel"] .portfolio-dashboard button:disabled { opacity: .65; }
-[data-modus="dunkel"] .ytg { --farbe: #9caec5; }
-[data-modus="dunkel"] .plan { --farbe: #52d2a3; }
-[data-modus="dunkel"] .beobachten { --farbe: #ffbf52; }
-[data-modus="dunkel"] .kritisch { --farbe: #ff646e; }
+[data-modus="dunkel"] .ytg { --farbe: #BDBDBD; }
+[data-modus="dunkel"] .plan { --farbe: #00973B; }
+[data-modus="dunkel"] .beobachten { --farbe: #F27E00; }
+[data-modus="dunkel"] .kritisch { --farbe: #EB0000; }
 [data-modus="dunkel"] .umschalter button[aria-pressed="true"] { color: var(--grund); }
 [data-modus="dunkel"] #gitter div::after { border-color: var(--linie); }
 [data-modus="dunkel"] #monatswerte button:is(:hover, :focus-visible) { background: var(--erhoeht); }
 [data-modus="dunkel"] #monatswerte button:is(:hover, :focus-visible) rect { filter: brightness(1.1); }
-[data-modus="dunkel"] :is(#bereichsliste, #statusliste) button:is(:hover, [aria-pressed="true"]) { background: #30363e; }
-[data-modus="dunkel"] #balken svg { background-color: #383e46; }
+[data-modus="dunkel"] :is(#bereichsliste, #statusliste) button:is(:hover, [aria-pressed="true"]) { background: #333333; }
+[data-modus="dunkel"] #balken svg { background-color: #444444; }
 [data-modus="dunkel"] .portfolio-dashboard thead th { background: var(--erhoeht); color: var(--text); }
-[data-modus="dunkel"] .portfolio-dashboard tbody tr:hover { background: #292e36; }
+[data-modus="dunkel"] .portfolio-dashboard tbody tr:hover { background: #292929; }
 @media (max-width: 43rem) {
   [data-modus="dunkel"] #monatswerte button[aria-pressed="true"] { background: var(--auswahl); box-shadow: inset .2rem 0 var(--signal); }
-  [data-modus="dunkel"] #monatswerte svg { background: #383e46; }
+  [data-modus="dunkel"] #monatswerte svg { background: #444444; }
 }
 
 /* Nur Farben wechseln. Position und Grösse aller Bedienelemente bleiben gleich. */

@@ -38,7 +38,7 @@
   flex-direction: column;
   justify-content: center;
   padding: var(--profil-innen);
-  background: #292b2e;
+  background: #444444;
   color: var(--portfolio-weiss);
   border-radius: .8rem 0 0 .8rem;
 }
@@ -51,7 +51,7 @@
 }
 .profil-einstieg p {
   margin-top: 1.2rem;
-  color: #f2f3f4;
+  color: #F6F6F6;
   font-size: clamp(1rem, 1.35vw, 1.12rem);
   text-wrap: pretty;
 }
@@ -67,7 +67,7 @@
 .profil-symbol {
   width: 2rem;
   height: auto;
-  stroke: var(--portfolio-dunkelrot);
+  stroke: var(--portfolio-link);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -84,7 +84,7 @@
 }
 .kompetenz-spalten h3 {
   padding-bottom: .65rem;
-  color: var(--portfolio-dunkelrot);
+  color: var(--portfolio-link);
   background: linear-gradient(to right, var(--portfolio-rot) 2.75rem, var(--portfolio-linie) 2.75rem)
               left bottom / 100% 2px no-repeat;
   hyphens: manual;
