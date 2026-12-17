@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="432" height="332" viewBox="0 0 432 332">
+    <defs>
+      <linearGradient id="grund" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#303741"/><stop offset="1" stop-color="#20252d"/></linearGradient>
+      <linearGradient id="falz"><stop stop-color="#141921" stop-opacity=".17"/><stop offset=".24" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#374554" stop-opacity=".13"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="bericht-deckel"><rect width="206" height="273" rx="2"/></clipPath>
+      <clipPath id="ausschnitt"><rect width="432" height="332" rx="10"/></clipPath>
+      <filter id="schatten" x="-40%" y="-40%" width="180%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="kante" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/></filter>
+    </defs>
+    <g clip-path="url(#ausschnitt)">
+      <rect width="432" height="332" fill="url(#grund)"/>
+      <g stroke="#424a55" fill="none" stroke-width="1.1">
+        <path d="M-2 84H27L93 18V-6M-2 91H30L101 20V-6M-3 285H45L114 354M-5 278H48L124 354M-3 271H51L134 354M285-12L443 146M276-12L443 155M267-12L443 164M303 340L453 190M310 340L460 190"/>
+      </g>
+      <g stroke="#6d7681" fill="#242932" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M-4 209H40L166 83H301L359 141H435M312 337L401 248H450" fill="none"/>
+        <circle cx="34" cy="209" r="4.5"/><circle cx="390" cy="141" r="4.5"/><circle cx="379" cy="270" r="4.5"/>
+      </g>
+      <g transform="translate(79 49) rotate(-9 96 129)">
+        <rect x="-3" y="7" width="195" height="259" fill="#101621" opacity=".68" filter="url(#schatten)"/>
+        <rect x="0" y="2" width="192" height="258" fill="#b9c0c5" rx="1"/>
+        <rect x="0" y="0" width="192" height="258" rx="2" fill="#ffffff"/><rect x="0" y="0" width="192" height="5" rx="0" fill="#424951"/><rect x="14" y="18" width="10" height="10" rx="1.5" fill="#ec0010"/><rect x="29" y="19" width="50" height="3" rx="1" fill="#828991"/><rect x="29" y="25" width="36" height="2" rx="0.7" fill="#c1c6ca"/><rect x="14" y="46" width="84" height="5" rx="1" fill="#41464b"/><rect x="14" y="61" width="126" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="67" width="148" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="73" width="118" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="91" width="13" height="13" rx="2" fill="#fbe5e6"/><path d="m17 97 2.6 2.8 4.8-5.3" stroke="#d80012" stroke-width="1.45" fill="none" stroke-linecap="round"/><rect x="33" y="92" width="50" height="3" rx="1" fill="#687078"/><rect x="33" y="99" width="83" height="2.4" rx="1" fill="#b9bfc5"/><rect x="14" y="111" width="159" height="1" rx="0" fill="#e5e7e9"/><rect x="14" y="119" width="13" height="13" rx="2" fill="#fbe5e6"/><path d="m17 125 2.6 2.8 4.8-5.3" stroke="#d80012" stroke-width="1.45" fill="none" stroke-linecap="round"/><rect x="33" y="120" width="50" height="3" rx="1" fill="#687078"/><rect x="33" y="127" width="83" height="2.4" rx="1" fill="#b9bfc5"/><rect x="14" y="139" width="159" height="1" rx="0" fill="#e5e7e9"/><rect x="14" y="147" width="13" height="13" rx="2" fill="#fbe5e6"/><path d="m17 153 2.6 2.8 4.8-5.3" stroke="#d80012" stroke-width="1.45" fill="none" stroke-linecap="round"/><rect x="33" y="148" width="50" height="3" rx="1" fill="#687078"/><rect x="33" y="155" width="83" height="2.4" rx="1" fill="#b9bfc5"/><rect x="14" y="167" width="159" height="1" rx="0" fill="#e5e7e9"/><rect x="14" y="184" width="99" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="190" width="130" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="196" width="139" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="202" width="100" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="208" width="70" height="2.2" rx="1" fill="#c7cbd0"/><rect x="14" y="239" width="164" height="1" rx="0" fill="#bfc5ca"/><rect x="14" y="245" width="55" height="2" rx="0" fill="#c2c6c9"/>
+      </g>
+      <g transform="translate(147 29) rotate(7 103 136.5)">
+        <rect x="-6" y="10" width="210" height="274" fill="#0a101b" opacity=".68" filter="url(#schatten)"/>
+        <rect x="-2" y="4" width="207" height="273" fill="#101725" opacity=".32" filter="url(#kante)"/>
+        <rect x="-1.8" y="3" width="207" height="274" fill="#98a1a9" rx="2.5"/>
+        <rect x="-1.2" y="2.5" width="207" height="273" fill="#f9f9f9" rx="1.5"/>
+        <rect x="0" y="2" width="206" height="272" fill="#7f8084" rx="2"/>
+        <g clip-path="url(#bericht-deckel)">
+    <rect width="206" height="273" fill="#fff"/>
+    <rect width="206" height="6" fill="#e8000f"/>
+    <rect x="17" y="23" width="29" height="29" fill="#e7000b" rx="4"/>
+    <g fill="none" stroke="#fff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" transform="translate(20.5 26.5) scale(.915)">
+      <path d="M12 2c2.6 2 5.9 3 8 3v6c0 5.1-3.3 8.7-8 11-4.7-2.3-8-5.9-8-11V5c2.4 0 5.7-1.2 8-3Z"/>
+      <path d="m8.5 11.5 2.5 2.4 4.8-5"/>
+    </g>
+    <text x="144" y="39" font-family="DM Sans,Arial,sans-serif" font-size="8.4" font-weight="700" fill="#545b66" letter-spacing="1.2">MUSTER</text>
+    <text x="16" y="95" font-family="DM Sans,Arial,sans-serif" font-size="23.2" font-weight="700" fill="#1a1b20" letter-spacing="-0.94">Quartalsbericht</text>
+    <text x="17" y="114" font-family="DM Sans,Arial,sans-serif" font-size="11.8" font-weight="700" fill="#555b63" letter-spacing="-0.13">Risikomanagement</text>
+    <g transform="translate(-155.4 136) scale(.323 0.447)"><defs>
+    <path id="bericht-tanne" d="M-1.8 0v-7h-14l10-16h-7l9-16h-5L0-62l9 23H4l9 16H6L16-7H1.8V0Z"/>
+    <g id="bericht-wald">
+      <use xlink:href="#bericht-tanne" transform="translate(0 1) scale(.6)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(14 -2) scale(.83)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(29 1) scale(.55)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(43 0) scale(.68)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(62 1) scale(1.13)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(78 2) scale(.61)"/>
+      <use xlink:href="#bericht-tanne" transform="translate(89 0) scale(.77)"/>
+    </g>
+    <g id="bericht-haus">
+      <path class="fassade" fill="#fafbfc" d="M0 0v-14l10-10 10 10V0Z"/>
+      <path class="seite" fill="#a3abb1" d="M20 0v-14h24V0Z"/>
+      <path fill="#515960" d="M-3-12l13-13h24l13 13H19l-9-9-9 9Z"/>
+      <path class="licht" fill="#515960" d="M4-10h3v4H4zm9 0h3v4h-3zm11 0h4v4h-4zm9 0h4v4h-4z"/>
+    </g>
+    <g id="bericht-bogen">
+      <path class="stein" fill="#51565c" d="M0 0h128v90h-7l-4-32a53 50 0 0 0-106 0L7 90H0Z"/>
+      <path class="innen" fill="#35393e" d="M11 58a53 50 0 0 1 106 0l4 32h-12l-2-31c-1-26-20-47-44-47-23 0-41 14-52 46Z"/>
+    </g>
+    <rect id="bericht-fenster" y="7" width="13" height="8" rx="1.5" fill="#414850"/>
+    <g id="bericht-fensterreihe">
+      <use xlink:href="#bericht-fenster"/>
+      <use xlink:href="#bericht-fenster" x="16"/>
+      <use xlink:href="#bericht-fenster" x="32"/>
+      <use xlink:href="#bericht-fenster" x="48"/>
+      <use xlink:href="#bericht-fenster" x="64"/>
+      <use xlink:href="#bericht-fenster" x="80"/>
+    </g>
+    <g id="bericht-tuer">
+      <rect y="4" width="13" height="25" fill="#eb0000" rx="1.4"/>
+      <rect x="2.7" y="7" width="7.6" height="11" fill="#24282e" rx="1"/>
+      <path stroke="#af0015" d="M6.5 4v25"/>
+      <path stroke="#fff" stroke-width=".8" d="M2 27h9"/>
+    </g>
+    <g id="bericht-wagen">
+      <rect x="1" y="1" width="124" height="28" rx="2.5" fill="#fff"/>
+      <path fill="#6d767e" d="M2 1h122l-4-3H6Z"/>
+      <path fill="#eb0000" d="M2 1h122v2H2zm-1 24h124v4H1Z"/>
+      <path fill="#22272d" d="M1 5h124v12H1Z"/>
+      <path fill="#e3e6e8" d="M1 22h124v3H1Z"/>
+      <use xlink:href="#bericht-fensterreihe" x="5"/>
+      <use xlink:href="#bericht-tuer" x="105"/>
+    </g>
+    <g id="bericht-triebkopf">
+      <path fill="#fff" d="M1 1h108q11 0 21 8l19 14-9 6H1Z"/>
+      <path fill="#6d767e" d="M2 1h107l-7-3H6Z"/>
+      <path fill="#eb0000" d="M1 1h107q15 0 28 12l14 9q4 4-5 7H1v-4h80q13 0 18-8l5-8q2-6-7-6H1Z"/>
+      <path fill="#22272d" d="M1 5h93l-5 12H1Zm112-1q10-2 24 9l6 4h-10l-16-8Z"/>
+      <path fill="#343a40" d="M128 17h-13l-4-10 8 5Z"/>
+      <path fill="#e3e6e8" d="M1 22h90l-10 3H1Z"/>
+      <path fill="#b90013" d="M104 29q8-6 21-6h25q3 4-6 6Z"/>
+      <path fill="#fff" d="M135 21h8l4 2h-8Z"/>
+      <use xlink:href="#bericht-fenster" x="6"/>
+      <use xlink:href="#bericht-fenster" x="22"/>
+      <use xlink:href="#bericht-fenster" x="38"/>
+      <use xlink:href="#bericht-fenster" x="54"/>
+      <use xlink:href="#bericht-tuer" x="73"/>
+    </g>
+  </defs>
+
+  <!-- Berge, Schneefelder und See -->
+  <path id="bericht-himmel" fill="#fff" d="M0 0h1600v240H0Z"/>
+  <g id="bericht-berge">
+    <path class="fern" fill="#e9edf0" d="M0 52l32 16 38-10 77 33 92-31 95 15 33-21 25 9 16-8 73 34 50-47 17 12 12-3 35 31 31-9 25 18 33-12 17 8 30-28 16 5 17-8 44 34 27-12 33 17 75-41 14 11 38-28 23 5 40 44 33-19 46 22 45-35 26 8 54 20 46-48 34 2 45 47 74-19 81 24 53-27 40 4 27-19V240H0Z"/>
+    <path class="gipfel" fill="#d4dade" d="M0 81 52 60 79 74 127 44 161 62 201 34 221 30 246 7 269 16 284 42 300 48 327 80 359 76 410 112 464 99 522 122 565 91 595 99 622 85 663 101 710 93 783 124 838 89 881 117 961 75 991 83 1035 55 1086 87 1112 81 1147 101 1190 45 1212 48 1241 77 1286 31 1307 26 1327 9 1352 18 1379 52 1407 64 1423 53 1463 80 1500 59 1521 63 1557 32 1600 49V240H0Z"/>
+    <path class="schatten" fill="#b8c1c8" d="M246 7 269 16 284 42 300 48 327 80 359 76 410 112 322 108 269 74 281 92 253 80 231 110 257 53 243 65 253 33ZM127 44l36 23 34-22-23 37-79 16ZM565 91l29 8 28-14 41 16-8 16-48-14-25 16ZM1035 55l51 32 26-6 35 20-22 19-43-10-7 7-22-18 1 12-31-31ZM1190 45l22 3 35 35-57 5ZM1327 9l25 9 27 34 28 12 16-11 40 27-54 35-53-37 7 19-49-46-15 24-21-2ZM1557 32l43 17v42l-24-13-24-23Z"/>
+    <path class="schnee" fill="#fff" d="M246 7 269 16 284 42 270 35 287 64 262 40 253 21 252 40 242 28 210 67 219 46 184 64 202 51 195 52 221 30ZM127 44l22 12-18-2 7 12-15-9-19 11ZM530 42l17 12 13-3 22 22-23-10 8 11-32-21-18 19 1-10-22 15ZM622 85l24 10-18-2-7 9v-9l-19 6ZM1035 55l28 18-25-6-4 14-4-14-18 8ZM1190 45l22 3 18 17-25-10-7 9-6-12-13 23-11 2ZM1327 9l25 9 27 34-33-23 12 31-31-35 2 19-12-11-24 21 7-16-33 18 19-25 21-5ZM1557 32l35 15-24-2-5 7-9-11-27 16Z"/>
+    <path class="grat" fill="#a3aeb6" d="M0 105 111 75 185 95 221 78 281 112 350 94 405 111 457 87 556 122 609 111 707 144 763 135 796 149 889 118 927 123 1007 109 1058 130 1143 95 1195 119 1273 71 1325 98 1403 74 1450 98 1503 80 1600 106V240H0Z"/>
+    <path class="grat-nah" fill="#87939d" d="M0 123 101 93 175 121 266 102 389 131 412 121 495 137 544 131 809 188 982 143 1080 126 1203 130 1334 92 1411 110 1483 94 1550 86 1600 101V240H0Z"/>
+    <path class="see" fill="#d0d9dd" d="M0 191h1600v49H0Z"/>
+    <path class="spiegelung" fill="#f5f7f8" d="M541 197h213v2H541zm182 13h102v2H723zm105-8h290v3H828zm-185 24h183v2H643zm183-9h114v2H826zm-61 17h258v2H765z"/>
+    <path class="tal" fill="#626f79" d="M0 144 88 92 214 126 292 120 355 136 478 138 709 203 656 204 713 213H0ZM1600 156 1493 111 1384 123 1340 112 1245 144 1164 140 938 199 1009 199 967 208 1600 205Z"/>
+
+  </g>
+  <!-- Ein Dorf und Tannen auf beiden Talseiten -->
+  <g class="tal" fill="#626f79">
+    <use xlink:href="#bericht-wald" transform="translate(40 114) scale(.68)"/>
+    <use xlink:href="#bericht-wald" transform="translate(302 141) scale(.54)"/>
+    <use xlink:href="#bericht-wald" transform="translate(380 147) scale(.38)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1209 149) scale(-.45 .45)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1350 128) scale(.47)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1515 122) scale(-.72 .72)"/>
+  </g>
+  <use xlink:href="#bericht-haus" transform="translate(183 133) scale(.78)"/>
+  <use xlink:href="#bericht-haus" transform="translate(216 132) scale(.93)"/>
+  <use xlink:href="#bericht-haus" transform="translate(256 126) scale(.68)"/>
+  <use xlink:href="#bericht-haus" transform="translate(294 134) scale(-.79 .79)"/>
+  <g transform="translate(1240 150)">
+    <path class="kirche" fill="#f4f5f6" d="M0 0v-32l15-16 15 16V0Z"/>
+    <path class="kirchenseite" fill="#adb8c0" d="M30 0v-32h38V0Z"/>
+    <path fill="#515960" d="M-4-30l18-19h38l19 19H28L14-44 0-30Z"/>
+    <path class="kirche" fill="#f4f5f6" d="M47-11v-50h16v50Z"/>
+    <path fill="#39454e" d="M45-60l10-35 10 35Z"/>
+    <path class="kirchenseite" fill="#98a4ae" d="M58-11v-49h5v49Z"/>
+    <circle cx="53" cy="-53" r="3.5" fill="#47515a"/>
+    <path class="kirchenfenster" fill="#515960" d="M11-9v-11a4 4 0 0 1 8 0v11Z"/>
+  </g>
+  <use xlink:href="#bericht-haus" transform="translate(1311 133) scale(.66)"/>
+  <use xlink:href="#bericht-haus" transform="translate(1340 134) scale(.9)"/>
+  <use xlink:href="#bericht-haus" transform="translate(1390 133) scale(.66)"/>
+
+  <!-- Eisenbahnviadukt -->
+  <g transform="translate(224 155)">
+    <use xlink:href="#bericht-bogen"/>
+    <use xlink:href="#bericht-bogen" x="128"/>
+    <use xlink:href="#bericht-bogen" x="256"/>
+    <use xlink:href="#bericht-bogen" x="384"/>
+    <use xlink:href="#bericht-bogen" x="512"/>
+    <use xlink:href="#bericht-bogen" x="640"/>
+    <use xlink:href="#bericht-bogen" x="768"/>
+    <use xlink:href="#bericht-bogen" x="896"/>
+    <use xlink:href="#bericht-bogen" x="1024"/>
+  </g>
+  <path fill="#34393f" d="M155 148h1290v10H155Z"/>
+  <path fill="#737c84" d="M155 150h1290v3H155Z"/>
+
+  <!-- Vier Wagen mit zwei spiegelbildlichen Triebköpfen -->
+  <g transform="translate(800 112)">
+    <path fill="#23272d" d="M-261 26h522l-9 6h-504Zm132-24h6v24h-6ZM-3 2h6v24h-6ZM123 2h6v24h-6Z"/>
+    <path fill="#24282c" d="M-238 30h29v6h-29zm92 0h39v6h-39zm126 0h40v6h-40zm128 0h39v6h-39zm102 0h29v6h-29Z"/>
+    <path d="M-99 0l-19-7 15-10m-7 0h15M86 0l20-7-15-10m-7 0h15" stroke="#424950" stroke-width="2" fill="none"/>
+    <use xlink:href="#bericht-triebkopf" transform="translate(-126 0) scale(-1 1)"/>
+    <use xlink:href="#bericht-wagen" transform="scale(-1 1)"/>
+    <use xlink:href="#bericht-wagen"/>
+    <use xlink:href="#bericht-triebkopf" x="126"/>
+  </g>
+
+  <!-- Die Silhouette geht in die dunkelgraue Fusszeile über. -->
+  <g class="hang" fill="#414950">
+    <path d="M0 92 126 118 216 134 292 139 436 181 531 224 608 240H0ZM1600 95 1490 120 1334 131 1226 147 1162 182 1115 202 1014 240H1600Z"/>
+    <use xlink:href="#bericht-wald" transform="translate(8 112) scale(.83)"/>
+    <use xlink:href="#bericht-wald" transform="translate(86 130) scale(.82)"/>
+    <use xlink:href="#bericht-wald" transform="translate(334 169) scale(.63)"/>
+    <use xlink:href="#bericht-wald" transform="translate(439 209) scale(.64)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1209 178) scale(-.6 .6)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1450 136) scale(-.75 .75)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1533 123) scale(.72)"/>
+  </g>
+  <g class="vorne" fill="#292b2e">
+    <path d="M0 130Q154 126 302 192L513 240H0ZM1600 127Q1451 133 1298 193L1089 240H1600Z"/>
+    <use xlink:href="#bericht-wald" transform="translate(20 160) scale(1.4)"/>
+    <use xlink:href="#bericht-wald" transform="translate(151 178) scale(.82)"/>
+    <use xlink:href="#bericht-wald" transform="translate(294 214) scale(-.96 .96)"/>
+    <use xlink:href="#bericht-wald" transform="translate(315 223) scale(.67)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1284 218) scale(.72)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1348 187) scale(.87)"/>
+    <use xlink:href="#bericht-wald" transform="translate(1444 167) scale(1.27)"/>
+    <use xlink:href="#bericht-tanne" transform="translate(1585 151) scale(1.74)"/>
+  </g>
+</g>
+    <rect y="242" width="206" height="31" fill="#292e36"/>
+    <rect y="266" width="206" height="7" fill="#e8000f"/>
+    <rect width="13" height="273" fill="url(#falz)"/>
+    </g>
+      </g>
+    </g></svg>

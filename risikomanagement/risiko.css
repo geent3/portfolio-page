@@ -1,0 +1,270 @@
+/* Die Projektseiten teilen sich Schrift, Farbmodus und Rücknavigation. */
+@font-face {
+  font-family: Inter;
+  src: url("../priorisierung/schriften/Inter-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../priorisierung/schriften/Inter-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../startbereich/DM-Sans-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --portfolio-rot: #eb0000;
+  --portfolio-text: #20242a;
+  --portfolio-zweittext: #444c56;
+  --portfolio-linie: #dce0e4;
+  --rand: clamp(1rem, 4vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  color: var(--portfolio-text);
+  background: var(--grund, #f3f4f6);
+  font: 400 1rem/1.5 Inter, system-ui, sans-serif;
+}
+.rahmen { width: min(64rem, 100% - 2 * var(--rand)); margin-inline: auto; }
+main.rahmen { padding-block: clamp(1rem, 3.2vw, 2.6rem); }
+main:focus { outline: 0; }
+a { color: inherit; text-underline-offset: .21em; }
+:focus-visible { outline: 3px solid var(--fokus, #8e0010); outline-offset: 3px; }
+.sprung:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sprung:focus { display: block; padding: 1rem; }
+.seitenkopf { background: white; border-bottom: 2px solid var(--portfolio-rot); }
+.kopf-inhalt, .marke, .zurueck { display: flex; align-items: center; gap: .5rem; }
+.kopf-inhalt { padding-block: .7rem; gap: .5rem 1rem; flex-wrap: wrap; }
+.marke { font-size: 1.12rem; letter-spacing: -.04em; gap: .7rem; font-weight: 700; }
+.signet {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .38rem;
+  color: white;
+  background: var(--portfolio-rot);
+  font-size: 1.05rem;
+  letter-spacing: -.06em;
+}
+.zurueck { min-height: 2.75rem; font-size: .9rem; text-decoration: none; font-weight: 700; }
+.zurueck svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zurueck:hover { color: var(--akzent, #ae0013); text-decoration: underline; }
+@media (max-width: 26rem) {
+  .marke .kopf-name { display: none; }
+  .kopf-inhalt { padding-block: .45rem; }
+}
+
+.risikoprojekt {
+  --rot: var(--signal, var(--portfolio-rot));
+  --textrot: var(--akzent, #c60010);
+  --ton: var(--portfolio-zweittext);
+  --schrift: "DM Sans", Inter, system-ui, sans-serif;
+  --innen: clamp(1.1rem, 3vw, 2.1rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--flaeche, #fff);
+  border-radius: .9rem;
+  box-shadow: 0 4px 16px rgb(10 18 28 / 4%);
+  border: 1px solid var(--portfolio-linie);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.risikoprojekt :is(h1,h2,p) { margin:0; }
+.risikoprojekt :is(h1,h2) { font-family: var(--schrift); hyphens: manual; }
+.risikoprojekt p { color: var(--ton); text-wrap: pretty; line-height: 1.55; }
+.risiko-einstieg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0,1fr);
+  grid-template-areas: "kopf bild" "auftrag bild";
+  gap: 1.04rem 4%;
+  align-items: center;
+  padding: var(--innen);
+}
+.risiko-kopf { grid-area: kopf; align-self: end; }
+.risiko-kopf .risiko-rolle {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  margin-bottom: .85rem;
+  color: var(--textrot);
+  font: 700 1rem/1.35 var(--schrift);
+  letter-spacing: -.012em;
+}
+.risiko-rolle svg { flex: none; }
+.risiko-kopf h1 {
+  font-size: clamp(1.9rem,3.8vw,2.8rem);
+  letter-spacing: -.048em;
+  line-height: 1.06;
+}
+.risiko-kopf h1 span { display:block; color: var(--rot); }
+.risiko-auftrag { grid-area: auftrag; align-self: start; }
+.risiko-auftrag time { font-weight: 700; color: var(--portfolio-text); }
+.risiko-auftrag p + p { margin-top:.75rem; }
+.risiko-bericht { grid-area: bild; width: 100%; min-width:0; }
+.risiko-bericht img { display: block; width: 100%; height: auto; }
+.risiko-bericht .bericht-nacht,
+[data-modus="dunkel"] .bericht-tag { display: none; }
+[data-modus="dunkel"] .bericht-nacht { display: block; }
+
+/* Projektphasen. Die vier Abschnitte sind auch ohne Skript und im Druck lesbar. */
+.risiko-schritte { scroll-margin-block-start: 1rem; padding: 0 var(--innen) 1.15rem; }
+.risiko-schalter [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--portfolio-linie);
+}
+.risikoprojekt button {
+  font: 700 1rem/1.4 var(--schrift);
+  letter-spacing: -.01em;
+  cursor:pointer;
+  background:none;
+  border: 0;
+  color: var(--ton);
+}
+.risiko-schalter button {
+  position: relative;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  min-height:3.4rem;
+  gap:.6rem;
+  padding:.7rem .3rem .95rem;
+}
+.risiko-schalter svg {
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  width:1.42rem;
+  height:1.42rem;
+  flex:none;
+}
+.risiko-schalter [aria-selected="true"] { color:var(--textrot); }
+.risiko-schalter [aria-selected="true"]::after {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  bottom:-1px;
+  height:3px;
+  background: var(--rot);
+}
+.risikoprojekt :is(button,section,h2):focus-visible {
+  outline:3px solid var(--fokus, #8e0010);
+  outline-offset: .16rem;
+}
+.risiko-inhalt section { padding-top: 1.42rem; }
+.risiko-inhalt section:not([hidden]) ~ section:not([hidden]) { padding-block-start:1.55rem; }
+.risiko-inhalt h2, .risiko-fazit h2 {
+  color:var(--portfolio-text);
+  font-size:clamp(1.15rem,1.9vw,1.4rem);
+  letter-spacing:-.028em;
+  line-height:1.26;
+  margin-bottom:.5rem;
+}
+.risiko-inhalt p, .risiko-fazit p { max-width:92ch; }
+.risikoprojekt .risiko-ansicht {
+  padding: .45rem 0;
+  min-height: 2.75rem;
+  color:var(--textrot);
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  font-size: .965rem;
+  margin-top:.35rem;
+}
+.risiko-ansicht::before {
+  content: "";
+  flex:none;
+  width:.95rem;
+  height:.13rem;
+  background:currentColor;
+  box-shadow:0 -.32rem currentColor, 0 .32rem currentColor;
+  border-radius:1rem;
+}
+.risiko-fazit {
+  margin: 0 var(--innen) var(--innen);
+  padding: 1.15rem 1.4rem;
+  border-left: .26rem solid var(--rot);
+  border-radius:0 .5rem .5rem 0;
+  background: var(--erhoeht, #f5f6f7);
+}
+.risiko-fazit h2 { font-size:1.18rem; }
+.risiko-fazit p { color: var(--portfolio-text); }
+@media (hover:hover) {
+  .risiko-schalter button:hover { color:var(--textrot); background:var(--erhoeht,#f6f7f8); }
+  .risiko-ansicht:hover { text-decoration: underline; text-underline-offset: .2em; }
+}
+@media (max-width: 60rem) {
+  .risiko-einstieg {
+    grid-template-columns:minmax(0, 1.3fr) minmax(0,1fr);
+    grid-template-areas: "kopf bild" "auftrag auftrag";
+    gap:1.4rem 3%;
+  }
+  .risiko-kopf { align-self:center; }
+  .risiko-kopf h1 { font-size:4.6vw; }
+  .risiko-bericht { max-width:18.75rem; justify-self:end; }
+  .risiko-schalter button { gap:.32rem; }
+}
+@media (max-width: 55rem) {
+  .risiko-schalter button { flex-direction:column; font-size:.94rem; gap:.32rem; }
+}
+@media (max-width: 40rem) {
+  .risiko-einstieg {
+    grid-template-columns:minmax(0, 1fr);
+    grid-template-areas:"kopf" "bild" "auftrag";
+    gap:1.07rem;
+  }
+  .risiko-kopf h1 { font-size:clamp(1.52rem,7.9vw,2.6rem); }
+  .risiko-kopf .risiko-rolle { font-size: .92rem; margin-bottom:.65rem; }
+  .risiko-bericht { max-width: 24rem; justify-self:center; }
+  .risiko-auftrag { font-size:1rem; }
+}
+@media (max-width: 44rem) {
+  .risiko-schalter [role="tablist"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; border:0; }
+  .risiko-schalter button {
+    gap:.3rem; min-width:0; padding:.6rem .05rem;
+    border:1px solid var(--portfolio-linie);
+    border-radius:.48rem; font-size:clamp(.875rem,3.65vw,1rem);
+    line-height:1.25; overflow-wrap:anywhere;
+  }
+  .risiko-schalter button[aria-selected="true"] { border-color:var(--rot); background: var(--auswahl,#fff5f5); }
+  .risiko-schalter [aria-selected="true"]::after { display:none; }
+  .risiko-fazit { padding: 1rem; }
+}
+@media (max-width: 22rem) {
+  .risikoprojekt { --innen: .75rem; }
+  .risiko-schalter [role="tablist"] { gap: .3rem; }
+  .risiko-schalter button { letter-spacing:-.025em; }
+}
+@media (forced-colors:active) {
+  .risiko-schalter [aria-selected="true"] { outline: 2px solid Highlight; outline-offset:-4px; }
+}
+@media print {
+  .seitenkopf, .sprung, .risiko-schalter, .risiko-ansicht { display:none !important; }
+  .risiko-inhalt section[hidden] { display:block; }
+  .risiko-einstieg,.risiko-inhalt section,.risiko-fazit { break-inside:avoid; }
+}

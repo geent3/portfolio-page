@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aufbau des Risikomanagements | Argjent Elmazi</title>
+  <meta name="description" content="Wie ich als Business Risk Manager bei der SBB die Risikoverantwortlichen schulte, Risk Boards leitete und die Geschäftsbereichsleitung über Risiken informierte.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../farbmodus/modus.js"></script>
+  <link rel="stylesheet" href="risiko.css">
+  <link rel="stylesheet" href="../farbmodus/modus.css">
+  <script defer src="risiko.js"></script>
+  <script defer src="../navigation.js"></script>
+</head>
+<body class="risikoseite">
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="seitenkopf">
+    <div class="rahmen kopf-inhalt">
+      <div class="marke"><span class="signet" aria-hidden="true">AE</span><span class="kopf-name">Argjent Elmazi</span></div>
+      <a class="zurueck" href="../index.html#projekte" data-rueckweg="risiko" aria-label="Zurück zu meinen Projekten">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+        <span>Zurück <span class="lang">zu meinen Projekten</span></span>
+      </a>
+      <button type="button" class="farbschalter" id="farbschalter" aria-label="Dunkelmodus" aria-pressed="false" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="mond" d="M20.9 13.6A9 9 0 0 1 10.4 3.1a9 9 0 1 0 10.5 10.5Z"/>
+          <g class="sonne">
+            <circle cx="12" cy="12" r="4.3"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inhalt" class="rahmen" tabindex="-1">
+    <article class="risikoprojekt" aria-labelledby="risiko-titel">
+      <div class="risiko-einstieg">
+        <header class="risiko-kopf">
+          <p class="risiko-rolle">
+            <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c2.6 2 5.9 3 8 3v6c0 5.1-3.3 8.7-8 11-4.7-2.3-8-5.9-8-11V5c2.4 0 5.7-1.2 8-3Z"/>
+              <path d="m8.5 11.5 2.5 2.4 4.8-5"/>
+            </svg>
+            Business Risk Manager · SBB Infrastruktur
+          </p>
+          <h1 id="risiko-titel">Aufbau des <span>Risikomanagements</span></h1>
+        </header>
+        <div class="risiko-auftrag">
+          <p>
+            Im <time datetime="2025-11">November 2025</time> wählte mich die Geschäftsbereichsleitung
+            zum Business Risk Manager. Mein Auftrag war es, die Risikomethodik im Alltag aller
+            Geschäftseinheiten zu verankern.
+          </p>
+          <p>
+            Dazu brauchten die Risk Manager ein gemeinsames Vorgehen, um Risiken zu bewerten. Für die
+            Geschäftsbereichsleitung bereitete ich die Ergebnisse so auf, dass sie den Handlungsbedarf
+            für den gesamten Bereich erkennen konnte.
+          </p>
+        </div>
+        <div class="risiko-bericht" role="img" aria-label="Muster eines Quartalsberichts mit einem Zug auf einem Viadukt. Die Illustration enthält keine internen Daten.">
+          <img class="bericht-tag" src="quartalsbericht.svg" width="432" height="332" alt="">
+          <img class="bericht-nacht" src="quartalsbericht-nacht.svg" width="432" height="332" alt="">
+        </div>
+      </div>
+
+      <div class="risiko-schritte">
+        <div class="risiko-schalter" hidden>
+          <div role="tablist" aria-label="Mein Vorgehen beim Aufbau des Risikomanagements">
+            <button type="button" role="tab" id="schritt-schulung" aria-controls="risiko-schulung" aria-selected="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 4h20M4 4v11h16V4M12 15v5m-4 1 4-3 4 3M7 11l3-3 3 2 3-3"/>
+              </svg>
+              Schulungen
+            </button>
+            <button type="button" role="tab" id="schritt-boards" aria-controls="risiko-boards" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="8" r="3.5"/>
+                <path d="M3 20v-1.5c0-2.4 2.7-4.5 7-4.5s7 2.1 7 4.5V20M16 5a3.2 3.2 0 0 1 0 6m2 3c2.2.8 3 2.2 3 4v2"/>
+              </svg>
+              Risk Boards
+            </button>
+            <button type="button" role="tab" id="schritt-berichte" aria-controls="risiko-berichte" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2.5h8l5.5 5.4V20c0 1-.5 1.5-1.5 1.5H6c-1 0-1.5-.5-1.5-1.5V4c0-1 .5-1.5 1.5-1.5ZM14 3v5h5M8.5 17.5v-3m3.5 3V11m3.5 6.5V14"/>
+              </svg>
+              Quartalsberichte
+            </button>
+            <button type="button" role="tab" id="schritt-governance" aria-controls="risiko-governance" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4H5.5a1.5 1.5 0 0 0-1.5 1.5V20a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V5.5A1.5 1.5 0 0 0 18.5 4H15"/>
+                <rect x="9" y="2" width="6" height="4.5" rx="1"/>
+                <path d="m8 14 2.7 2.7L16 11"/>
+              </svg>
+              Governance
+            </button>
+          </div>
+        </div>
+        <div class="risiko-inhalt">
+          <section id="risiko-schulung">
+            <h2>Von der Einarbeitung zur ersten Schulung</h2>
+            <p>
+              Ich arbeitete mich in kurzer Zeit selbstständig in die Methodik ein. Gemeinsam mit der
+              Fachführung Risikomanagement der Division schulte ich die Risk Manager der einzelnen
+              Geschäftseinheiten. Dabei zeigte ich ihnen, wie sie Risiken erkennen, bewerten und
+              dokumentieren.
+            </p>
+          </section>
+          <section id="risiko-boards">
+            <h2>Risiken aus den Geschäftseinheiten gemeinsam beurteilen</h2>
+            <p>
+              Ich leitete die Risk Boards mit den Risk Managern und den zuständigen Fachführungen.
+              Gemeinsam besprachen wir die Risiken aus den einzelnen Geschäftseinheiten und klärten, wo
+              Handlungsbedarf bestand. Die wichtigsten Erkenntnisse stellte ich der
+              Geschäftsbereichsleitung vor.
+            </p>
+          </section>
+          <section id="risiko-berichte">
+            <h2>Die Geschäftsbereichsleitung jedes Quartal informieren</h2>
+            <p>
+              Ich entwickelte einen einheitlichen Quartalsbericht für den Geschäftsbereich. Darin fasse
+              ich die Ergebnisse der Risk Boards zusammen. Jedes Quartal stelle ich der
+              Geschäftsbereichsleitung persönlich vor, wie sich die Risiken entwickelt haben und wo wir
+              handeln müssen.
+            </p>
+          </section>
+          <section id="risiko-governance">
+            <h2>Vorgehen und Zuständigkeiten festhalten</h2>
+            <p>
+              Ich erstellte die Governance-Dokumente für das Risikomanagement unseres Geschäftsbereichs.
+              Darin hielt ich das gemeinsame Vorgehen und die Zuständigkeiten fest. Die Unterlagen wurden
+              auch der Revision vorgelegt.
+            </p>
+          </section>
+        </div>
+        <button type="button" class="risiko-ansicht" hidden>Alle Schritte anzeigen</button>
+      </div>
+      <aside class="risiko-fazit" aria-labelledby="risiko-ergebnis">
+        <h2 id="risiko-ergebnis">Was sich verändert hat</h2>
+        <p>
+          Heute beurteilen die Geschäftseinheiten ihre Risiken nach derselben Methode. Ihre
+          Einschätzungen fliessen in einen gemeinsamen Quartalsbericht ein. Sowohl die
+          Geschäftsbereichsleitung als auch die Fachführung Risikomanagement der Division haben mir
+          zurückgemeldet, dass sie die Veränderung deutlich sehen und mit der Entwicklung sehr
+          zufrieden sind.
+        </p>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>

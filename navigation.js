@@ -73,6 +73,7 @@
 // Die URL enthält nur eine bekannte Kennung. Das Linkziel bleibt im Portfolio.
 const PortfolioRueckweg = (() => {
   const wege = [
+    { id: 'projekt-risiko', seite: 'risiko', pfad: 'risikomanagement/index.html' },
     { id: 'projekt-rechner', seite: 'rechner', pfad: 'priorisierung/rechner.html' },
     { id: 'projekt-dashboard', seite: 'dashboard', pfad: 'dashboard/portfolio.html' },
     { id: 'projekt-radar', seite: 'radar', pfad: 'fahrplan.html' },
