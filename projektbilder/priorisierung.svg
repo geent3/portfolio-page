@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" width="560" height="152">
+  <rect width="560" height="152" fill="#2d363f"/>
+  <g fill="none" stroke="#424c57" stroke-width="1.5">
+    <path d="M-5 95H76L186-15M-5 102H78L194-13M-3 110H81L206-15M350 165l83-83h150M365 165l76-76h131M382 165l69-69h131M481-4v32l67 67v60"/>
+    <circle cx="106" cy="72" r="5"/><circle cx="512" cy="89" r="5"/>
+    </g>
+  <g transform="translate(134 17) rotate(-4 146 68)">
+    <rect x="1" y="5" width="292" height="150" rx="7" fill="#161b22"/>
+    <rect x="0" y="0" width="292" height="150" rx="7" fill="white"/>
+    <text x="16" y="23" font-family="DM Sans, sans-serif" font-weight="700" font-size="13" fill="#2a3038" text-anchor="start">Priorisierung</text>
+    <text x="276" y="23" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" fill="#d10010" text-anchor="end">HF</text>
+    <rect x="16" y="33" width="260" height="25" rx="4" fill="#f1f4f6"/>
+    <rect x="20" y="36" width="19" height="19" rx="3" fill="#e90010"/>
+    <text x="29.5" y="49" font-family="DM Sans, sans-serif" font-weight="700" font-size="10" fill="white" text-anchor="middle">1</text>
+    <text x="46" y="49" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="#2a3038" text-anchor="start">Fahrzeugdiagnose</text>
+    <rect x="136" y="41" width="135" height="9" rx="2" fill="#e90010"/>
+    <rect x="16" y="65" width="260" height="25" rx="4" fill="#f1f4f6"/>
+    <rect x="20" y="68" width="19" height="19" rx="3" fill="#525e69"/>
+    <text x="29.5" y="81" font-family="DM Sans, sans-serif" font-weight="700" font-size="10" fill="white" text-anchor="middle">2</text>
+    <text x="46" y="81" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="#2a3038" text-anchor="start">Prüfstand</text>
+    <rect x="136" y="73" width="112" height="9" rx="2" fill="#525e69"/>
+    <rect x="16" y="97" width="260" height="25" rx="4" fill="#f1f4f6"/>
+    <rect x="20" y="100" width="19" height="19" rx="3" fill="#91a1af"/>
+    <text x="29.5" y="113" font-family="DM Sans, sans-serif" font-weight="700" font-size="10" fill="white" text-anchor="middle">3</text>
+    <text x="46" y="113" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="#2a3038" text-anchor="start">Lagerlogistik</text>
+    <rect x="136" y="105" width="86" height="9" rx="2" fill="#91a1af"/>
+  </g>
+</svg>

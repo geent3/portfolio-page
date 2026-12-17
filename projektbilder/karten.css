@@ -1,0 +1,149 @@
+/* Die vier Projektkarten nutzen die Schriften und Farbvariablen des Portfolios. */
+@font-face {
+  font-family: "Projekttext";
+  src: url("../priorisierung/schriften/Inter-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+#projekte {
+  --projektfarbe: var(--akzent, #c20c18);
+  --projektschrift: "DM Sans", Inter, system-ui, sans-serif;
+  --kartenrand: clamp(1.12rem, 2.35vw, 1.67rem);
+  --kartenradius: .87rem;
+  background: transparent;
+  padding: clamp(1.25rem, 2.6vw, 2rem) 0;
+  border: 0;
+}
+
+#projekte h2 {
+  margin: 0 0 clamp(1rem, 2vw, 1.45rem);
+  font-family: var(--projektschrift);
+  font-size: clamp(2rem, 3.65vw, 2.65rem);
+  letter-spacing: -.048em;
+}
+
+#projekte h2 span { color: var(--signal, #eb0000); }
+
+/* Das bestehende Raster aus style.css wechselt bei 48rem auf zwei Spalten. */
+#projekte .projektliste { gap: 1.125rem; }
+
+#projekte .projektkarte {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 calc(var(--kartenrand) - .68rem);
+  border: 1px solid var(--linie, #dce0e4);
+  border-radius: var(--kartenradius);
+  background: var(--flaeche, #fff);
+  box-shadow: 0 3px 9px rgb(10 20 30 / 4%);
+  font-family: "Projekttext", Inter, system-ui, sans-serif;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.projektkarte .projektmotiv {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 152;
+  min-height: 6.6rem;
+  object-fit: cover;
+  border-radius: .8rem .8rem 0 0;
+  background: #eef2f5;
+}
+
+[data-modus="dunkel"] .projektmotiv { filter: brightness(.9); }
+
+#projekte .projektkarte header {
+  margin: 1.05rem var(--kartenrand) 0;
+}
+
+#projekte .projektart {
+  margin: 0 0 .35rem;
+  color: var(--projektfarbe);
+  font: 700 .92rem/1.38 var(--projektschrift);
+}
+
+#projekte h3 {
+  margin: 0;
+  color: var(--portfolio-text);
+  font: 700 clamp(1.37rem, 2.45vw, 1.77rem)/1.16 var(--projektschrift);
+  letter-spacing: -.038em;
+}
+
+#projekte .projekttext {
+  margin: .55rem var(--kartenrand) .72rem;
+  color: var(--grau, #49525c);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Der automatische Abstand richtet die Links je Reihe unten aus. */
+#projekte .projekt-link {
+  align-self: flex-start;
+  justify-content: flex-start;
+  gap: .6rem;
+  width: auto;
+  max-width: calc(100% - 2 * var(--kartenrand));
+  min-height: 2.75rem;
+  margin: auto var(--kartenrand) 0;
+  padding: 0;
+  background: transparent;
+  color: var(--projektfarbe);
+  text-align: start;
+  font: 700 1rem/1.3 var(--projektschrift);
+  text-underline-offset: .24rem;
+}
+
+/* Ein einziger Link pro Karte. Seine Klickfläche schliesst Bild und Text ein. */
+#projekte .projekt-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--kartenradius);
+}
+
+.projektpfeil {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#projekte .projektkarte:focus-within {
+  outline: 3px solid var(--fokus, var(--projektfarbe));
+  outline-offset: 2px;
+}
+
+#projekte .projekt-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projektpfeil { transition: transform .18s ease; }
+}
+
+@media (hover: hover) {
+  #projekte .projektkarte:hover {
+    border-color: var(--signal, #e00012);
+    box-shadow: 0 .35rem 1.25rem rgb(24 28 34 / 8%);
+  }
+
+  #projekte .projektkarte:hover .projektpfeil { transform: translateX(4px); }
+}
+
+@media (max-width: 47.99rem) {
+  #projekte .projektliste { gap: .85rem; }
+  #projekte .projekttext { margin-bottom: .4rem; }
+  .projektkarte .projektmotiv { min-height: 6rem; }
+}
+
+@media (forced-colors: active) {
+  #projekte .projekt-link { text-decoration: underline; }
+}

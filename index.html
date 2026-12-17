@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="kennzahlen/kennzahlen.css">
   <link rel="stylesheet" href="technologien/tools.css">
   <link rel="stylesheet" href="animationen/scroll.css">
+  <link rel="stylesheet" href="projektbilder/karten.css">
   <script defer src="navigation.js"></script>
   <script defer src="einblicke/einblicke.js"></script>
   <script defer src="kennzahlen/kennzahlen.js"></script>
@@ -70,7 +71,7 @@
         <h1 id="start-name">Argjent <span>Elmazi<span class="start-punkt" aria-hidden="true">.</span></span></h1>
         <p class="start-rolle">Willkommen auf meinem persönlichen Portfolio</p>
         <p class="start-intro">
-          Auf dieser Seite erhälst du Einblick in meinen beruflichen Werdegang, meine Kompetenzen, meine Projekte und meine persönliche Entwicklung.
+          Auf dieser Seite erhältst du Einblick in meinen beruflichen Werdegang, meine Kompetenzen, meine Projekte und meine persönliche Entwicklung.
         </p>
         <div class="start-links">
           <a class="start-link start-link-rot" href="#projekte">Meine Projekte</a>
@@ -120,67 +121,82 @@
     </section>
 
     <section id="projekte" class="portfolio-projekte" aria-labelledby="projekte-titel">
-      <h2 id="projekte-titel">Meine Projekte</h2>
+      <h2 id="projekte-titel">Meine Projekte<span aria-hidden="true">.</span></h2>
 
       <div class="projektliste">
         <article class="projektkarte" id="projekt-risiko">
+          <img class="projektmotiv" src="projektbilder/risikomanagement.svg"
+               width="560" height="152" loading="lazy" decoding="async" alt="">
           <header>
-            <p class="projektart">Berufspraxis · SBB Infrastruktur</p>
-            <h3>Neuausrichtung des Risikomanagements</h3>
+            <p class="projektart">SBB Infrastruktur · ESP</p>
+            <h3>Risikomanagement</h3>
           </header>
           <p class="projekttext">
-            Als Business Risk Manager erhielt ich den Auftrag, das Risikomanagement im Geschäftsbereich Einkauf, Supply Chain und Produktion (ESP) der SBB Infrastruktur mit rund 3’000 Mitarbeitenden neu aufzustellen.
-            Dafür entwickelte und etablierte ich ein einheitliches Vorgehen zur Identifikation, Bewertung und Steuerung von Risiken über mehrere Geschäftseinheiten hinweg.
-            Die wichtigsten Risiken bereite ich quartalsweise auf und präsentiere sie der Geschäftsbereichsleitung.
+            Für einen Geschäftsbereich mit rund 3’000 Mitarbeitenden habe ich die
+            Risikobewertung vereinheitlicht.
           </p>
-          <a class="projekt-link" href="risikomanagement/index.html">Projekt kennenlernen</a>
+          <a class="projekt-link" href="risikomanagement/index.html">
+            Projekt kennenlernen
+            <svg class="projektpfeil" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.5 12h16m-6.5-6.5 6.5 6.5-6.5 6.5"/>
+            </svg>
+          </a>
         </article>
 
         <article class="projektkarte">
+          <img class="projektmotiv" src="projektbilder/priorisierung.svg"
+               width="560" height="152" loading="lazy" decoding="async" alt="">
           <header>
-            <p class="projektart">HF-Diplomarbeit · SBB Infrastruktur</p>
-            <h3>Entwicklung eines Priorisierungsmodells für das Teilportfolio Supply Chain</h3>
+            <p class="projektart">HF-Diplomarbeit</p>
+            <h3>Projekte priorisieren</h3>
           </header>
           <p class="projekttext">
-            Welches Vorhaben soll nachrücken, wenn Budget frei wird? Für das Teilportfolio
-            Supply Chain habe ich ein Modell entwickelt, das Vorhaben anhand von fünf
-            Kriterien bewertet. Die Kriterien habe ich durch paarweise Vergleiche gewichtet.
-            Bei der Erprobung mit realen Vorhaben aus drei Bereichen entstand eine Rangfolge
-            von 3,00 bis 4,41 Punkten. So lässt sich begründen, welches Vorhaben bei der
-            nächsten Mittelverteilung Vorrang haben könnte.
+            Mein Modell zeigt anhand von fünf Kriterien, welche Vorhaben bei freiem Budget
+            nachrücken können.
           </p>
-          <a class="projekt-link" href="priorisierung/rechner.html">Modell ausprobieren</a>
+          <a class="projekt-link" href="priorisierung/rechner.html">
+            Modell ausprobieren
+            <svg class="projektpfeil" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.5 12h16m-6.5-6.5 6.5 6.5-6.5 6.5"/>
+            </svg>
+          </a>
         </article>
 
         <article class="projektkarte">
+          <img class="projektmotiv" src="projektbilder/dashboard.svg"
+               width="560" height="152" loading="lazy" decoding="async" alt="">
           <header>
-            <p class="projektart">Berufspraxis · SBB, Teilportfolio Supply Chain</p>
-            <h3>Power-BI-Dashboard für das Portfoliomanagement</h3>
+            <p class="projektart">Power BI · SBB</p>
+            <h3>Portfolio-Dashboard</h3>
           </header>
           <p class="projekttext">
-            Für unser Portfoliomanagement habe ich ein Dashboard in Power BI gebaut,
-            das alle Projekte des Teilportfolios Supply Chain in einer Übersicht bündelt.
-            Wir sehen die wichtigsten Projektinformationen, die Auslastung und die
-            geplanten Kosten pro Jahr. Für das laufende Jahr zeigt der Bericht sowohl
-            die Werte vom Jahresbeginn bis zum Stichtag (YTD) als auch die Werte für
-            den verbleibenden Teil des Jahres (YTG).
+            Ich habe Plankosten und Auslastung für das Teilportfolio Supply Chain in einer
+            Ansicht zusammengeführt.
           </p>
-          <a class="projekt-link" href="dashboard/portfolio.html">Dashboard entdecken</a>
+          <a class="projekt-link" href="dashboard/portfolio.html">
+            Dashboard entdecken
+            <svg class="projektpfeil" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.5 12h16m-6.5-6.5 6.5 6.5-6.5 6.5"/>
+            </svg>
+          </a>
         </article>
 
         <article class="projektkarte">
+          <img class="projektmotiv" src="projektbilder/fahrplan.svg"
+               width="560" height="152" loading="lazy" decoding="async" alt="">
           <header>
-            <p class="projektart">Interaktive Arbeitsprobe · JavaScript und D3.js</p>
+            <p class="projektart">JavaScript · D3.js</p>
             <h3>Fahrplan-Radar</h3>
           </header>
           <p class="projekttext">
-            Welche Züge verlassen Bern als Nächstes? Im Fahrplan-Radar kannst du einen
-            von vier Schweizer Bahnhöfen auswählen und die Abfahrten nach Zugart filtern.
-            Die Abfahrtstafel zeigt die einzelnen Verbindungen, das Diagramm zählt die
-            Abfahrten je Kategorie. Dazu siehst du das Wetter am gewählten Bahnhof.
-            Mit Beispieldaten kannst du die Anwendung auch offline ausprobieren.
+            Zwei APIs liefern Zugabfahrten und Wetterdaten für vier Schweizer Bahnhöfe.
           </p>
-          <a class="projekt-link" href="fahrplan.html">Radar ausprobieren</a>
+          <a class="projekt-link" href="fahrplan.html">
+            Radar ausprobieren
+            <svg class="projektpfeil" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3.5 12h16m-6.5-6.5 6.5 6.5-6.5 6.5"/>
+            </svg>
+          </a>
         </article>
       </div>
     </section>
