@@ -116,6 +116,36 @@ main > #kontakt {
 .seitenfuss-inhalt a:hover { color: #444444; background: var(--portfolio-weiss); }
 .seitenfuss-inhalt a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 
+/* Der Link zum Farbkonzept steht nur ganz unten auf der Startseite. */
+.seitenfuss-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem 1.25rem;
+}
+.seitenfuss-links #farbkonzept-link {
+  padding-inline: .15rem;
+  border-color: transparent;
+  text-underline-offset: .25em;
+}
+.seitenfuss-links #farbkonzept-link::before {
+  content: "";
+  width: 1.35rem;
+  height: .94rem;
+  border-radius: .18rem;
+  background: linear-gradient(90deg, var(--portfolio-rot) 33.33%, #BDBDBD 33.33% 66.66%, #fff 66.66%);
+}
+.seitenfuss-links #farbkonzept-link:hover {
+  color: var(--portfolio-weiss);
+  background: transparent;
+  text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .seitenfuss-links #farbkonzept-link { text-decoration: underline; }
+  .seitenfuss-links #farbkonzept-link::before { display: none; }
+}
+
 @media (max-width: 38rem) {
   .kontakt-links { grid-template-columns: minmax(0, 1fr); max-width: 20rem; }
   .seitenfuss-inhalt { flex-direction: column; }

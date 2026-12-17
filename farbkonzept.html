@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Farbkonzept | Argjent Elmazi</title>
+  <meta name="description" content="Wie ich die Rot- und Grautöne der SBB in meinem Portfolio einsetze. Mit Farbmuster, Hex-Code und Beispiel für jeden Farbton.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="farbmodus/modus.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="farbmodus/modus.css">
+  <link rel="stylesheet" href="farbkonzept/farben.css">
+  <script defer src="farbkonzept/kopieren.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt">Zum Inhalt</a>
+  <header class="seitenkopf">
+    <div class="kopf-inhalt">
+      <span class="marke"><span class="signet" aria-hidden="true">AE</span><span class="kopf-name">Argjent Elmazi</span></span>
+      <a class="zurueck" href="index.html#farbkonzept-link">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+        Zurück zum Portfolio
+      </a>
+      <button type="button" class="farbschalter" id="farbschalter" aria-label="Dunkelmodus" aria-pressed="false" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="mond" d="M20.9 13.6A9 9 0 0 1 10.4 3.1a9 9 0 1 0 10.5 10.5Z"/>
+          <g class="sonne">
+            <circle cx="12" cy="12" r="4.3"/>
+            <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inhalt" tabindex="-1">
+    <header class="einleitung">
+      <div>
+        <h1>Mein Farbkonzept<span class="titelpunkt" aria-hidden="true">.</span></h1>
+        <p>Seit meiner Lehre bei der SBB im Jahr 2019 begleitet mich das SBB-Rot.
+          Für eine einheitliche Gestaltung verwende ich auf allen Seiten dieselben Rot- und Grautöne der SBB.
+          In meiner Laufbahn steht die graue Linie für meine Ausbildung und die rote für meinen Berufsweg.</p>
+      </div>
+      <svg class="linienplan" viewBox="0 0 322 135" aria-hidden="true" focusable="false">
+        <g class="gleis">
+          <path d="M12 41H308"/>
+          <circle cx="12" cy="41" r="6"/>
+          <circle cx="55" cy="41" r="6"/>
+          <circle cx="218" cy="41" r="6"/>
+          <circle cx="308" cy="41" r="6"/>
+        </g>
+        <g class="gleis beruf">
+          <path d="M114 41H126Q134 41 140 47L169 76Q175 82 183 82H308"/>
+          <circle cx="198" cy="82" r="6"/>
+          <circle cx="253" cy="82" r="6"/>
+          <circle cx="308" cy="82" r="6"/>
+        </g>
+        <circle class="gleis" cx="114" cy="41" r="10"/>
+        <circle class="kern" cx="114" cy="41" r="4"/>
+        <text x="114" y="75" text-anchor="middle">2019</text>
+        <text x="312" y="20" text-anchor="end">Ausbildung</text>
+        <text x="312" y="113" text-anchor="end">Beruf</text>
+      </svg>
+    </header>
+
+    <section aria-labelledby="akzente">
+      <div class="titelzeile">
+        <h2 id="akzente">Rot und Grau<span class="titelpunkt" aria-hidden="true">.</span></h2>
+        <p id="kopierhinweis" hidden>Zum Kopieren auf einen Hex-Code tippen.</p>
+      </div>
+      <ul class="akzentfarben" role="list">
+        <li class="ton-red">
+          <div class="muster">
+            <h3>SBB Red</h3>
+            <code>#EB0000</code>
+          </div>
+          <p>Das kräftige Rot markiert die Linie beim Scrollen, die Titelpunkte und die Schaltfläche «Meine Projekte».</p>
+        </li>
+        <li class="ton-red-125">
+          <div class="muster">
+            <h3>SBB Red 125</h3>
+            <code>#C60018</code>
+          </div>
+          <p>Im hellen Modus nutze ich diesen Ton für die Projektlinks und die Überschriften meiner Kompetenzen.</p>
+        </li>
+        <li class="ton-red-150">
+          <div class="muster">
+            <h3>SBB Red 150</h3>
+            <code>#A20013</code>
+          </div>
+          <p>Fährst du mit der Maus über «Meine Projekte», wechselt die Schaltfläche zu diesem dunkleren Rot.</p>
+        </li>
+        <li class="ton-cloud">
+          <div class="muster">
+            <h3>SBB Cloud</h3>
+            <code>#E5E5E5</code>
+          </div>
+          <p>Im hellen Modus grenzt ein feiner Rahmen in Cloud die weissen Projektkarten vom Hintergrund ab.</p>
+        </li>
+        <li class="ton-cement">
+          <div class="muster">
+            <h3>SBB Cement</h3>
+            <code>#BDBDBD</code>
+          </div>
+          <p>Im Dunkelmodus steht über jedem Projekttitel eine kurze Beschriftung in diesem hellen Grau.</p>
+        </li>
+        <li class="ton-smoke">
+          <div class="muster">
+            <h3>SBB Smoke</h3>
+            <code>#8D8D8D</code>
+          </div>
+          <p>Dieser Grauton umrahmt «Meine Laufbahn» und den Link «Nach oben» in der Fusszeile.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="erweiterung" aria-labelledby="weitere">
+      <h2 id="weitere">Weitere Farben<span class="titelpunkt" aria-hidden="true">.</span></h2>
+      <div class="gruppen">
+        <details>
+          <summary>Weitere SBB-Grautöne</summary>
+          <p>Helle Töne trennen die Flächen. Für Texte auf hellem Grund verwende ich dunklere Grautöne.</p>
+          <ul class="farbliste" role="list">
+            <li class="ton-milk">
+              <span><strong>SBB Milk</strong> Seitenhintergrund</span>
+              <code>#F6F6F6</code>
+            </li>
+            <li class="ton-silver">
+              <span><strong>SBB Silver</strong> Trennlinien im Profil</span>
+              <code>#DCDCDC</code>
+            </li>
+            <li class="ton-aluminum">
+              <span><strong>SBB Aluminum</strong> Legende im Power-BI-Beispiel</span>
+              <code>#D2D2D2</code>
+            </li>
+            <li class="ton-platinum">
+              <span><strong>SBB Platinum</strong> Rahmen des Modusschalters</span>
+              <code>#CDCDCD</code>
+            </li>
+            <li class="ton-graphite">
+              <span><strong>SBB Graphite</strong> Kirche auf der Projektkarte zum Fahrplan-Radar</span>
+              <code>#B7B7B7</code>
+            </li>
+            <li class="ton-storm">
+              <span><strong>SBB Storm</strong> Weitere Zugarten im Dunkelmodus</span>
+              <code>#A8A8A8</code>
+            </li>
+            <li class="ton-metal">
+              <span><strong>SBB Metal</strong> Rahmen der Dashboard-Filter</span>
+              <code>#767676</code>
+            </li>
+            <li class="ton-granite">
+              <span><strong>SBB Granite</strong> Verbleibende Jahreskosten (YTG)</span>
+              <code>#686868</code>
+            </li>
+            <li class="ton-anthracite">
+              <span><strong>SBB Anthracite</strong> Ortsangaben in der Laufbahn</span>
+              <code>#5A5A5A</code>
+            </li>
+            <li class="ton-iron">
+              <span><strong>SBB Iron</strong> Fliesstext und Fusszeile</span>
+              <code>#444444</code>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>Farben im Portfolio-Dashboard</summary>
+          <p>Im Dashboard kennzeichne ich den Projektstatus mit Grün, Orange und dem SBB-Rot für «Kritisch». Blau steht für den Bereich Logistik.</p>
+          <ul class="farbliste" role="list">
+            <li class="ton-green">
+              <span><strong>SBB Green</strong> Im Plan</span>
+              <code>#00973B</code>
+            </li>
+            <li class="ton-orange">
+              <span><strong>SBB Orange</strong> Beobachten</span>
+              <code>#F27E00</code>
+            </li>
+            <li class="ton-sky">
+              <span><strong>SBB Sky</strong> Logistik</span>
+              <code>#0079C7</code>
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>Meine Ergänzungen für den Dunkelmodus</summary>
+          <p>Für die dunkle Ansicht habe ich die SBB-Palette um eigene Grautöne ergänzt. Die Flächen unterscheiden sich so auch bei wenig Licht.</p>
+          <ul class="farbliste" role="list">
+            <li class="ton-fuss">
+              <span><strong>Fusszeile</strong> Unter dem Zugpanorama</span>
+              <code>#111111</code>
+            </li>
+            <li class="ton-grund">
+              <span><strong>Hintergrund</strong> Seitenfläche</span>
+              <code>#141414</code>
+            </li>
+            <li class="ton-kopf">
+              <span><strong>Kopfzeile</strong> Navigation und Eingabefelder</span>
+              <code>#1A1A1A</code>
+            </li>
+            <li class="ton-karte">
+              <span><strong>Karten</strong> Projektübersicht</span>
+              <code>#222222</code>
+            </li>
+            <li class="ton-station">
+              <span><strong>Stationen</strong> Einträge in der Laufbahn</span>
+              <code>#292929</code>
+            </li>
+            <li class="ton-auswahl">
+              <span><strong>Listen</strong> Ausgewählte Dashboard-Einträge</span>
+              <code>#333333</code>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <a class="zurueck" href="index.html#farbkonzept-link">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"/>
+      </svg>
+      Zurück zum Portfolio
+    </a>
+  </main>
+  <template id="kopiertaste">
+    <button class="kopieren" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2"/>
+        <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+      </svg>
+    </button>
+  </template>
+  <p id="meldung" role="status" aria-atomic="true"></p>
+</body>
+</html>
