@@ -1,3 +1,5 @@
+@import url("../seitentitel.css");
+
 @font-face {
   font-family: Inter;
   src: url("schriften/Inter-Regular.woff") format("woff");
@@ -30,9 +32,9 @@
 
 .rechner *, .rechner *::before, .rechner *::after { box-sizing: border-box; }
 .rechner [hidden], .rechner .css-hinweis { display: none !important; }
-.rechner :is(h1, h2, h3, p, ol, fieldset) { margin: 0; }
-.rechner :is(h1, h2, h3, strong) { font-weight: 700; }
-.rechner :is(p, h1, h2, h3, strong, th, td, span) { overflow-wrap: anywhere; hyphens: auto; }
+.rechner :is(h2, h3, p, ol, fieldset) { margin: 0; }
+.rechner :is(h2, h3, strong) { font-weight: 700; }
+.rechner :is(p, h2, h3, strong, th, td, span) { overflow-wrap: anywhere; hyphens: auto; }
 .rechner :is(button, input) { font: inherit; }
 .rechner :is(button, summary, input[type="radio"], .projektwahl label, .punktwahl label) { cursor: pointer; }
 .rechner a { color: var(--dunkelrot); font-weight: 700; text-underline-offset: .22em; }
@@ -76,10 +78,8 @@
 }
 .rechner .rueckweg, .rechner .mobil-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .94rem; }
 .rechner .mobil-link { display: none; }
-.rechner .einstieg { align-items: flex-end; gap: 1.3rem 2rem; padding-block: clamp(1.8rem, 4vw, 3.3rem) 1.7rem; }
+.rechner .einstieg { align-items: flex-end; gap: 1.3rem 2rem; }
 .rechner .einstieg > div { flex: 1 1 34rem; }
-.rechner .kontext { margin-bottom: .6rem; font-weight: 700; color: var(--dunkelrot); font-size: .95rem; }
-.rechner h1 { font-size: clamp(2.15rem, 4.9vw, 4.15rem); line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
 .rechner .einleitung { margin-top: .8rem; max-width: 64ch; color: var(--grau); font-size: clamp(1rem, 1.4vw, 1.12rem); }
 .rechner .knopf {
   display: inline-flex;
@@ -283,7 +283,6 @@
   .rechner .projektwahl label > span { flex-direction: column; gap: .3rem; padding: .85rem .15rem; font-size: .9rem; }
   .rechner .projektkopf { align-items: flex-start; }
   .rechner .kopfzeile { gap: .15rem .8rem; }
-  .rechner .einstieg { padding-bottom: 1.2rem; }
   .rechner .punktwahl { gap: .48rem; }
   .rechner .projektkopf h2 { font-size: 1.55rem; }
   .rechner .skala { margin-top: 1.05rem; }
