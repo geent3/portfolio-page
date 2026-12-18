@@ -10,6 +10,18 @@ Das Repository liegt unter meinem GitHub-Konto `geent3`. Die meisten Commits sin
 
 Beide Konten gehören ausschliesslich mir. Ich habe alle Änderungen an diesem Repository selbst auf GitHub gepusht.
 
+## Einsatz von künstlicher Intelligenz
+
+Bei der Entwicklung dieses Portfolios habe ich ChatGPT und Codex (OpenAI) eingesetzt. Sämtliche persönlichen und fachlichen Angaben zu meiner Person, meiner Ausbildung, meiner beruflichen Laufbahn, meinen Kompetenzen sowie meinen beruflichen Projekten stammen von mir und basieren auf meinen eigenen Erfahrungen und Tätigkeiten.
+
+Die künstliche Intelligenz unterstützte mich bei der Konzeption, der gestalterischen Umsetzung, der Formulierung von Texten sowie bei der Erstellung, Überarbeitung und Optimierung des HTML-, CSS- und JavaScript-Codes. Darüber hinaus setzte ich sie für die Fehlersuche, Funktionstests und Qualitätssicherung ein.
+
+Die Entwicklung erfolgte schrittweise. Nach jedem Entwicklungsschritt habe ich die vorgeschlagenen Lösungen überprüft, die Änderungen getestet und entschieden, welche Anpassungen ich übernehmen oder weiterentwickeln möchte. Dabei habe ich mir die technischen Zusammenhänge und Funktionsweisen einzelner Codebestandteile erklären lassen.
+
+Durch diese Vorgehensweise konnte ich meine Kenntnisse in der Webentwicklung kontinuierlich erweitern und insbesondere mein Verständnis für responsive Gestaltung, JavaScript, API-Integrationen und die Strukturierung von Programmcode vertiefen.
+
+Die inhaltliche Ausrichtung, die gestalterischen Entscheidungen sowie die abschliessende Überprüfung und Verantwortung für das eingereichte Portfolio liegen bei mir.
+
 ## Projekte
 
 | Projekt | Was du entdecken kannst |
