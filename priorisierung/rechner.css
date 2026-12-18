@@ -224,8 +224,17 @@
 .rechner tbody th { font-weight: 400; }
 .rechner tfoot td { font-weight: 700; color: var(--dunkelrot); }
 .rechner .hintergrund { margin-block: 2.35rem 3rem; padding-block-start: 1.7rem; border-top: 1px solid #CDCDCD; }
-.rechner .hintergrund h2 { font-size: 1.35rem; }
-.rechner .hintergrund p { max-width: 78ch; margin-top: .7rem; color: var(--grau); }
+.rechner .hintergrund h2 {
+  font-size: 1rem;
+  letter-spacing: -.035em;
+}
+.rechner .hintergrund p {
+  max-width: 78ch;
+  margin-top: .45rem;
+  color: var(--grau);
+  font-size: .875rem;
+  line-height: 1.6;
+}
 
 /* Änderungen an den Gewichten werden erst mit «Übernehmen» wirksam. */
 .rechner dialog {
